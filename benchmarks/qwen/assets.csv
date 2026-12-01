@@ -1,0 +1,7 @@
+model,asset,filename,bytes
+qwen-unsloth,target,Qwen3.8-27B-UD-Q4_K_M.gguf,16564259744
+qwen-unsloth,projector,mmproj-BF16.gguf,931146432
+qwen-rvn,target,RVN-Q4_K_M-multilingual-mtp.gguf,16998720992
+qwen-rvn,projector,mmproj-Qwen3.8-27B-Q8_0.gguf,629247008
+qwen-orcarouter,target,Qwen3.8-27B-Uncensored-Q4_K_M.gguf,16810714496
+qwen-orcarouter,projector,mmproj-Qwen3.8-27B-Uncensored-f16.gguf,931145984

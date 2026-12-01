@@ -1,0 +1,6 @@
+model,asset,filename,bytes
+inkling-unsloth,target,Inkling-2-Mini-UD-Q4_K_M.gguf,16610544608
+inkling-unsloth,projector,mmproj-BF16.gguf,641805760
+inkling-atomicchat,target,Inkling-2-Mini-Uncensored-AD-Q4_K.gguf,16525559776
+inkling-atomicchat,projector,mmproj-Inkling-2-Mini-Uncensored-BF16.gguf,641806048
+inkling-orcarouter,target,Inkling-2-Mini-abliterated-Mix-16G.gguf,15721831424
