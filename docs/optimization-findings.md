@@ -13,7 +13,7 @@ Runtime placement produced the reproducible gains on this hardware. Source exper
 | Inkling projector CUDA → RADV | Image encode 505 → 511 ms, wall 59.73 → 60.22 s | Both passed the color probe. Radeon placement shifted about 650 MiB of allocation to the more heavily loaded card. |
 | Inkling newer stock | PP 652.58 → 660.08, TG 36.21 → 36.62, wall 46.21 → 45.68 s | Exact captured cold response events matched. A roughly 1% single-run change gives limited evidence of improvement. |
 
-HIP was unavailable with the local gfx1030 toolchain and rocBLAS setup. Mixed CUDA + HIP remains unmeasured. The mixed-server Vulkan performance logger asserted during startup even with `GGML_VK_DISABLE_ASYNC` set. That limited kernel attribution. Routine generation used the standard backend without the profiler.
+The mixed-server Vulkan performance logger asserted during startup even with `GGML_VK_DISABLE_ASYNC` set. That limited kernel attribution. Routine generation used the standard backend without the profiler.
 
 ## Source and backend trials
 
@@ -31,6 +31,6 @@ These small changes were on the order of session variation or carried a memory o
 
 For Qwen, depth 2 increased 8K cold TG from 20.53 to 34.70 and cached TG from 20.47 to 38.49 tok/s. Cold first content was 18% slower. Cached total time fell from 10.22 to 5.89 s. The outputs diverged. Depth 3 raised short-code TG again, but analysis acceptance fell from 106/170 at depth 2 to 113/233. The bounded n-gram policy proposed zero tokens on both tested workloads. A top-log-probability probe near the first code divergence found a small ordering reversal. This is compatible with shape-dependent numerical sensitivity. The experiment could not identify a verifier defect.
 
-For Inkling, placing the drafter on the same Radeon as the repeated core is the stronger result because both draft placements produced matching visible and reasoning sequences at equal depth. The draft-off comparisons used different reasoning lengths and cannot isolate engine speed. [Inkling draft configuration](inkling.md)
+For Inkling, the matched CUDA-to-Radeon draft comparison preserved visible and reasoning sequences at equal depth. The completed upstream matrix added nine qualified DSpark rows with distinct requirements for text, vision and context. [Inkling DSpark results](inkling.md#populated-dspark-results)
 
-Further experiments should measure active cross-backend transfers, graph splits and verifier waits independently. For source changes, first verify that the operator actually dispatches on the target quantization and shape. A controlled GPU-resident CUDA + HIP comparison would require a working gfx1030 toolchain. [Chunked Gated DeltaNet #30207](https://github.com/ggml-org/llama.cpp/pull/30207) · [Vulkan chunked replay #32721](https://github.com/ggml-org/llama.cpp/pull/32721)
+The tested engine forks introduced different placement and architecture support. The [engine comparison](engine-comparison.md) covers scaled expert loading, loop split semantics and the applicability of specialized attention kernels.

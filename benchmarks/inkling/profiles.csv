@@ -20,3 +20,12 @@ inkling-orcarouter,32768,q8_0,off,off,amd,,512,128,,,779b413a6,current-text-32k-
 inkling-orcarouter,65536,f16,off,off,cuda+amd,6:43,512,128,,,779b413a6,current-text-64k-f16
 inkling-orcarouter,98304,q8_0,off,off,cuda+amd,6:43,512,128,,,779b413a6,current-text-96k-q8_0
 inkling-orcarouter,131072,q8_0,off,off,cuda+amd,6:43,512,128,,,779b413a6,current-text-128k-q8_0
+inkling-unsloth,32768,f16,dspark,off,cuda+amd,6:43,1024,256,2,f16,779b413a6,B21-dspark-radv-long
+inkling-unsloth,32768,f16,dspark,cuda,cuda+amd,6:43,512,128,2,f16,779b413a6,unsloth-32k-vision-f16-n2
+inkling-unsloth,65536,f16,dspark,cuda,cuda+amd,6:43,512,128,2,f16,779b413a6,unsloth-64k-vision-f16-n2
+inkling-unsloth,98304,q8_0,dspark,cuda,cuda+amd,6:43,512,128,2,q8_0,779b413a6,unsloth-96k-vision-q8_0-n2
+inkling-atomicchat,32768,f16,dspark,off,cuda+amd,6:43,1024,256,3,f16,779b413a6,atomicchat-32k-text-f16-n3
+inkling-atomicchat,32768,f16,dspark,cuda,cuda+amd,6:43,512,128,3,f16,779b413a6,atomicchat-32k-vision-f16-n3
+inkling-atomicchat,65536,f16,dspark,cuda,cuda+amd,6:43,512,128,3,f16,779b413a6,atomicchat-64k-vision-f16-n3
+inkling-atomicchat,98304,q8_0,dspark,cuda,cuda+amd,6:43,512,128,3,q8_0,779b413a6,atomicchat-96k-vision-q8_0-n3
+inkling-atomicchat,131072,q8_0,dspark,cuda,cuda+amd,6:43,512,128,3,q8_0,779b413a6,atomicchat-128k-vision-q8_0-n3

@@ -49,9 +49,12 @@ K denotes 1,024 positions. Long-context tests generally filled about 80% of the 
 
 | Capacity | K/V | Qwen variants | Inkling Unsloth / AtomicChat | Inkling OrcaRouter |
 | --- | --- | --- | --- | --- |
-| 32K, 64K | F16 | Text, MTP, vision, MTP + vision | Text or vision | Text |
-| 96K | Q8_0 | Text, MTP, vision, MTP + vision | Text or vision | Text |
-| 128K | Q8_0 | Text, MTP or vision | Text or vision | Text |
+| 32K | F16 | Text, MTP, vision, MTP + vision | Text or vision, both with optional DSpark | Text |
+| 64K | F16 | Text, MTP, vision, MTP + vision | Text or vision, DSpark for vision | Text |
+| 96K | Q8_0 | Text, MTP, vision, MTP + vision | Text or vision, DSpark for vision | Text |
+| 128K | Q8_0 | Text, MTP or vision | Text or vision, DSpark for AtomicChat vision only | Text |
+
+Inkling DSpark uses the matched Q8_0 sidecar on Radeon at depth 2 for Unsloth or depth 3 for AtomicChat. The table summarizes the [75 validated upstream profiles](benchmarks/README.md).
 
 At 96K Q8_0, Qwen RVN at 30:70 measured 249.69 PP on cold text and 15.59 TG on its cached continuation. Enabling MTP and vision changed that to 221.32 PP and 29.08 TG on the one-image fixture. At 128K Q8_0, plain text measured **224–233 PP / 14.6–15.0 TG** across Qwen variants (cold PP and cached-continuation TG) and **316–391 PP / 33.1–34.4 TG** across Inkling variants, using the per-model settings and approximately 105K occupied positions. [Qwen samples](benchmarks/qwen/serving-samples.csv) · [Inkling samples](benchmarks/inkling/serving-samples.csv)
 
@@ -60,9 +63,15 @@ At 96K Q8_0, Qwen RVN at 30:70 measured 249.69 PP on cold text and 15.59 TG on i
 - **Qwen cold text:** Start at 36:64 for 32K F16. Against 30:70, Unsloth’s median cold TTFT improved 8.6% over three runs per split. RVN and OrcaRouter each improved approximately 9% in single matched pairs. Loaded decode fell slightly. Use the distinct feature layouts for MTP and vision.
 - **Qwen generation:** At 32K F16 and 30:70, embedded MTP raised loaded decode from about 18 to 42–44 tok/s on selected text fixtures at the cost of slower prefill and extra Radeon allocations. It is most promising for longer outputs or reused prefixes. Output changes on a code fixture limit the quality claim.
 - **Inkling:** Use CUDA-first 6:43 to keep repeated weights and their per-visit state on Radeon. Raising batch/microbatch together to 1024/256 cut 32K text cold TTFT by 11–13 s. On OrcaRouter alone, Radeon-only 32K Q8_0 achieved 51.73 TG versus 43.64 on the matched mixed Q8_0 control, with less free VRAM and slightly slower cold TTFT.
-- **Inkling DSpark:** Radeon placement sped up a cached Unsloth turn by 15%, added about 1 GiB of active Radeon usage, and made the cold turn 1.2% slower. Keep draft off for general use.
+- **Inkling DSpark:** The populated 32K text tests cut cached wall time from 2.96 to 2.51 s for Unsloth and 6.55 to 4.24 s for AtomicChat. Drafts added about 1 GiB on Radeon and slightly slowed both cold turns. Use draft off for cold latency and the qualified rows for decode-heavy or cached turns. [DSpark results and settings](docs/inkling.md#dspark-compatibility-and-settings)
 - **Thunderbolt and allocation:** The tested mixed backend staged copies through host memory. CUDA → Radeon took about 55 µs for 20 KiB and 2.83 ms for 5 MiB. Keep GPU boundaries few and verify model, KV, compute and projector allocations. An offload count alone missed multi-GiB host fallback on an older Inkling build.
-- **Optimization:** The measured runtime layout and batching changes provided the practical gains. The tested Vulkan norm, matvec, routing and attention changes showed no material end-to-end benefit. For further tuning, measure graph boundaries, active transfers and verification cost on the target workload.
+- **Optimization:** The measured runtime layout and batching changes provided the practical gains. The tested Vulkan norm, matvec, routing and attention changes showed no material end-to-end benefit.
+
+## Engine choice
+
+Upstream b12881 remains the preferred engine for this hardware and model set. The Unsloth mix showed no material gain on populated Qwen 32K text. On AtomicChat 32K DSpark it decoded 10.6% faster and used about 360 MiB less peak Radeon VRAM, while cold wall time increased 6.5%. The same mix fell back to host weights on the scaled-expert Inkling Unsloth target.
+
+InkWeave completed the short Qwen image pilot faster and ran Qwen 96K text without the Radeon residency gaps seen in the paired upstream controls. Its 96K cold turns were 6.7–7.7% slower, while cached MTP was faster. The tested InkWeave build rejected the three Inkling targets at load. These are revision-, workload- and hardware-specific results. [Matched engine comparisons](docs/engine-comparison.md)
 
 ## Reproduce and inspect the data
 

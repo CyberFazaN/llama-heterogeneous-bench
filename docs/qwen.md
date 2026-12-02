@@ -33,3 +33,7 @@ Use [the base command](methodology.md) and the [per-mode matrix](../benchmarks/q
 At 128K plain text, the original cold probes used eight output evaluations. The approximately 14.6–15.0 tok/s loaded decode figures come from the separate cached continuation. A cached suffix with 104,597 reused positions and 267 new evaluations produced first content in about 2.66–2.72 s. [Serving samples](../benchmarks/qwen/serving-samples.csv)
 
 A short benign code edit at 32K capacity showed byte-identical MTP on/off outputs and approximately 2.2–2.3× TG across the three variants. A later Python fixture found a missing import at MTP depths 1, 2 and 3. Speculative verification can shift near-tied rankings, and acceptance varies with the task. [Optimization findings](optimization-findings.md)
+
+## Engine controls
+
+The matched engine study used a separate deterministic recall fixture on the Unsloth GGUF. Both alternate builds were comparable to upstream on populated 32K text. In the 96K InkWeave pair, upstream served correct output but failed the newer residency screen. The rates above retain their original revision and workload scope. [Engine comparison](engine-comparison.md#qwen38-27b-unsloth-ud-q4_k_m)
