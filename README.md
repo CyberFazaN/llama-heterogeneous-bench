@@ -1,85 +1,32 @@
 # Heterogeneous GPU inference with llama.cpp
 
-Can a laptop GPU and a Thunderbolt eGPU serve models that exceed either card’s VRAM? On this Linux setup, CUDA and RADV layer splitting served six GGUFs at up to 128K allocated positions. The best split depended on model architecture, and the fastest cold-prompt configuration sometimes decoded more slowly.
+Can a laptop GPU and a Thunderbolt eGPU serve models that exceed either card’s VRAM? This study measures how prompt processing, generation, and memory headroom change as a context fills on a mixed CUDA and RADV system.
 
-## Test environment
+**Unified Context Benchmark v1** covers **191 validated configurations**, **14 model artifacts**, and **907 measured checkpoint pairs**. Every selected configuration has a complete curve. The campaign spans 32K–256K allocated positions across Qwen3.8 27B, Inkling 2 Mini, and Cyber Tiel Coder 35B-A3B. It includes text, single-image vision, embedded MTP, DSpark, two Radeon-only controls, and a separately identified set of Cyber Tiel CPU expert-offload configurations.
 
-| Component | Tested configuration |
+The host uses an RTX 4060 Laptop GPU (8 GB, CUDA), an RX 6900 XT (16 GB, RADV/Vulkan) over Thunderbolt 4, and a Core i9-13900H with 46.67 GiB OS-visible RAM. The campaign ran on Arch Linux with upstream llama.cpp **b12933**, commit `51b2562cd`. [Environment and placement](docs/hardware.md)
+
+![Local PP and generation rates for three configurations, plotted against actual occupied context](figures/example-curves.svg)
+
+Markers show measured checkpoints. Lines connect observations as a reading aid. The configurations use different models and workloads.
+
+## What the measurements show
+
+| Comparison | Result |
 | --- | --- |
-| Laptop GPU | NVIDIA GeForce RTX 4060 Laptop GPU, Ada AD107M, 8 GB GDDR6, CUDA, NVIDIA 620.73.04 |
-| External GPU | AMD Radeon RX 6900 XT, RDNA 2 Navi 21 / gfx1030, 16 GB GDDR6, RADV Vulkan, Mesa 26.3.1-arch1.3, `rebar: 0` |
-| Connection | Thunderbolt 4 host, negotiated 40 Gb/s raw per direction |
-| Host | Intel Core i9-13900H, 6 P-cores + 8 E-cores, 20 threads, approximately 46 GiB OS-visible RAM |
-| Software | Arch Linux, kernel 7.3.6-arch1-1, CUDA Toolkit 13.5.0, GNU 16.2.1 |
-| llama.cpp | Primary build [b12881](https://github.com/ggml-org/llama.cpp/commit/779b413a673d8c05b3be7c7108bf5d5e45841f9b) (`779b413a673d8c05b3be7c7108bf5d5e45841f9b`). Historical feature matrix [b12866](https://github.com/ggml-org/llama.cpp/commit/81a22ceb7bf3026860664cc08d8918849c7ad65d) (`81a22ceb7bf3026860664cc08d8918849c7ad65d`). |
+| Initial to Near across all 191 curves | Median local prompt processing (PP) fell **51.5%**, generation (TG) **20.2%**, and cumulative incremental PP **37.5%**. |
+| Larger allocations at the same 8,192 occupied positions, 80 compatible comparisons | Median change was **−0.15% PP** and **−0.06% TG**. Full-run free VRAM minima fell by a median **348 MiB CUDA / 979 MiB Radeon**. |
+| Embedded MTP against speculation off | Dense Qwen gained **76.8% median Near TG** in 17 matched pairs. Cyber Tiel IQ4_XS moved from **+15.4% Initial** to **−5.9% Near** across eight matched pairs. |
+| Inkling DSpark against speculation off | Seven matched pairs gained **39.6% median Near TG**. Two started slower and crossed above their controls by the next measured depth. |
+| Long context without CPU expert offload | Cyber Tiel IQ4_XS, 256K allocation, speculation off reached **249,036 occupied positions** in both text and vision at about **176 local PP / 35 TG**. Both GPUs retained over 1 GiB of sampled free VRAM in those runs. |
 
-[Hardware and backend notes](docs/hardware-and-backends.md) include vendor specifications, measured transfer rates and residency checks.
+Each checkpoint pairs a 512-position text prefill probe with a 256-token continuation. Near is adaptive and leaves space in the slot. The rates describe one workload per configuration and depth on this host. Local PP, bulk ingestion, cold prefill, and end-to-end response latency describe different operations. [Benchmark methodology](docs/methodology.md) · [Analysis and limitations](docs/analysis.md)
 
-## Models
+## Explore and reproduce
 
-| Target | GGUF quantization | Options tested |
-| --- | --- | --- |
-| Qwen3.8 27B Unsloth | UD-Q4_K_M | Embedded MTP, BF16 vision projector |
-| Qwen3.8 27B RVN | Q4_K_M multilingual MTP | Embedded MTP, Q8_0 vision projector |
-| Qwen3.8 27B OrcaRouter | Q4_K_M | Embedded MTP, F16 vision projector |
-| Inkling 2 Mini Unsloth | UD-Q4_K_M mixed | BF16 vision projector, Q8_0 DSpark sidecar |
-| Inkling 2 Mini AtomicChat | AD-Q4_K mixed | BF16 vision projector, Q8_0 DSpark sidecar |
-| Inkling 2 Mini OrcaRouter | Mix-16G, 4.82 bpw | Text |
+- Browse the [configuration index](data/v1/results/README.md) for all 14 artifacts and 191 configurations. Model tables show Initial, Mid, and Near rates with the exact Near occupancy.
+- Download [all checkpoints](data/v1/checkpoints.csv), [effective server arguments and metadata](data/v1/metadata.json), or [raw telemetry](data/v1/telemetry.tar.gz). The [data dictionary](data/v1/README.md) explains joins, fields, phase summaries, and missing values.
+- Rebuild tables and figures from public data or reconstruct a benchmark workload using the [reproduction instructions](docs/reproduce.md).
+- Read the [placement remediation](legacy/remediation/README.md) for the seven resolved Radeon headroom cases. Earlier cold-prefill, backend, and fork experiments are in the [historical archive](legacy/README.md).
 
-Quantization names describe mixed tensor recipes. The model reports link to publishers and list the exact files.
-
-## Populated 32K text
-
-Single-slot b12881, F16 K/V, Flash Attention, speculation and vision disabled. PP is evaluated prompt tokens per second. TG is evaluated output tokens per second, including any reasoning. TTFT is wall time to first visible content. The Qwen analysis and Inkling recall workloads are separate cohorts. Use each row to size a configuration and compare rates only within matched workload pairs.
-
-| Model | CUDA:Radeon | Batch / microbatch | Prompt positions | PP | TG | TTFT (s) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Qwen Unsloth | 36:64 | 512/256 | 26,214 | 528.79 | 18.20 | 49.58 |
-| Qwen RVN | 36:64 | 512/256 | 26,214 | 580.05 | 17.69 | 45.20 |
-| Qwen OrcaRouter | 36:64 | 512/256 | 26,214 | 575.67 | 17.80 | 45.54 |
-| Inkling Unsloth | 6:43 | 1024/256 | 26,203 | 565.15 | 41.67 | 49.76 |
-| Inkling AtomicChat | 6:43 | 1024/256 | 26,203 | 585.68 | 43.09 | 48.01 |
-| Inkling OrcaRouter | 6:43 | 1024/256 | 26,203 | 572.45 | 41.47 | 47.95 |
-
-The primary rows used GPU-resident inference layers and KV, with the expected host-mapped token embeddings. Sampled counters found no spill in these selected runs. Headroom depends on other GPU workloads.
-
-## Context and feature envelope
-
-K denotes 1,024 positions. Long-context tests generally filled about 80% of the slot. Vision used a single image and the matching projector on CUDA.
-
-| Capacity | K/V | Qwen variants | Inkling Unsloth / AtomicChat | Inkling OrcaRouter |
-| --- | --- | --- | --- | --- |
-| 32K | F16 | Text, MTP, vision, MTP + vision | Text or vision, both with optional DSpark | Text |
-| 64K | F16 | Text, MTP, vision, MTP + vision | Text or vision, DSpark for vision | Text |
-| 96K | Q8_0 | Text, MTP, vision, MTP + vision | Text or vision, DSpark for vision | Text |
-| 128K | Q8_0 | Text, MTP or vision | Text or vision, DSpark for AtomicChat vision only | Text |
-
-Inkling DSpark uses the matched Q8_0 sidecar on Radeon at depth 2 for Unsloth or depth 3 for AtomicChat. The table summarizes the [75 validated upstream profiles](benchmarks/README.md).
-
-At 96K Q8_0, Qwen RVN at 30:70 measured 249.69 PP on cold text and 15.59 TG on its cached continuation. Enabling MTP and vision changed that to 221.32 PP and 29.08 TG on the one-image fixture. At 128K Q8_0, plain text measured **224–233 PP / 14.6–15.0 TG** across Qwen variants (cold PP and cached-continuation TG) and **316–391 PP / 33.1–34.4 TG** across Inkling variants, using the per-model settings and approximately 105K occupied positions. [Qwen samples](benchmarks/qwen/serving-samples.csv) · [Inkling samples](benchmarks/inkling/serving-samples.csv)
-
-## Configuration choices
-
-- **Qwen cold text:** Start at 36:64 for 32K F16. Against 30:70, Unsloth’s median cold TTFT improved 8.6% over three runs per split. RVN and OrcaRouter each improved approximately 9% in single matched pairs. Loaded decode fell slightly. Use the distinct feature layouts for MTP and vision.
-- **Qwen generation:** At 32K F16 and 30:70, embedded MTP raised loaded decode from about 18 to 42–44 tok/s on selected text fixtures at the cost of slower prefill and extra Radeon allocations. It is most promising for longer outputs or reused prefixes. Output changes on a code fixture limit the quality claim.
-- **Inkling:** Use CUDA-first 6:43 to keep repeated weights and their per-visit state on Radeon. Raising batch/microbatch together to 1024/256 cut 32K text cold TTFT by 11–13 s. On OrcaRouter alone, Radeon-only 32K Q8_0 achieved 51.73 TG versus 43.64 on the matched mixed Q8_0 control, with less free VRAM and slightly slower cold TTFT.
-- **Inkling DSpark:** The populated 32K text tests cut cached wall time from 2.96 to 2.51 s for Unsloth and 6.55 to 4.24 s for AtomicChat. Drafts added about 1 GiB on Radeon and slightly slowed both cold turns. Use draft off for cold latency and the qualified rows for decode-heavy or cached turns. [DSpark results and settings](docs/inkling.md#dspark-compatibility-and-settings)
-- **Thunderbolt and allocation:** The tested mixed backend staged copies through host memory. CUDA → Radeon took about 55 µs for 20 KiB and 2.83 ms for 5 MiB. Keep GPU boundaries few and verify model, KV, compute and projector allocations. An offload count alone missed multi-GiB host fallback on an older Inkling build.
-- **Optimization:** The measured runtime layout and batching changes provided the practical gains. The tested Vulkan norm, matvec, routing and attention changes showed no material end-to-end benefit.
-
-## Engine choice
-
-Upstream b12881 remains the preferred engine for this hardware and model set. The Unsloth mix showed no material gain on populated Qwen 32K text. On AtomicChat 32K DSpark it decoded 10.6% faster and used about 360 MiB less peak Radeon VRAM, while cold wall time increased 6.5%. The same mix fell back to host weights on the scaled-expert Inkling Unsloth target.
-
-InkWeave completed the short Qwen image pilot faster and ran Qwen 96K text without the Radeon residency gaps seen in the paired upstream controls. Its 96K cold turns were 6.7–7.7% slower, while cached MTP was faster. The tested InkWeave build rejected the three Inkling targets at load. These are revision-, workload- and hardware-specific results. [Matched engine comparisons](docs/engine-comparison.md)
-
-## Reproduce and inspect the data
-
-- [Build, launch commands and benchmark methodology](docs/methodology.md)
-- [Hardware, transfers and backend behavior](docs/hardware-and-backends.md)
-- [Qwen model and context findings](docs/qwen.md) · [Qwen profiles](benchmarks/qwen/profiles.csv)
-- [Inkling placement and drafting findings](docs/inkling.md) · [Inkling profiles](benchmarks/inkling/profiles.csv)
-- [Runtime and source optimization findings](docs/optimization-findings.md)
-- [Benchmark data and column definitions](benchmarks/README.md)
-
-Original text and measurement data are available under [CC BY 4.0](LICENSE).
+The selected inventory covers one hardware stack and one pinned engine build. The curves describe sampled operating points with reserve and guard checks. Capacity-end stability, portability to other systems, and model quality fall outside the measurement scope.

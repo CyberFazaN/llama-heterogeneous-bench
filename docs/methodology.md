@@ -1,71 +1,46 @@
-# Reproduction and measurement
+# Unified Context Benchmark v1
 
-## Build and select devices
+The benchmark uses a single reserved server slot, fixed effective runtime options, a seeded text corpus, and native server timing counters. Allocated capacity is the slot limit. Occupancy counts the positions already populated **before** the local PP probe, including special tokens and image positions where applicable. TG begins 512 positions later.
 
-Build the exact revision with CUDA and Vulkan development dependencies installed. The reference build used native CPU tuning, OpenMP, static backends and CUDA graphs. Use each CSV row’s commit for historical reproduction. The build below omits the optional UI, which the API measurements do not need.
+## Checkpoints
 
-```bash
-git clone https://github.com/ggml-org/llama.cpp.git
-cd llama.cpp
-git checkout 779b413a673d8c05b3be7c7108bf5d5e45841f9b
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_NATIVE=ON -DGGML_OPENMP=ON -DGGML_CUDA=ON -DGGML_CUDA_GRAPHS=ON -DGGML_VULKAN=ON \
-  -DGGML_BACKEND_DL=OFF -DBUILD_SHARED_LIBS=OFF -DCMAKE_CUDA_ARCHITECTURES=89-real \
-  -DLLAMA_BUILD_UI=OFF
-cmake --build build --target llama-server llama-bench
-export LC_ALL=C CUDA_DEVICE_ORDER=PCI_BUS_ID
-unset GGML_VK_ALLOW_GRAPHICS_QUEUE GGML_VK_MAX_NODES_PER_SUBMIT
-SERVER=./build/bin/llama-server
-"$SERVER" --version
-"$SERVER" --list-devices
-```
+| Allocation (K = 1,024) | Initial | Quarter | Mid | Three-quarters | Near default | Actual Near |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32K | 8,192 | merged | 16,384 | 24,576 | 85% | 27,852 |
+| 64K | 8,192 | 16,384 | 32,768 | 49,152 | 90% | 58,982 |
+| 96K | 8,192 | 24,576 | 49,152 | 73,728 | 92% | 90,439 |
+| 128K | 8,192 | 32,768 | 65,536 | 98,304 | 94% | 123,207 |
+| 160K | 8,192 | 40,960 | 81,920 | 122,880 | 95% | 155,648 |
+| 192K | 8,192 | 49,152 | 98,304 | 147,456 | 95% | 186,777 |
+| 224K | 8,192 | 57,344 | 114,688 | 172,032 | 95% | 217,907 |
+| 256K | 8,192 | 65,536 | 131,072 | 196,608 | 95% | 249,036 |
 
-Set `CUDA` and `RADV` to the reported CUDA RTX and Vulkan RX 6900 XT device names, then set `MODEL` to the exact GGUF path. Keep shader and CUDA caches in a consistent warm/cold state across arms. For isolated caches, set `MESA_SHADER_CACHE_DIR` and `CUDA_CACHE_PATH` to writable experiment directories. [Pinned build documentation](https://github.com/ggml-org/llama.cpp/blob/779b413a673d8c05b3be7c7108bf5d5e45841f9b/docs/build.md)
+Near is the smaller of the rounded-down percentage target and capacity minus reserve. The reserve is the greater of 4,096 positions and the probe plus continuation and any additional overhead outside the measured prefix. The released curves all used a 4,096-position reserve. The actual unoccupied tail can be larger. An admissible Near must be deeper than Three-quarters. At 32K, Initial also serves as Quarter.
 
-## 32K server commands
+## Context construction and timing
 
-Run one server at a time. Both commands use GPU layer offload, one slot, F16 KV and Flash Attention. For the b12881 cold Qwen Unsloth A32 replay, the original command omitted explicit `--jinja`. The two derivative targets used it.
+1. Reconstruct the corpus from eight files at the pinned upstream revision. Split each file into 80-line chunks, shuffle with seed 731 and join with two newlines. Pre-tokenize with the target tokenizer and put the same task cue at the end of each probe. The metadata records file and corpus hashes.
+2. Build the prefix to an exact checkpoint with a zero-continuation request. The server may sample one token for logits. Its generation time is outside PP. At each subsequent checkpoint, extend the same slot prefix. Verify reuse and the newly evaluated count from native timings.
+3. At each checkpoint send a 512-position text suffix followed by a 256-token continuation in the same request. Require `cache_n` to equal the checkpoint, `prompt_n` to equal 512, and exactly 256 returned IDs with a limit stop and no truncation or context shift. Use temperature 0, seed 731 and EOS suppression for the paired workload. All 907 pairs meet the same length contract.
+4. Commit the probe text to the canonical prefix and discard the generated branch. Repair the cached prefix in a separate request before the next expansion. All 716 such repairs replayed four positions. Server log windows separate restore/media events from timed buildup and probes. A restore, recomputation or new media encode contaminates the affected measurement.
 
-```bash
-# Qwen text
-"$SERVER" --offline -m "$MODEL" -dev "$CUDA,$RADV" -ngl 99 \
-  --fit off -sm layer -ts 36,64 -t 6 -b 512 -ub 256 -fa on \
-  -ctk f16 -ctv f16 -c 32768 -np 1 --cache-ram 0 \
-  --no-warmup --no-context-shift --no-mmproj --spec-type none \
-  -lv 4 --host 127.0.0.1 --port 8080
+| Metric | Numerator and timer |
+| --- | --- |
+| Local PP | 512 newly processed text positions divided by the probe's `prompt_ms` in seconds. |
+| Interval PP | Committed new positions divided by summed PP time between two checkpoints. Includes the previous probe once and the subsequent bulk expansion. Initial has no interval. |
+| Cumulative incremental PP | Total committed new positions divided by total committed PP time from origin through the checkpoint. The origin is zero in text runs and the end of the mixed seed in vision runs. |
+| Cold PP | Initial zero-reuse text buildup only. Available for 93 text runs. Historical deep cold rates are archived separately. |
+| TG | 256 returned tokens divided by `predicted_ms` in seconds. The native displayed rate uses **255** over the same timer in all 907 pairs. The benchmark rate is 0.392% higher. Relative comparisons are unchanged when conventions are applied consistently. |
+| Draft acceptance | Accepted drafts divided by proposed drafts. Empty on speculation-off rows or when no denominator exists. |
 
-# Inkling text
-"$SERVER" --offline -m "$MODEL" -dev "$CUDA,$RADV" -ngl all \
-  --fit off -sm layer -ts 6,43 -t 6 -tb 6 -b 1024 -ub 256 -fa on \
-  -ctk f16 -ctv f16 -c 32768 -np 1 --cache-ram 0 \
-  --jinja --chat-template-kwargs '{"reasoning_effort":"none"}' \
-  --no-mmproj --spec-type none -lv 4 --host 127.0.0.1 --port 8080
-```
+Rate timers exclude HTTP, cooldowns and discarded branch work. The native timing is a generation-phase measurement. Time to first token and session wall time are separate metrics.
 
-Use the [Qwen](qwen.md) and [Inkling](inkling.md) flag changes for other modes. In the later Inkling B-series screens, also use `--no-warmup --no-context-shift`. The earlier populated Inkling matrix and these later screens used different fixture/session controls. Keep the results in their respective cohorts.
+## Vision
 
-## Requests and checks
+Vision runs load the validated projector and begin with a fixed synthetic image. The Inkling server path needs the trailing text `Reference material:` after the media marker to obtain logits with the pinned projector. Preserve that text in every later prefix. Tokenize and verify stable exact text cuts for media requests. Mixed seed timing includes media work and is reported separately. Local probes perform new text work while reusing the image prefix. Two opposite-color image controls and a text reset verify that the enabled features respond correctly.
 
-Use a fresh single-slot server per measured arm. Wait for readiness and record startup time separately. Submit the same tokenized prompt within each pair. A practical stand-in for the original recall workload is a synthetic inventory with a unique key near the start, filler to roughly 80% of the slot, and a final request for the key and a fixed-format response. Tune the length using the server tokenizer and account for chat-template tokens. For Qwen analysis use a deterministic technical prompt and stable output budget. The checked-in data records timings and token counts. The original prompt corpus and complete API payloads remain private, so new fixtures reproduce the method and operating points.
+## Resource and correctness gates
 
-```bash
-# prompt.txt contains your synthetic fixture.
-jq -n --rawfile prompt prompt.txt '{
-  messages: [{role:"user", content:$prompt}],
-  temperature: 0, seed: 731, max_tokens: 768, cache_prompt: false,
-  stream: true, stream_options: {include_usage:true}
-}' > request.json
-curl --fail-with-body --no-buffer --max-time 1200 \
-  -H 'Content-Type: application/json' --data-binary @request.json \
-  http://127.0.0.1:8080/v1/chat/completions
-```
+Serialize runs and leave at least five seconds between independent trials after teardown. The workload also cools down between timed requests. Verify target, draft, projector, KV and recurrent placement before accepting timings. Maintain device-specific sampled VRAM floors, preferring 512 MiB and using 400 MiB or selected documented 300 MiB floors. Check available host RAM against the recorded requirement, exact CPU expert overrides where applicable, zero sampled process swap, and zero active Radeon requested-minus-resident VRAM gap. Require both the full Near pair and the feature controls.
 
-Timestamp request send, first visible content and stream completion with a monotonic clock. Capture server timings and record PP, TG, actual prompt and output evaluations, slot reuse, stop reason, draft proposals/accepts and minimum per-card free VRAM. Separate first visible content from first reasoning token. Check recalled content, output length and format, and reset with an unrelated prompt. For cache testing, switch `cache_prompt` on, reuse the prefix with a changed suffix and verify the actual reused position count. For vision, supply a small image via the chat API and swap the color between requests to test grounding.
-
-The research serialized GPU steps with at least 60 seconds between them. For close decisions, alternate the arms, repeat independently and retain per-run variability. Greedy equality is fixture-specific. Throughput comparisons with different reasoning lengths, caps, KV or workload need that context. Synthetic `llama-bench` PP/TG and failed diagnostic requests belong outside the primary serving table. [Pinned server API](https://github.com/ggml-org/llama.cpp/tree/779b413a673d8c05b3be7c7108bf5d5e45841f9b/tools/server)
-
-## DSpark and engine comparison fixtures
-
-The populated DSpark and engine comparisons used a deterministic 48-line recall task at temperature 0 and seed 731. Pad the inventory with tokenized filler to about 80% of the slot, reserving room for template overhead and output. Ask for the key or the right-hand rectangle’s color followed by the numbers 1 through 48, each on its own line. The engine comparison used a 768-token output limit. Use `chat_template_kwargs` with `enable_thinking: false` for Qwen or `reasoning_effort: "none"` for Inkling. Inkling can still emit reasoning. For the cached text arm, repeat the same prompt with `cache_prompt: true`. For vision, use a contrasting image in a fresh request. The final unrelated reset must return exactly `PONG`.
-
-Report actual prompt and output evaluations from server timings. The shorter Qwen image pilot used 5,120 occupied positions. Compare nominal split and observed placement independently across engines. Record target, KV, draft and projector buffer sizes and verify layer placement. The newer residency screen disqualified arms with an active Radeon requested-minus-resident gap or server swap, even when the answer was correct.
+The workload captures general telemetry at about 1 Hz with faster safety sampling. Guards can terminate a run before a requested operation finishes. A guard hit identifies a detected resource threshold crossing, while a complete curve identifies measured operation with the configured reserve. These outcomes do not establish a hard runtime context limit or isolate the source of a transient memory event. See the [telemetry schema](../data/v1/README.md#telemetry) and [resolved placement cases](../legacy/remediation/README.md).

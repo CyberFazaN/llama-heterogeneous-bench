@@ -1,0 +1,125 @@
+{
+  "curves": 191,
+  "pairs": 907,
+  "models": 14,
+  "by_capacity": {
+    "32768": 48,
+    "65536": 37,
+    "98304": 32,
+    "131072": 30,
+    "163840": 17,
+    "196608": 11,
+    "229376": 8,
+    "262144": 8
+  },
+  "near_median_change_pct": {
+    "local_pp": -51.4964562877114,
+    "tg": -20.149803185981053,
+    "cumulative_pp": -37.50940540200979
+  },
+  "near_tg_increased": [
+    "cyber-tiel-iq4-xs-cbaf2fe96779",
+    "inkling-atomicchat-0c059985af29",
+    "inkling-atomicchat-iq4-xs-1c3d191aeae0",
+    "inkling-unsloth-1bfd71b5ee23",
+    "inkling-unsloth-9717ee611f36",
+    "inkling-unsloth-c2069fb21b86",
+    "inkling-unsloth-iq4-xs-dad52ea9edb9",
+    "inkling-unsloth-iq4-xs-e5d213a7c98b",
+    "qwen-unsloth-iq4-xs-35cb96cecf17"
+  ],
+  "adjacent_increases": {
+    "local_pp": 10,
+    "tg": 67
+  },
+  "capacity_at_initial": {
+    "n": 80,
+    "local_pp_pct": -0.15442813271296374,
+    "tg_pct": -0.061362860514335704,
+    "min_cuda_delta": -348.0,
+    "min_amd_delta": -978.50390625
+  },
+  "speculation": {
+    "Dense Qwen MTP": {
+      "initial": {
+        "n": 17,
+        "tg_pct": 91.59884268553556,
+        "local_pp_pct": -5.174391694849323
+      },
+      "quarter": {
+        "n": 11,
+        "tg_pct": 95.61851688781553,
+        "local_pp_pct": -6.674249714818559
+      },
+      "mid": {
+        "n": 17,
+        "tg_pct": 87.36327002834041,
+        "local_pp_pct": -6.856083335851604
+      },
+      "three_quarters": {
+        "n": 17,
+        "tg_pct": 84.55647597831867,
+        "local_pp_pct": -7.283014241732411
+      },
+      "near": {
+        "n": 17,
+        "tg_pct": 76.7762692578676,
+        "local_pp_pct": -7.2312919808918625
+      }
+    },
+    "Cyber Tiel IQ4_XS MTP": {
+      "initial": {
+        "n": 8,
+        "tg_pct": 15.388722560786627,
+        "local_pp_pct": -6.771001251272901
+      },
+      "quarter": {
+        "n": 8,
+        "tg_pct": 18.081325626785294,
+        "local_pp_pct": -8.222356995129593
+      },
+      "mid": {
+        "n": 8,
+        "tg_pct": 2.6453810018484902,
+        "local_pp_pct": -11.129924982685719
+      },
+      "three_quarters": {
+        "n": 8,
+        "tg_pct": 0.7004462809676482,
+        "local_pp_pct": -12.8061257750337
+      },
+      "near": {
+        "n": 8,
+        "tg_pct": -5.864815757222065,
+        "local_pp_pct": -12.983517416856222
+      }
+    },
+    "Inkling DSpark": {
+      "initial": {
+        "n": 7,
+        "tg_pct": 19.197811257314655,
+        "local_pp_pct": -1.9967052789962692
+      },
+      "quarter": {
+        "n": 6,
+        "tg_pct": 32.1576987596802,
+        "local_pp_pct": -1.9367474435013687
+      },
+      "mid": {
+        "n": 7,
+        "tg_pct": 31.915894639205234,
+        "local_pp_pct": -1.6031380855200839
+      },
+      "three_quarters": {
+        "n": 7,
+        "tg_pct": 32.770092034612034,
+        "local_pp_pct": -1.9067661173591155
+      },
+      "near": {
+        "n": 7,
+        "tg_pct": 39.62758914795479,
+        "local_pp_pct": -2.043606884082172
+      }
+    }
+  }
+}

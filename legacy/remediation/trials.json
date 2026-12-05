@@ -1,0 +1,550 @@
+[
+  {
+    "original_profile_id": "cyber-tiel-q4-k-xl-40e799eef4c9",
+    "profile_id": "cyber-tiel-q4-k-xl-b09816db6ea1",
+    "method": "unified-context-v1",
+    "selected": true,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "split": "27,57",
+      "cpu_expert_layers": [
+        0,
+        1,
+        13,
+        14,
+        15,
+        16
+      ],
+      "cpu_override_tensors": [
+        "blk.0.ffn_down_exps.weight",
+        "blk.0.ffn_gate_exps.weight",
+        "blk.0.ffn_up_exps.weight",
+        "blk.1.ffn_down_exps.weight",
+        "blk.1.ffn_gate_exps.weight",
+        "blk.1.ffn_up_exps.weight",
+        "blk.13.ffn_down_exps.weight",
+        "blk.13.ffn_gate_exps.weight",
+        "blk.13.ffn_up_exps.weight",
+        "blk.14.ffn_down_exps.weight",
+        "blk.14.ffn_gate_exps.weight",
+        "blk.14.ffn_up_exps.weight",
+        "blk.15.ffn_down_exps.weight",
+        "blk.15.ffn_gate_exps.weight",
+        "blk.15.ffn_up_exps.weight",
+        "blk.16.ffn_down_exps.weight",
+        "blk.16.ffn_gate_exps.weight",
+        "blk.16.ffn_up_exps.weight"
+      ],
+      "host_expert_mib": 2882.0
+    },
+    "minimum_free_mib": {
+      "cuda": 1085.0,
+      "amd": 849.289
+    },
+    "floors": {
+      "cuda": 512,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "quarter",
+      "mid",
+      "three_quarters",
+      "near"
+    ],
+    "initial_pp": 358.50299791129993,
+    "initial_tg": 71.22528920666991
+  },
+  {
+    "original_profile_id": "cyber-tiel-q4-k-xl-40e799eef4c9",
+    "profile_id": "cyber-tiel-q4-k-xl-b09816db6ea1",
+    "method": "remediation-prefix-screen-v1",
+    "selected": false,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "split": "27,57",
+      "cpu_expert_layers": [
+        0,
+        1,
+        13,
+        14,
+        15,
+        16
+      ],
+      "cpu_override_tensors": [
+        "blk.0.ffn_down_exps.weight",
+        "blk.0.ffn_gate_exps.weight",
+        "blk.0.ffn_up_exps.weight",
+        "blk.1.ffn_down_exps.weight",
+        "blk.1.ffn_gate_exps.weight",
+        "blk.1.ffn_up_exps.weight",
+        "blk.13.ffn_down_exps.weight",
+        "blk.13.ffn_gate_exps.weight",
+        "blk.13.ffn_up_exps.weight",
+        "blk.14.ffn_down_exps.weight",
+        "blk.14.ffn_gate_exps.weight",
+        "blk.14.ffn_up_exps.weight",
+        "blk.15.ffn_down_exps.weight",
+        "blk.15.ffn_gate_exps.weight",
+        "blk.15.ffn_up_exps.weight",
+        "blk.16.ffn_down_exps.weight",
+        "blk.16.ffn_gate_exps.weight",
+        "blk.16.ffn_up_exps.weight"
+      ],
+      "host_expert_mib": 2882.0
+    },
+    "minimum_free_mib": {
+      "cuda": 1085.0,
+      "amd": 1458.309
+    },
+    "floors": {
+      "cuda": 512,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "screen_end"
+    ],
+    "initial_pp": 361.29181582302914,
+    "initial_tg": 72.3907175871269
+  },
+  {
+    "original_profile_id": "cyber-tiel-q4-k-xl-513b743cfed1",
+    "profile_id": "cyber-tiel-q4-k-xl-00078ee4125e",
+    "method": "unified-context-v1",
+    "selected": true,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "cpu_expert_layers": [
+        12,
+        13
+      ],
+      "cpu_override_tensors": [
+        "blk.12.ffn_down_exps.weight",
+        "blk.12.ffn_gate_exps.weight",
+        "blk.12.ffn_up_exps.weight",
+        "blk.13.ffn_down_exps.weight",
+        "blk.13.ffn_gate_exps.weight",
+        "blk.13.ffn_up_exps.weight"
+      ],
+      "host_expert_mib": 928.0
+    },
+    "minimum_free_mib": {
+      "cuda": 995.0,
+      "amd": 760.473
+    },
+    "floors": {
+      "cuda": 512,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "quarter",
+      "mid",
+      "three_quarters",
+      "near"
+    ],
+    "initial_pp": 514.8957738320314,
+    "initial_tg": 83.14849574302437
+  },
+  {
+    "original_profile_id": "cyber-tiel-q4-k-xl-513b743cfed1",
+    "profile_id": "cyber-tiel-q4-k-xl-00078ee4125e",
+    "method": "remediation-prefix-screen-v1",
+    "selected": false,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "cpu_expert_layers": [
+        12,
+        13
+      ],
+      "cpu_override_tensors": [
+        "blk.12.ffn_down_exps.weight",
+        "blk.12.ffn_gate_exps.weight",
+        "blk.12.ffn_up_exps.weight",
+        "blk.13.ffn_down_exps.weight",
+        "blk.13.ffn_gate_exps.weight",
+        "blk.13.ffn_up_exps.weight"
+      ],
+      "host_expert_mib": 928.0
+    },
+    "minimum_free_mib": {
+      "cuda": 997.0,
+      "amd": 1186.5
+    },
+    "floors": {
+      "cuda": 512,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "screen_end"
+    ],
+    "initial_pp": 519.78534489585,
+    "initial_tg": 83.57712716031365
+  },
+  {
+    "original_profile_id": "cyber-tiel-q4-k-xl-9dce8d5c6baf",
+    "profile_id": "cyber-tiel-q4-k-xl-0c9adb80cbfe",
+    "method": "unified-context-v1",
+    "selected": true,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "split": "27,57",
+      "cpu_expert_layers": [
+        0,
+        1,
+        13,
+        14
+      ],
+      "cpu_override_tensors": [
+        "blk.0.ffn_down_exps.weight",
+        "blk.0.ffn_gate_exps.weight",
+        "blk.0.ffn_up_exps.weight",
+        "blk.1.ffn_down_exps.weight",
+        "blk.1.ffn_gate_exps.weight",
+        "blk.1.ffn_up_exps.weight",
+        "blk.13.ffn_down_exps.weight",
+        "blk.13.ffn_gate_exps.weight",
+        "blk.13.ffn_up_exps.weight",
+        "blk.14.ffn_down_exps.weight",
+        "blk.14.ffn_gate_exps.weight",
+        "blk.14.ffn_up_exps.weight"
+      ],
+      "host_expert_mib": 1954.0
+    },
+    "minimum_free_mib": {
+      "cuda": 1089.0,
+      "amd": 816.695
+    },
+    "floors": {
+      "cuda": 512,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "quarter",
+      "mid",
+      "three_quarters",
+      "near"
+    ],
+    "initial_pp": 425.3654030046416,
+    "initial_tg": 79.79622040214801
+  },
+  {
+    "original_profile_id": "cyber-tiel-q4-k-xl-9dce8d5c6baf",
+    "profile_id": "cyber-tiel-q4-k-xl-0c9adb80cbfe",
+    "method": "remediation-prefix-screen-v1",
+    "selected": false,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "split": "27,57",
+      "cpu_expert_layers": [
+        0,
+        1,
+        13,
+        14
+      ],
+      "cpu_override_tensors": [
+        "blk.0.ffn_down_exps.weight",
+        "blk.0.ffn_gate_exps.weight",
+        "blk.0.ffn_up_exps.weight",
+        "blk.1.ffn_down_exps.weight",
+        "blk.1.ffn_gate_exps.weight",
+        "blk.1.ffn_up_exps.weight",
+        "blk.13.ffn_down_exps.weight",
+        "blk.13.ffn_gate_exps.weight",
+        "blk.13.ffn_up_exps.weight",
+        "blk.14.ffn_down_exps.weight",
+        "blk.14.ffn_gate_exps.weight",
+        "blk.14.ffn_up_exps.weight"
+      ],
+      "host_expert_mib": 1954.0
+    },
+    "minimum_free_mib": {
+      "cuda": 1087.0,
+      "amd": 1447.719
+    },
+    "floors": {
+      "cuda": 512,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "screen_end"
+    ],
+    "initial_pp": 419.041508025627,
+    "initial_tg": 80.72895725622456
+  },
+  {
+    "original_profile_id": "cyber-tiel-q4-k-xl-bacb07f8e20f",
+    "profile_id": "cyber-tiel-q4-k-xl-bacb07f8e20f",
+    "method": "unified-context-v1",
+    "selected": true,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "aa2432ca6504f08b5fd9c5f3aa552f195927442366d79cbbd0dfc9b5d805027b",
+    "updates": {},
+    "minimum_free_mib": {
+      "cuda": 1531.0,
+      "amd": 564.59
+    },
+    "floors": {
+      "cuda": 512,
+      "amd": 512
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "quarter",
+      "mid",
+      "three_quarters",
+      "near"
+    ],
+    "initial_pp": 361.6077135445396,
+    "initial_tg": 60.077636264175446
+  },
+  {
+    "original_profile_id": "cyber-tiel-q4-k-xl-f169eb36457c",
+    "profile_id": "cyber-tiel-q4-k-xl-166489d58429",
+    "method": "unified-context-v1",
+    "selected": true,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "split": "29,55"
+    },
+    "minimum_free_mib": {
+      "cuda": 621.0,
+      "amd": 776.949
+    },
+    "floors": {
+      "cuda": 512,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "quarter",
+      "mid",
+      "three_quarters",
+      "near"
+    ],
+    "initial_pp": 496.7738805608111,
+    "initial_tg": 69.98401849327689
+  },
+  {
+    "original_profile_id": "cyber-tiel-q4-k-xl-f169eb36457c",
+    "profile_id": "cyber-tiel-q4-k-xl-166489d58429",
+    "method": "remediation-prefix-screen-v1",
+    "selected": false,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "split": "29,55"
+    },
+    "minimum_free_mib": {
+      "cuda": 621.0,
+      "amd": 1163.715
+    },
+    "floors": {
+      "cuda": 512,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "screen_end"
+    ],
+    "initial_pp": 497.1105449574349,
+    "initial_tg": 70.75177072888695
+  },
+  {
+    "original_profile_id": "inkling-atomicchat-a4f570c341f3",
+    "profile_id": "inkling-atomicchat-4151bdc88302",
+    "method": "unified-context-v1",
+    "selected": true,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "draft_device": "cuda"
+    },
+    "minimum_free_mib": {
+      "cuda": 796.0,
+      "amd": 1139.918
+    },
+    "floors": {
+      "cuda": 400,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "quarter",
+      "mid",
+      "three_quarters",
+      "near"
+    ],
+    "initial_pp": 368.2184340791914,
+    "initial_tg": 51.637003964552
+  },
+  {
+    "original_profile_id": "inkling-atomicchat-a4f570c341f3",
+    "profile_id": "inkling-atomicchat-af8f82fbcfde",
+    "method": "remediation-prefix-screen-v1",
+    "selected": false,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "split": "7,42"
+    },
+    "minimum_free_mib": {
+      "cuda": 1348.0,
+      "amd": 1651.48
+    },
+    "floors": {
+      "cuda": 400,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "screen_end"
+    ],
+    "initial_pp": 305.4741322476273,
+    "initial_tg": 43.81018552586769
+  },
+  {
+    "original_profile_id": "inkling-atomicchat-a4f570c341f3",
+    "profile_id": "inkling-atomicchat-4151bdc88302",
+    "method": "remediation-prefix-screen-v1",
+    "selected": false,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "draft_device": "cuda"
+    },
+    "minimum_free_mib": {
+      "cuda": 796.0,
+      "amd": 1977.371
+    },
+    "floors": {
+      "cuda": 400,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "screen_end"
+    ],
+    "initial_pp": 366.4359027026795,
+    "initial_tg": 51.63147390109668
+  },
+  {
+    "original_profile_id": "inkling-atomicchat-a4f570c341f3",
+    "profile_id": "inkling-atomicchat-135b74c60083",
+    "method": "remediation-prefix-screen-v1",
+    "selected": false,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {
+      "vision": "amd",
+      "draft_device": "cuda"
+    },
+    "minimum_free_mib": {
+      "cuda": 1472.0,
+      "amd": 1330.492
+    },
+    "floors": {
+      "cuda": 400,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "screen_end"
+    ],
+    "initial_pp": 374.41899240338967,
+    "initial_tg": 49.699058610526926
+  },
+  {
+    "original_profile_id": "inkling-atomicchat-iq4-xs-277fbe1412ee",
+    "profile_id": "inkling-atomicchat-iq4-xs-277fbe1412ee",
+    "method": "unified-context-v1",
+    "selected": true,
+    "passed": true,
+    "exit": 0,
+    "resource_guard": false,
+    "tooling_id": "05e2b748027ddf934eeb05f2467edcad1a9142a1fc42d17525d3c9b8535ddaf5",
+    "updates": {},
+    "minimum_free_mib": {
+      "cuda": 2186.0,
+      "amd": 409.047
+    },
+    "floors": {
+      "cuda": 512,
+      "amd": 400
+    },
+    "active_swap_kib": 0,
+    "active_radeon_gap_mib": 0.0,
+    "paired_checkpoints": [
+      "initial",
+      "quarter",
+      "mid",
+      "three_quarters",
+      "near"
+    ],
+    "initial_pp": 376.4531495967466,
+    "initial_tg": 51.72803983059067
+  }
+]
