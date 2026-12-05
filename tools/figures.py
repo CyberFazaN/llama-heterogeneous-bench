@@ -1,6 +1,5 @@
 """Generate figures from verified v1 checkpoints and controlled comparisons."""
 from collections import defaultdict
-from statistics import median
 
 import matplotlib
 
@@ -11,7 +10,7 @@ from matplotlib.ticker import PercentFormatter
 COLORS = ("#0072B2", "#B24B08", "#008264")
 
 
-def render(folder, curves, comparisons, configurations):
+def render(folder, curves, comparisons, configurations, models):
     folder.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"svg.hashsalt": "unified-context-v1", "font.family": "DejaVu Sans",
                          "font.size": 10, "axes.spines.top": False, "axes.spines.right": False,
@@ -26,22 +25,31 @@ def render(folder, curves, comparisons, configurations):
         path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
         plt.close(fig)
 
-    figures, axes = plt.subplots(1, 2, figsize=(10, 4), layout="constrained")
-    picks = {
-        "Cyber Tiel IQ4_XS · 256K text": "cyber-tiel-iq4-xs-eaaa7fac82e6",
-        "Inkling Unsloth · 32K vision + DSpark": "inkling-unsloth-9717ee611f36",
-        "Qwen RVN · 32K vision + MTP": "qwen-rvn-2c7eed7f9ee6",
-    }
-    for (name, key), color in zip(picks.items(), COLORS):
+    figures, axes = plt.subplots(1, 2, figsize=(8.6, 4.3), sharex=True, layout="constrained")
+    picks = (
+        ("qwen-unsloth-363d268fba1e", "Qwen3.8-27B · Unsloth", "o"),
+        ("inkling-unsloth-65e5fe0c28c7", "Inkling 2 Mini · Unsloth", "s"),
+        ("cyber-tiel-q4-k-xl-578b6d7ed9e2", "Cyber Tiel Coder 35B-A3B · peculiar-ragdoll", "^"),
+    )
+    for (key, name, marker), color in zip(picks, COLORS):
+        configuration = configurations[key]
+        quant = models[configuration["model_id"]]["quant"].removesuffix(" (mixed)")
         points = list(curves[key].values())
         depth = [p["occupied"] / 1024 for p in points]
         for ax, metric in zip(axes, ("local_pp", "tg")):
-            ax.plot(depth, [p[metric] for p in points], "o-", color=color, label=name, markersize=4)
-            ax.set_xlabel("Occupied positions (×1,024)")
-    axes[0].set_ylabel("Local prompt processing (tok/s)")
-    axes[1].set_ylabel("Token generation (tok/s)")
-    axes[0].legend(loc="upper right", fontsize=8)
-    figures.suptitle("Context performance in three tested configurations", fontweight="bold")
+            ax.plot(depth, [p[metric] for p in points], marker=marker, color=color,
+                    label=f"{name} · {quant}", markersize=5)
+    for ax in axes:
+        ax.set_xlabel("Occupied positions (×1,024)")
+        ax.set_ylabel("Tokens per second")
+        ax.set_xticks([8, 16, 32, 48])
+        ax.set_ylim(bottom=0)
+    axes[0].set_title("Local prompt processing")
+    axes[1].set_title("Token generation")
+    figures.legend(*axes[0].get_legend_handles_labels(), loc="outside lower center",
+                   frameon=False, fontsize=10)
+    figures.suptitle("Text inference as context fills\n64K allocated · F16 KV · speculation off · GPU-resident",
+                     fontsize=13, fontweight="bold")
     save(figures, "example-curves.svg", "Local prompt processing and generation versus occupied depth")
 
     figures, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True, layout="constrained")
@@ -65,8 +73,9 @@ def render(folder, curves, comparisons, configurations):
 
     figures, axes = plt.subplots(1, 3, figsize=(11, 3.8), sharey=True, layout="constrained")
     for ax, (title, prefix, mode), color in zip(axes, (
-            ("Dense Qwen MTP", "qwen-", "mtp"), ("Cyber Tiel IQ4_XS MTP", "cyber-", "mtp"),
-            ("Inkling DSpark", "inkling-", "dspark")), COLORS):
+            ("Qwen3.8-27B · MTP", "qwen-", "mtp"),
+            ("Cyber Tiel Coder 35B-A3B\nUD-IQ4_XS · MTP", "cyber-", "mtp"),
+            ("Inkling 2 Mini · DSpark", "inkling-", "dspark")), (COLORS[0], COLORS[2], COLORS[1])):
         groups = defaultdict(list)
         for row in comparisons:
             if row["a"].startswith(prefix) and row["kind"] == mode:
@@ -84,8 +93,8 @@ def render(folder, curves, comparisons, configurations):
 
     fig, ax = plt.subplots(figsize=(8, 4.6), layout="constrained")
     for label, color, predicate in (
-            ("GPU-resident target", COLORS[0], lambda p: not p["runtime"].get("cpu_expert_layers")),
-            ("Selected CPU experts", COLORS[1], lambda p: bool(p["runtime"].get("cpu_expert_layers")))):
+            ("GPU-resident target weights · all families", "#536478", lambda p: not p["runtime"].get("cpu_expert_layers")),
+            ("CPU expert offload · Cyber Tiel Coder 35B-A3B", COLORS[2], lambda p: bool(p["runtime"].get("cpu_expert_layers")))):
         values = [p for p in configurations.values() if predicate(p) and len(p["runtime"]["devices"]) == 2]
         ax.scatter([p["resources"]["raw_cuda"] for p in values], [p["resources"]["raw_amd"] for p in values],
                    label=f"{label} (n={len(values)})", color=color, alpha=.68, s=25)

@@ -171,7 +171,8 @@ def results(out, metadata, configs, curves):
                 return f"{v['local_pp']:.1f} / {v['tg']:.1f}"
             split = r["split"].replace(",", ":") if r["split"] else "Radeon"
             cpu = ", ".join(map(str, r.get("cpu_expert_layers", []))) or "—"
-            page.append(f"| `{key.removeprefix(model + '-')}` | {r['context']//1024} | "
+            page.append(f'| <a name="{key}"></a>`{key.removeprefix(model + "-")}` |'
+                        f" {r['context']//1024} | "
                         f"{r['kv']}/{r.get('kv_v', r['kv'])} | {r['spec']} | {r['vision'] or '—'} | "
                         f"{split} | {cpu} | {rate('initial')} | {rate('mid')} | "
                         f"{int(point['near']['occupied']):,} | {rate('near')} |")
@@ -255,7 +256,7 @@ def main():
         write_csv(output / "checkpoint-statistics.csv", list(checkpoint_statistics(curves)))
         write_csv(output / "speculation-curves.csv", list(crossovers(pairs)))
         write_json(output / "summary.json", summary)
-        render(args.figures, curves, pairs, configs)
+        render(args.figures, curves, pairs, configs, meta["models"])
     print(f"Verified {summary['curves']} complete curves and {summary['pairs']} checkpoint pairs.")
 
 
