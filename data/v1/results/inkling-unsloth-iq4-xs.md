@@ -2,7 +2,9 @@
 
 Target file `Inkling-2-Mini-UD-IQ4_XS.gguf` (15,733,756,512 bytes).
 
-[Configuration index](README.md) · [Full data and schema](../README.md)
+To find the effective arguments or replay a row, prepend `inkling-unsloth-iq4-xs-` to its ID suffix.
+
+[Configuration index](README.md) · [Runtime metadata](../metadata.json) · [Artifacts and replay instructions](../../../docs/reproduce.md)
 
 Each PP/TG cell reports tok/s. Initial is 8,192 occupied positions. Mid is half the allocation.
 GPU split is in device order CUDA:Radeon. Radeon-only trials show `Radeon`. CPU blocks identify explicit routed-expert placement.

@@ -2,7 +2,9 @@
 
 Target file `Qwen3.8-27B-Uncensored-Q4_K_M.gguf` (16,810,714,496 bytes).
 
-[Configuration index](README.md) · [Full data and schema](../README.md)
+To find the effective arguments or replay a row, prepend `qwen-orcarouter-` to its ID suffix.
+
+[Configuration index](README.md) · [Runtime metadata](../metadata.json) · [Artifacts and replay instructions](../../../docs/reproduce.md)
 
 Each PP/TG cell reports tok/s. Initial is 8,192 occupied positions. Mid is half the allocation.
 GPU split is in device order CUDA:Radeon. Radeon-only trials show `Radeon`. CPU blocks identify explicit routed-expert placement.

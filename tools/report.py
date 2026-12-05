@@ -156,7 +156,9 @@ def results(out, metadata, configs, curves):
         index.append(f"| [{asset['name']}]({model}.md) | {asset['quant']} | {len(group)} | {capacities} |")
         page = [f"# {asset['name']} · {asset['quant']}", "",
                 f"Target file `{asset['target']['file']}` ({asset['target']['size_bytes']:,} bytes).",
-                "", "[Configuration index](README.md) · [Full data and schema](../README.md)", "",
+                "", f"To find the effective arguments or replay a row, prepend `{model}-` to its ID suffix.",
+                "", "[Configuration index](README.md) · [Runtime metadata](../metadata.json) · "
+                "[Artifacts and replay instructions](../../../docs/reproduce.md)", "",
                 "Each PP/TG cell reports tok/s. Initial is 8,192 occupied positions. Mid is half the allocation.",
                 "GPU split is in device order CUDA:Radeon. Radeon-only trials show `Radeon`. CPU blocks identify explicit routed-expert placement.",
                 "", "| ID suffix | Allocated K | K/V | Spec. | Projector | Split | CPU blocks | Initial PP/TG | Mid PP/TG | Near occupied | Near PP/TG |",

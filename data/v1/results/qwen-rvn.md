@@ -2,7 +2,9 @@
 
 Target file `RVN-Q4_K_M-multilingual-mtp.gguf` (16,998,720,992 bytes).
 
-[Configuration index](README.md) · [Full data and schema](../README.md)
+To find the effective arguments or replay a row, prepend `qwen-rvn-` to its ID suffix.
+
+[Configuration index](README.md) · [Runtime metadata](../metadata.json) · [Artifacts and replay instructions](../../../docs/reproduce.md)
 
 Each PP/TG cell reports tok/s. Initial is 8,192 occupied positions. Mid is half the allocation.
 GPU split is in device order CUDA:Radeon. Radeon-only trials show `Radeon`. CPU blocks identify explicit routed-expert placement.

@@ -20,7 +20,7 @@ Markers show measured checkpoints. Lines connect observations as a reading aid. 
 | Inkling DSpark against speculation off | Seven matched pairs gained **39.6% median Near TG**. Two started slower and crossed above their controls by the next measured depth. |
 | Long context without CPU expert offload | Cyber Tiel IQ4_XS, 256K allocation, speculation off reached **249,036 occupied positions** in both text and vision at about **176 local PP / 35 TG**. Both GPUs retained over 1 GiB of sampled free VRAM in those runs. |
 
-Each checkpoint pairs a 512-position text prefill probe with a 256-token continuation. Near is adaptive and leaves space in the slot. The rates describe one workload per configuration and depth on this host. Local PP, bulk ingestion, cold prefill, and end-to-end response latency describe different operations. [Benchmark methodology](docs/methodology.md) · [Analysis and limitations](docs/analysis.md)
+Initial is exactly 8,192 occupied positions in every slot. Near depends on the allocated capacity and leaves room for the probe and continuation. Each checkpoint pairs a 512-position text prefill probe with a 256-token continuation. The rates describe one workload per configuration and depth on this host. Local PP, bulk ingestion, cold prefill, and end-to-end response latency describe different operations. [Benchmark methodology](docs/methodology.md) · [Analysis and limitations](docs/analysis.md)
 
 ## Explore and reproduce
 

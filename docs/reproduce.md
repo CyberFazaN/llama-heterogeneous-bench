@@ -13,7 +13,7 @@ The report tool verifies exact checkpoint policy, rate arithmetic, contiguous co
 
 ## Reconstruct a benchmark request sequence
 
-Use upstream llama.cpp b12933 at `51b2562cd0db941d14dd58b39ccdd84c3ecd1086` with CUDA and Vulkan backends and the correct model assets. Use `llama-server --list-devices` to resolve local backend ordinals first. Start with a clean llama.cpp/backend environment and keep the printed overrides. The command below selects a 256K Q8_0 non-speculative text example.
+Use upstream llama.cpp b12933 with CUDA and Vulkan backends and the correct model assets. Check out the full commit recorded in the [engine provenance](hardware.md). Use `llama-server --list-devices` to resolve local backend ordinals first. Start with a clean llama.cpp/backend environment and keep the printed overrides. The command below selects a 256K Q8_0 non-speculative text example.
 
 ```sh
 python3 -B tools/replay.py cyber-tiel-iq4-xs-eaaa7fac82e6 command \
