@@ -1,0 +1,39 @@
+{
+  "b13013-cyber-tiel-iq4-xs": {
+    "curves": 1,
+    "paired_checkpoints": 5,
+    "host_policies": {
+      "legacy-sampled-floor": 1
+    },
+    "max_allocated": 65536,
+    "max_occupied": 58982
+  },
+  "b13013-qwen4-unsloth-iq4-nl": {
+    "curves": 44,
+    "paired_checkpoints": 214,
+    "host_policies": {
+      "legacy-total-bound": 31,
+      "legacy-sampled-floor": 13
+    },
+    "max_allocated": 524288,
+    "max_occupied": 498073
+  },
+  "b13058-cyber-tiel-iq4-xs": {
+    "curves": 37,
+    "paired_checkpoints": 185,
+    "host_policies": {
+      "legacy-total-bound": 37
+    },
+    "max_allocated": 262144,
+    "max_occupied": 249036
+  },
+  "b13058-qwen4-unsloth-iq4-nl": {
+    "curves": 27,
+    "paired_checkpoints": 135,
+    "host_policies": {
+      "legacy-total-bound": 27
+    },
+    "max_allocated": 458752,
+    "max_occupied": 435814
+  }
+}

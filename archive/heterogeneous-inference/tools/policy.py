@@ -9,7 +9,7 @@ INITIAL = 8192
 LOCAL_PROBE = 512
 CONTINUATION = 256
 MIN_TAIL = 4096
-NEAR_PCT = {32: 85, 64: 90, 96: 92, 128: 94, 160: 95, 192: 95, 224: 95, 256: 95}
+NEAR_PCT = {32: 85, 64: 90, 96: 92, 128: 94, **dict.fromkeys(range(160, 513, 32), 95)}
 
 
 def checkpoints(capacity, extra_tail=0):

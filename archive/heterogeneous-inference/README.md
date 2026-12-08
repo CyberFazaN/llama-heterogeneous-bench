@@ -1,12 +1,14 @@
-# Heterogeneous LLM Inference Benchmarks — NVIDIA + AMD
+# Historical Heterogeneous LLM Inference Benchmarks — NVIDIA + AMD
 
 This independent research project measures local LLM inference with llama.cpp using NVIDIA CUDA and AMD Vulkan/RADV GPUs together. It investigates how mixed-vendor acceleration behaves as prompts get longer, and how weight quantization, key/value (KV) cache precision, speculative decoding, and hardware placement affect throughput and memory headroom.
 
-**24 GB physical VRAM across two independent GPUs** · **Up to 256K context allocation**
+**24 GB physical VRAM across two independent GPUs** · **Up to 512K context allocation**
 
-**191 validated configurations** · **907 paired performance measurements**
+**300 complete v1 curves** · **1,446 paired performance measurements**
 
-The results cover 14 published model and quantization combinations across Qwen3.8-27B, Inkling 2 Mini, and Cyber Tiel Coder 35B-A3B. The curves show what fits on this hardware, how inference speed changes as the slot fills, and when faster generation costs more memory or slows prompt processing.
+This archive closes the first benchmark phase. The original b12933 release contains 191 configurations and 907 pairs across Qwen3.8-27B, Inkling 2 Mini, and Cyber Tiel Coder 35B-A3B. Follow-up measurements add 109 complete curves and 539 pairs from Qwen4-35B-A3B UD-IQ4_NL and Cyber Tiel Coder 35B-A3B UD-IQ4_XS on later builds. The 300 curves include repeat measurements on distinct builds or under distinct host resource policies.
+
+[Baseline configurations](data/v1/results/README.md) · [Follow-up configurations](data/follow-up/results/README.md) · [Earlier studies](legacy/README.md)
 
 ![Local prompt processing and token generation versus occupied depth for three 64K F16 text configurations](figures/example-curves.svg)
 
@@ -19,11 +21,11 @@ The chart uses the first three configurations in the table below. All three use 
 | Internal GPU | NVIDIA GeForce RTX 4060 Laptop GPU, 8 GB GDDR6, CUDA |
 | External GPU | AMD Radeon RX 6900 XT, 16 GB GDDR6, Vulkan via RADV, connected over Thunderbolt 4 |
 | Host | Intel Core i9-13900H, 46.67 GiB OS-visible RAM, Arch Linux |
-| Inference engine | Upstream llama.cpp b12933, commit `51b2562cd` |
+| Inference engine | Upstream llama.cpp b12933 baseline, b13013 and b13058 follow-up |
 
 Most configurations distribute model layers and their computation across the two GPUs. Each GPU has its own VRAM budget, so a placement can run short of memory on one card while the other still has room. Two configurations use the Radeon alone. Selected Cyber Tiel configurations deliberately place some routed expert weights in system RAM and compute those experts on the CPU. [Full environment and backend details](docs/hardware.md)
 
-## Representative benchmark results
+## Representative b12933 benchmark results
 
 The first rows use standard Unsloth GGUF distributions and the peculiar-ragdoll Cyber Tiel Coder MTP-enabled weight distribution with speculation disabled at runtime. Further rows show what changes with MTP, DSpark, vision, longer allocations, or CPU expert placement.
 
@@ -45,11 +47,34 @@ The first rows use standard Unsloth GGUF distributions and the peculiar-ragdoll 
 
 Each model link opens the exact configuration. KV precision applies to both keys and values in these examples. Vision rows measure new text processing and generation with an image already in context. The AtomicChat row illustrates the 128K CUDA-drafter placement case. [All configurations](data/v1/results/README.md) · [Full curves](data/v1/checkpoints.csv) · [Model sources](docs/reproduce.md#model-sources)
 
-## Key research findings
+## Findings from the b12933 baseline
 
-- **Context occupancy matters more for speed than the configured slot size in these tests.** Across all 191 configurations, median local PP fell **51.5%** and median TG fell **20.2%** from Initial to Near. In 80 compatible comparisons at the same 8,192 occupied positions, reserving a larger slot changed median PP by **−0.15%** and TG by **−0.06%**. The larger slots still reduced the minimum free VRAM observed during the full run by a median **348 MiB on CUDA** and **979 MiB on Radeon**. A larger slot mainly cost memory at the shared starting depth. Filling that slot was where speed fell.
+- **Context occupancy matters more for speed than the configured slot size in these tests.** Across the 191 baseline configurations, median local PP fell **51.5%** and median TG fell **20.2%** from Initial to Near. In 80 compatible comparisons at the same 8,192 occupied positions, reserving a larger slot changed median PP by **−0.15%** and TG by **−0.06%**. The larger slots still reduced the minimum free VRAM observed during the full run by a median **348 MiB on CUDA** and **979 MiB on Radeon**. A larger slot mainly cost memory at the shared starting depth. Filling that slot was where speed fell.
 - **The payoff from speculation depends on the model and depth.** Across 17 matched Qwen3.8-27B comparisons, MTP raised median Near TG by **76.8%**. Across eight Cyber Tiel Coder 35B-A3B UD-IQ4_XS comparisons, its median advantage went from **+15.4% at Initial** to **−5.9% at Near**. Seven matched Inkling 2 Mini DSpark comparisons gained **39.6% median Near TG**, even though two started slower and pulled ahead at the next measured depth. A short-context speedup can give the wrong answer for a long session.
 - **Placement determines which configurations have enough headroom.** Cyber Tiel Coder 35B-A3B UD-IQ4_XS reached **249,036 occupied positions** in both text and vision without CPU expert offload, at about **176 local PP / 35 TG** with speculation off. The larger Q4_K_XL example uses CPU expert offload at the same depth. On Inkling 2 Mini AtomicChat, moving the 128K vision configuration’s DSpark drafter from Radeon to CUDA recovered about **791 MiB** of minimum Radeon headroom, with **15.5–18.2%** lower TG at four shared depths. Measure each device separately when choosing where to put draft or projector weights.
+
+## Follow-up results
+
+Qwen4-35B-A3B UD-IQ4_NL used lazy host-backed Engram in these measurements, including runs where all routed experts stayed on GPUs. Longer runs used selective CPU routed-expert offload. Cyber Tiel Coder 35B-A3B UD-IQ4_XS used an MTP-capable GGUF, with speculation enabled per configuration. GPU-only routed-expert placement describes those weights and their computation.
+
+| Model · weight quantization | Build | Workload · KV | Allocated | Near occupied | Near PP / TG | Minimum free CUDA / Radeon |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| [Qwen4-35B-A3B · UD-IQ4_NL](data/follow-up/results/b13013-qwen4-unsloth-iq4-nl.md#b13013-qwen4-unsloth-iq4-nl-5b25d9f53d9d) | b13013 | Text · Q8_0 | 128K | 123,207 | 551.90 / 39.42 | 700 / 557 MiB |
+| [Qwen4-35B-A3B · UD-IQ4_NL](data/follow-up/results/b13058-qwen4-unsloth-iq4-nl.md#b13058-qwen4-unsloth-iq4-nl-ae05274246b9) | b13058 | Vision · Q8_0 | 320K | 311,296 | 216.11 / 21.65 | 640 / 630 MiB |
+| [Qwen4-35B-A3B · UD-IQ4_NL](data/follow-up/results/b13058-qwen4-unsloth-iq4-nl.md#b13058-qwen4-unsloth-iq4-nl-9c73b4793c5d) | b13058 | Text · Q8_0 | 448K | 435,814 | 166.41 / 17.46 | 684 / 564 MiB |
+| [Qwen4-35B-A3B · UD-IQ4_NL](data/follow-up/results/b13013-qwen4-unsloth-iq4-nl.md#b13013-qwen4-unsloth-iq4-nl-308c03a64049) | b13013 | Text · Q8_0 | 512K | 498,073 | 144.19 / 15.48 | 675 / 626 MiB |
+| [Cyber Tiel Coder 35B-A3B · UD-IQ4_XS](data/follow-up/results/b13058-cyber-tiel-iq4-xs.md#b13058-cyber-tiel-iq4-xs-7ba4ba7e8f39) | b13058 | Text · F16 | 256K | 249,036 | 196.84 / 37.83 | 1,304 / 955 MiB |
+| [Cyber Tiel Coder 35B-A3B · UD-IQ4_XS](data/follow-up/results/b13058-cyber-tiel-iq4-xs.md#b13058-cyber-tiel-iq4-xs-95b35d57459d) | b13058 | Text + MTP · F16 | 256K | 249,036 | 154.02 / 45.84 | 782 / 1,454 MiB |
+
+![Follow-up local prompt processing and generation curves for Qwen4 and Cyber Tiel Coder at measured context depths](figures/follow-up-curves.svg)
+
+The Qwen4 panels use Q8_0 text curves spanning four allocations. The Cyber Tiel Coder panels compare three 256K text configurations. Markers show measurements. Lines connect checkpoints as a reading aid.
+
+- **Larger Qwen4 contexts cost throughput even with the same Q8_0 cache.** On b13013, the 128K text run with GPU-resident routed experts reached 39.42 TG at Near. The six-group 256K row reached 26.12 TG and the 17-group 512K row reached 15.48 TG. The 512K result passed the original sampled resource checks through 498,073 occupied positions. The depth, CPU placement and historical host policy vary across these curves.
+- **Cyber Tiel Coder's MTP benefit reversed at depth in a matched b13058 pair.** With Q8_0, the same CUDA:Radeon split, serial layer scheduling and no CPU expert offload, TG rose from 76.86 to 88.22 at 8,192 positions and fell from 35.31 to 31.69 at 249,036. The separate F16 text layout reached 37.83 TG at that depth with a different cut. The routed F16 MTP layout reached 45.84 TG with lower PP and different placement.
+- **Matched Qwen4 retests preserve the engine boundary.** The 256K Q8_0 six-group text layout measured 279.39 / 26.12 PP/TG at Near on b13013 and 277.76 / 26.04 on b13058. Both runs used the legacy total host-memory policy. Each curve retains its own runtime and environment identity.
+
+[Follow-up measurements, telemetry and policy details](data/follow-up/README.md) · [Additional comparisons](docs/analysis.md#follow-up-comparisons)
 
 ## Benchmark methodology
 
@@ -80,4 +105,4 @@ Follow the [reproduction guide](docs/reproduce.md) for model sources, the pinned
 
 Read the [historical archive](legacy/README.md) for earlier cold-prefill tests, backend investigations, and engine comparisons under their original measurement methods.
 
-These results describe one hardware setup, one pinned engine, and the tested workloads. Complete curves show operation at the measured depths with the configured reserve. Stability at a completely full slot, throughput on other hardware, and model quality fall outside the study. Short telemetry phases can have sparse sensor readings. [Interpretation and limitations](docs/analysis.md)
+These results apply to the recorded engine builds, hardware, policies and workloads. Complete curves show operation at the measured depths with the configured reserve. Production readiness requires separate qualification. Stability at a completely full slot, throughput on other hardware, and model quality fall outside the study. Short telemetry phases can have sparse sensor readings. [Interpretation and limitations](docs/analysis.md)

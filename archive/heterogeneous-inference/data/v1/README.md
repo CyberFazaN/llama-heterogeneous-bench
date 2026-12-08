@@ -1,6 +1,6 @@
 # Unified Context Benchmark v1 data
 
-The final release contains 191 configurations and 907 pairs. Join on `profile_id`; add `checkpoint` for one measured pair. The identifier consists of a model-artifact key and a configuration fingerprint suffix. Five placements have new IDs. Two retests retain their original IDs. [Historical mapping](../../legacy/remediation/mapping.json)
+The b12933 release contains 191 configurations and 907 pairs. Join on `profile_id`; add `checkpoint` for one measured pair. The identifier consists of a model-artifact key and a configuration fingerprint suffix. Five placements have new IDs. Two retests retain their original IDs. [Historical mapping](../../legacy/remediation/mapping.json)
 
 | File | Granularity |
 | --- | --- |
@@ -13,6 +13,8 @@ The final release contains 191 configurations and 907 pairs. Join on `profile_id
 | [telemetry.tar.gz](telemetry.tar.gz), [hardware-phases.csv.gz](hardware-phases.csv.gz), [hardware.csv.gz](hardware.csv.gz), [phase-headroom.csv](phase-headroom.csv) | Raw telemetry and phase views. See below. |
 
 CSV blanks and JSON nulls denote unavailable or inapplicable values. A blank draft metric on a speculation-off row differs from zero accepted drafts. An absent optional sensor column or phase row indicates unavailable coverage. Timing and summary tables preserve measured precision. Every published configuration passed the applicable checks. Historical failures retain their separate status and partial receipts.
+
+For later build and model cohorts, see the [follow-up dataset](../follow-up/README.md).
 
 ## Configuration metadata
 

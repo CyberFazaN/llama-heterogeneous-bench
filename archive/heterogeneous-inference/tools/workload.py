@@ -148,6 +148,14 @@ def measure_curve(profile, text, workload, request, phase, result, cooldown_ns, 
         return {'prompt_string': marker + rendered[depth], 'multimodal_data': [image]}
 
     final = next(reversed(points))
+    if points[final] is not None and profile['allocated'] > 262144:
+        corpus_positions = len(tokens)
+        required = points[final] + LOCAL_PROBE - origin
+        if tokens and len(tokens) < required:
+            repeat, tail = divmod(required, len(tokens))
+            tokens = tokens * repeat + tokens[:tail]
+        result['extended_token_stream'] = dict(corpus_positions=corpus_positions,
+                                               text_positions=len(tokens), origin=origin)
     if (points[final] is None or len(tokens) + origin < points[final] + LOCAL_PROBE
             or not 0 < len(cue) < LOCAL_PROBE or origin >= points['initial']):
         raise ValueError('Canonical workload cannot fill all requested points')
@@ -211,7 +219,8 @@ def measure_curve(profile, text, workload, request, phase, result, cooldown_ns, 
             {'type': 'text', 'text': text}]
         response = timed(name, '/v1/chat/completions', dict(model=profile['model_id'],
             messages=[{'role': 'user', 'content': content}], temperature=0, cache_prompt=False, max_tokens=96,
-            chat_template_kwargs={'enable_thinking': False, 'reasoning_effort': 'none'}))
+            chat_template_kwargs={'enable_thinking': False,
+                                 'reasoning_effort': 'off' if profile.get('architecture') == 'qwen4exp' else 'none'}))
         choice = response['choices'][0]
         if choice['finish_reason'] != 'stop' or (choice['message'].get('content') or '').strip() != expected:
             raise ValueError(f'Incorrect validation response for {name}')

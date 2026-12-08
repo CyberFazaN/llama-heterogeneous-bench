@@ -1,0 +1,176 @@
+{
+  "method": "unified-context-v1",
+  "models": {
+    "qwen4-unsloth-iq4-nl": {
+      "name": "Qwen4-35B-A3B",
+      "quant": "UD-IQ4_NL",
+      "architecture": "qwen4exp",
+      "publisher": "Unsloth"
+    },
+    "cyber-tiel-iq4-xs": {
+      "name": "Cyber Tiel Coder 35B-A3B",
+      "quant": "UD-IQ4_XS",
+      "architecture": "qwen35moe",
+      "publisher": "peculiar-ragdoll"
+    }
+  },
+  "builds": {
+    "13058": {
+      "commit": "f10ff3b6aa41c29f3364f78391656225113374af",
+      "version": "version: 1.1.1-dev (build 13058, commit f10ff3b6a)\nbuilt with GNU 16.2.1 for Linux x86_64",
+      "environment_sha256": "364a3144e715808a1e6b653b584037d16958d5205a0d5860a54f0d22ba190a63",
+      "kernel": "7.3.6-arch1-2",
+      "machine": "x86_64",
+      "os": [
+        "ID=arch"
+      ],
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900H",
+      "ram_kib": 48938160,
+      "engine_sha256": "d402b5b41e59404a8b9ed9e44c15f423ca1053c25bda4c3ce0689ce01a9813fb",
+      "nvidia_driver": "620.73.04",
+      "devices": [
+        {
+          "vendor": "0x8086",
+          "device": "0xa7a0",
+          "driver": "i915"
+        },
+        {
+          "vendor": "0x10de",
+          "device": "0x28a0",
+          "driver": "nvidia"
+        },
+        {
+          "vendor": "0x1002",
+          "device": "0x73bf",
+          "driver": "amdgpu"
+        }
+      ],
+      "linked_library_sha256": {
+        "libllama-server-impl.so": "6edc11248b4b7593bc5842f69c20367c54a469b1316a5fb1789f1fa6056a45d8",
+        "libllama-common.so.1": "042ce00964e07a8a416e4681f272ad963c38d2b45e422655439ae46937f1c604",
+        "libmtmd.so.1": "60eef64db4d443b2937d6facaae6415ba1a199962fe6184122b795137ada2e6f",
+        "libllama.so.1": "7c2c3ee8a18981daa93d9e85b5dcd2961e15199b672ebb07258ced6efdbd79c3",
+        "libggml.so.1": "155420fadbc2c9601e5250d727ab055e22dd89c4b8ed26c25ba4625e0a5055e8",
+        "libggml-base.so.1": "6d8b9ef55feddfdd760f53ba381532f68b9ab922a189b9b07c947646267330c1",
+        "libssl.so.4": "1d067af69a8575cc12651cffc46c722cfe785fb121367f9645a794e5daf0a6c3",
+        "libcrypto.so.4": "18054ceab01fb11f262db5581812fb05869343b1ef7725e101960fd15d145c6f",
+        "libstdc++.so.6": "f5fc7380f2ae46fa4053a64be04e7b98109f1066a4bbfff3c37042488aa0be0e",
+        "libm.so.6": "05ce19136f2bbf9c588abc4a747d09c3adb9a5a1216de344f2609cca50f262e8",
+        "libgcc_s.so.1": "e618cb9c90c2eb3a1dad1cfea5b6c1eebcf2e799ad805976f4ae47bdd61c716a",
+        "libc.so.6": "5884f2c5fdfcfca450fe536c1fba8c36d89d84fb0f851522078343b402bbccd9",
+        "ld-linux-x86-64.so.2": "0460a979877b7d7c1524d800b38205b70a7b27b294f933f05cbc92a77890b3ff",
+        "libgomp.so.1": "d6c6309ee83dbe9b50bf38342489799a4822ee22451677730ff5542aa74bdefc",
+        "libz.so.1": "c2c5f54b3ec754b47e843ca661ada7448d73a33d7fa241f342550f1ed87c7f82",
+        "libbrotlienc.so.1": "036fd3cac00bc8a28de8b9e01380a8872e034203b81222ee3c4f92510593805f",
+        "libbrotlidec.so.1": "380ec042c35705a2dbfcb3e0ed392ce7e1262d62b7e626252cd8bce4adad43f2",
+        "libzstd.so.1": "a93dbe27817aef15efc5c75599234174a77b1897b1ecd60500cd5f205c54232e",
+        "libbrotlicommon.so.1": "98826693f4a8c563890f89ed04ab255d871948e07eabf314d10f79c895e0f03c",
+        "libvulkan_radeon.so": "097b4eade21eebb86243f8a0bd3e5149988d7301e076b7550a70fd96ee8db95f"
+      }
+    },
+    "13013": {
+      "commit": "489b7443e8611f256bef3bdd0d3344ec4510060d",
+      "version": "version: 1.1.1-dev (build 13013, commit 489b7443e)\nbuilt with GNU 16.2.1 for Linux x86_64",
+      "environment_sha256": "d48b290086b79142dbc1d855f00e8959fbb1c9761287ea1d57d5ca19e743c366",
+      "kernel": "7.3.6-arch1-2",
+      "machine": "x86_64",
+      "os": [
+        "ID=arch"
+      ],
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900H",
+      "ram_kib": 48938160,
+      "engine_sha256": "d402b5b41e59404a8b9ed9e44c15f423ca1053c25bda4c3ce0689ce01a9813fb",
+      "nvidia_driver": "620.73.04",
+      "devices": [
+        {
+          "vendor": "0x8086",
+          "device": "0xa7a0",
+          "driver": "i915"
+        },
+        {
+          "vendor": "0x10de",
+          "device": "0x28a0",
+          "driver": "nvidia"
+        },
+        {
+          "vendor": "0x1002",
+          "device": "0x73bf",
+          "driver": "amdgpu"
+        }
+      ],
+      "linked_library_sha256": {
+        "libllama-server-impl.so": "cde167cca038656516ddda4ed09e76c2a6a2235e461644f0f2d4ffe035fa7c6b",
+        "libllama-common.so.1": "4742549e06f3a3f7f9c3ad8622f945514d8cea323a6ec7aba8197b03824af0fa",
+        "libmtmd.so.1": "60eef64db4d443b2937d6facaae6415ba1a199962fe6184122b795137ada2e6f",
+        "libllama.so.1": "f3153cbbbd82459eaa526483b291a3f860bf9b548337d79e9d75aa227c21b72c",
+        "libggml.so.1": "155420fadbc2c9601e5250d727ab055e22dd89c4b8ed26c25ba4625e0a5055e8",
+        "libggml-base.so.1": "eddc3633c23e11a058baeb0fc320f31738a6d094f971a39dcc18123c77d2781b",
+        "libssl.so.4": "1d067af69a8575cc12651cffc46c722cfe785fb121367f9645a794e5daf0a6c3",
+        "libcrypto.so.4": "18054ceab01fb11f262db5581812fb05869343b1ef7725e101960fd15d145c6f",
+        "libstdc++.so.6": "f5fc7380f2ae46fa4053a64be04e7b98109f1066a4bbfff3c37042488aa0be0e",
+        "libm.so.6": "05ce19136f2bbf9c588abc4a747d09c3adb9a5a1216de344f2609cca50f262e8",
+        "libgcc_s.so.1": "e618cb9c90c2eb3a1dad1cfea5b6c1eebcf2e799ad805976f4ae47bdd61c716a",
+        "libc.so.6": "5884f2c5fdfcfca450fe536c1fba8c36d89d84fb0f851522078343b402bbccd9",
+        "ld-linux-x86-64.so.2": "0460a979877b7d7c1524d800b38205b70a7b27b294f933f05cbc92a77890b3ff",
+        "libgomp.so.1": "d6c6309ee83dbe9b50bf38342489799a4822ee22451677730ff5542aa74bdefc",
+        "libz.so.1": "c2c5f54b3ec754b47e843ca661ada7448d73a33d7fa241f342550f1ed87c7f82",
+        "libbrotlienc.so.1": "036fd3cac00bc8a28de8b9e01380a8872e034203b81222ee3c4f92510593805f",
+        "libbrotlidec.so.1": "380ec042c35705a2dbfcb3e0ed392ce7e1262d62b7e626252cd8bce4adad43f2",
+        "libzstd.so.1": "a93dbe27817aef15efc5c75599234174a77b1897b1ecd60500cd5f205c54232e",
+        "libbrotlicommon.so.1": "98826693f4a8c563890f89ed04ab255d871948e07eabf314d10f79c895e0f03c",
+        "libvulkan_radeon.so": "097b4eade21eebb86243f8a0bd3e5149988d7301e076b7550a70fd96ee8db95f"
+      }
+    }
+  },
+  "workloads": {
+    "345a8d7fc69bfbe23c3c90dc26f842e33b20180e33deb9b22400e54b56b72663": {
+      "revision": "51b2562cd0db941d14dd58b39ccdd84c3ecd1086",
+      "license": "MIT",
+      "files": {
+        "README.md": "461b38efc8ce48e8c752e38daba1aaf6169aba4ed81c2651d6e2e031d708f771",
+        "docs/build.md": "418f6e503ebe3c3b55a32b00e9425481440c1d2ee71738957d20adcc7ae015d4",
+        "docs/multimodal.md": "2c4089673241d6a6cccc4bd577c9d282976ea61596948b13db3f5decd60788bb",
+        "tools/server/README.md": "5d52513b4b7b51715b745fcd08e9bf825fa0742558267dd352af54b84cb9468a",
+        "src/llama-context.cpp": "abeac5da4223eb54242bf4025499782f23a17b61d3dd224cdc418bee53f5d725",
+        "src/llama-model.cpp": "7f7d36f8896c848218870a14cd333ac6f90d0b8677cf82004b40e7bb9d2b62c2",
+        "ggml/src/ggml.c": "879eb61db41d54b64c6d7a79f2cab792c4f49222e59e1656f67e7b8dd2dadee1",
+        "tools/server/server-context.cpp": "c4e8de2ec348812edd6067d33aef95a412c348c92e719b8ff5a95e90d80c92ab"
+      },
+      "seed": 731,
+      "corpus_sha256": "6ca7e53ef526b660c73693e772b881e302ad3d20991c1971cbde40dd9bf54c75",
+      "cue": "\n\nUsing the preceding reference material, write a practical explanation with examples for a new contributor.\n",
+      "image_fixture_sha256": [
+        "e29b763f17bf0ba0c915b2bb7f4571965f5ff3d236d7d11c56b299bc25875ddb",
+        "d954b60843232ccbb84f5836173d402e96ac2cbb43d4cbfa94f475cc53e19de9"
+      ]
+    }
+  },
+  "assets": {
+    "33492edef3744830f3f45d8b1e1be2444c54c82945c6875df055e9440a44b4fc": {
+      "filename": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-IQ4_XS.gguf",
+      "bytes": 18119934272
+    },
+    "d9ce31026d1cb1f3f8d5152e2e2a014d9d2b302b6c93a7dc07bb0a0487f52837": {
+      "filename": "mmproj-BF16.gguf",
+      "bytes": 902822016
+    },
+    "0a424f33976fab7bd827b2234482eb53e1b330bda3fc8a9c2d0fdb0c8c67c71b": {
+      "filename": "Qwen4-35B-A3B-UD-IQ4_NL-00001-of-00002.gguf",
+      "bytes": 21581766752
+    },
+    "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4": {
+      "filename": "Qwen4-35B-A3B-UD-IQ4_NL-00002-of-00002.gguf",
+      "bytes": 11520258240
+    },
+    "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e": {
+      "filename": "mmproj-BF16.gguf",
+      "bytes": 902822144
+    }
+  },
+  "cohorts": [
+    "13013",
+    "13013-cyber-tiel",
+    "13058",
+    "13058-cyber-tiel"
+  ]
+}

@@ -6,6 +6,6 @@ Experiments will prioritize fully GPU-resident inference where feasible, measure
 
 ## Historical research
 
-The [historical research archive](archive/heterogeneous-inference/README.md) contains the completed mixed-vendor benchmark phase. It includes the full report, measured performance curves, runtime settings, hardware telemetry, and tools to regenerate the analysis or replay the workload. It remains a reference for how context depth, placement, quantization, and speculative decoding affected the tested configurations.
+The [historical research archive](archive/heterogeneous-inference/README.md) contains the completed mixed-vendor benchmark phase. It includes the full report, measured performance curves, runtime settings, hardware telemetry, and tools to regenerate the analysis or replay the workload. The archive includes 300 complete Unified Context Benchmark v1 curves, 1,446 paired performance measurements, and allocations up to 512K positions. It remains a reference for how context depth, placement, quantization, and speculative decoding affected the tested configurations.
 
 [License](LICENSE)

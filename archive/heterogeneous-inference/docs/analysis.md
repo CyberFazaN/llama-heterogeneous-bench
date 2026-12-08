@@ -72,3 +72,22 @@ Across final curves the median sampled free minima were 1,654 MiB CUDA and 1,874
 Phase telemetry shows different power and clock states during ingestion and generation. Bulk builds had typical Radeon power around 243–249 W, versus about 81 W during TG. Counters are board-wide, vendor busy percentages have different definitions, and PP windows often contain only one aligned sample. The release preserves timestamped power and sample coverage. No end-to-end energy result is reported because the board counters omit host and enclosure power and a short window can be weakly sampled. Clock flags and excursions do not isolate throttling, Thunderbolt, scheduler synchronization, or allocation as the cause of a speed change.
 
 One slot, one system, one engine pin and one deterministic fixture bound the conclusions. Individual checkpoint timings generally have no repeated trials. Even stable relative medians do not establish expected best or worst throughput. The profile-weighted figures give more influence to heavily tested artifacts, and the sampled inventory is not representative of the broader model ecosystem. The [telemetry schema](../data/v1/README.md#telemetry) preserves unavailable readings as blank.
+
+## Follow-up comparisons
+
+The b12933 figures and pooled statistics above describe the original release. The follow-up measures two model/quantization combinations and keeps each engine cohort separate.
+
+| Comparison | Observed result | Interpretation |
+| --- | --- | --- |
+| Qwen4-35B-A3B UD-IQ4_NL, b13013 versus b13058, 256K Q8_0 text, six CPU groups, legacy total bound | 279.39 / 26.12 versus 277.76 / 26.04 PP/TG at 249,036 positions | Close repeat for that workload and layout across recorded environments. |
+| Qwen4-35B-A3B UD-IQ4_NL, b13013 versus b13058, 448K Q8_0 text, 14 CPU groups, legacy total bound | 165.13 / 17.57 versus 166.41 / 17.46 at 435,814 | Close repeat at deeper context. CUDA/Radeon free minima were 684 / 549 and 684 / 564 MiB. |
+| Cyber Tiel Coder 35B-A3B UD-IQ4_XS, b12933 versus b13013, 64K F16 text | 480.91 / 60.61 versus 486.95 / 61.96 PP/TG at 58,982 positions | Both used GPU-resident routed experts and 27:57 split weights. The b13013 run explicitly used direct I/O. This is a build-and-load-mode comparison. |
+| Cyber Tiel Coder 35B-A3B UD-IQ4_XS, b13058, 256K Q8_0 text ± MTP | TG +14.8% at 8,192 and −10.3% at 249,036, relative to speculation off | Same target layout and scheduling, with embedded NextN and draft cache enabled in the MTP arm. |
+| Cyber Tiel Coder 35B-A3B UD-IQ4_XS, b13058, 256K F16 versus Q8_0 text, speculation off | 196.84 / 37.83 versus 173.21 / 35.31 at 249,036, with minimum Radeon free of 955 versus 2,479 MiB | Cache precision and layer placement both changed. The F16 layout used 23:61 split weights and Q8_0 used 27:57. |
+| Cyber Tiel Coder 35B-A3B UD-IQ4_XS, b13058, 256K F16 text with GPU versus CPU routed experts | 196.84 / 37.83 versus 172.61 / 33.26 at 249,036, with minimum Radeon free of 955 versus 2,025 MiB | The routed layout moved three groups (1,068 MiB) to CPU. The split stayed at 23:61; the scheduling flags also changed. |
+
+Qwen4's largest reported text capacity was 512K on b13013 under the sampled-floor policy. Under the cgroup-based legacy total bound, 448K text reached 435,814 on both later builds. The 320K b13058 vision run reached 311,296 with one seeded image, 11 CPU routed groups, and 640 / 630 MiB minimum CUDA / Radeon free. The same build completed Q8_0 text, vision, MTP and combined Qwen4 curves at several smaller tiers. Those results measure their exact placement and feature combination.
+
+Processor and backend build, cache precision, CPU routing, projector/draft placement and scheduling can all affect throughput. Reports of cross-build differences apply to the observed configurations. The repeated cases above do not establish an engine-wide speedup. Single-run curves have no run-to-run uncertainty estimate. [Exact configurations](../data/follow-up/results/README.md) · [Checkpoint data and policies](../data/follow-up/README.md)
+
+The follow-up omits prefix and admission screens, failed or truncated runs, and scope-limited task or cold-recall diagnostics. One otherwise complete 192K Qwen4 measurement used a revised host accounting policy whose attribution was still unresolved, so it is outside this release.

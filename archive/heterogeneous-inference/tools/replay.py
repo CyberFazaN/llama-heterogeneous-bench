@@ -8,6 +8,7 @@ import shlex
 import time
 import urllib.request
 
+from follow_up import read_configurations
 from import_v1 import read
 from policy import checkpoints
 from vision_fixture import diagram
@@ -36,8 +37,16 @@ def main():
     metadata = read(DATA / "metadata.json")
     profiles = {p["profile_id"]: p for p in metadata["profiles"]}
     p = profiles.get(args.configuration)
+    workload_expected = metadata["workload"]
     if p is None:
-        parser.error("Unknown configuration ID (use the full ID from metadata.json)")
+        follow_up = DATA.with_name("follow-up")
+        catalog = read(follow_up / "metadata.json")
+        p = read_configurations(follow_up, catalog).get(args.configuration)
+        if p is not None:
+            workload_expected = catalog["workloads"][p["workload_sha256"]]
+            p["architecture"] = catalog["models"][p["model_id"]]["architecture"]
+    if p is None:
+        parser.error("Unknown configuration ID (use the full ID from the configuration index)")
     if args.mode == "command":
         values = {key: getattr(args, key.lower()) for key in ("TARGET", "PROJECTOR", "DRAFT", "CUDA", "RADEON", "PORT")}
         argv = p["argv"]
@@ -55,7 +64,7 @@ def main():
     text, workload = corpus(args.upstream)
     images = tuple(diagram(swapped=swap) for swap in (False, True))
     workload["image_fixture_sha256"] = [hashlib.sha256(image).hexdigest() for image in images]
-    if workload != metadata["workload"]:
+    if workload != workload_expected:
         parser.error("The reconstructed corpus or fixtures failed verification")
     profile = p | dict(allocated=p["runtime"]["context"], spec=p["runtime"]["spec"],
                        checkpoints=dict(checkpoints(p["runtime"]["context"])[1]))
