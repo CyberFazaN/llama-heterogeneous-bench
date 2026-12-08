@@ -84,7 +84,7 @@ InkWeave completed the short Qwen image pilot faster and ran Qwen 96K text witho
 - [Runtime and source optimization findings](docs/optimization-findings.md)
 - [Benchmark data and column definitions](benchmarks/README.md)
 
-Original text and measurement data are available under [CC BY 4.0](../LICENSE).
+Original text and measurement data are available under [CC BY 4.0](../../../LICENSE).
 
 ## Unified v1 remediation history
 
