@@ -1,0 +1,160 @@
+{
+  "07603e7b285d6882-00f45c": {
+    "head_sha256": "07603e7b285d68825c089cbd22eff5db430de875b865588fc76ef9ee5486b97c",
+    "name": "mmproj-BF16.gguf",
+    "size": 931146432
+  },
+  "07e500be37ceecc4-dcb1a6": {
+    "head_sha256": "07e500be37ceecc4576e7e7145b2e5a3e12844e087e4c29b307fff7b5bd7a2c7",
+    "name": "Inkling-2-Mini-Uncensored-AD-Q4_K.gguf",
+    "size": 16525559776
+  },
+  "10d41efdec463fc4-02cde9": {
+    "head_sha256": "10d41efdec463fc473f9fcf4accc926849560eea02417c8af1ed11d2f94031c8",
+    "name": "dspark-Inkling-2-Mini-Q8_0.gguf",
+    "size": 503857696
+  },
+  "170479fddec9b4d1-00f45c": {
+    "head_sha256": "170479fddec9b4d109abb87b17dbd6e401cb2420e3d9c93d13c4e37b035cddd1",
+    "name": "mmproj-BF16.gguf",
+    "size": 902822144
+  },
+  "20f4b2f84d34d845-e501b7": {
+    "head_sha256": "20f4b2f84d34d84583439b9712861601f21e3e640851edd1530dd080e8adb27d",
+    "name": "Inkling-2-Mini-Uncensored-AD-IQ4_XS.gguf",
+    "size": 15079901152
+  },
+  "213019c207078f43-00f45c": {
+    "head_sha256": "213019c207078f43ac59bb246d996587a1fb76159bc3dc2aa07f6d469189112c",
+    "name": "mmproj-BF16.gguf",
+    "size": 902822016
+  },
+  "427961058639e4da-d24be6": {
+    "head_sha256": "427961058639e4dafe31e3e0953c62397ea5732ff0641c2d5661c24450e19eb6",
+    "name": "Qwen3.8-27B-UD-IQ4_XS.gguf",
+    "size": 14352911264
+  },
+  "427961058639e4da-fccfc0": {
+    "head_sha256": "427961058639e4dafe31e3e0953c62397ea5732ff0641c2d5661c24450e19eb6",
+    "name": "Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "size": 16564259744
+  },
+  "54d8600fd763dffa-00f45c": {
+    "head_sha256": "54d8600fd763dffa8167a671a432c5878d0030fa37e7cd9c074cfb5253abdf21",
+    "name": "mmproj-BF16.gguf",
+    "size": 641805760
+  },
+  "551527c2ef9c7380-1bda81": {
+    "head_sha256": "551527c2ef9c738027dd3852f6aa674ab3d69b8931e747f5572bc0f5f1107ff7",
+    "name": "Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "size": 11520258240
+  },
+  "551527c2ef9c7380-2519d0": {
+    "head_sha256": "551527c2ef9c738027dd3852f6aa674ab3d69b8931e747f5572bc0f5f1107ff7",
+    "name": "Qwen4-35B-A3B-Unbound-IQ4_XS-00002-of-00002.gguf",
+    "size": 11520258240
+  },
+  "551527c2ef9c7380-2e9205": {
+    "head_sha256": "551527c2ef9c738027dd3852f6aa674ab3d69b8931e747f5572bc0f5f1107ff7",
+    "name": "Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00002-of-00002.gguf",
+    "size": 11520258240
+  },
+  "70f3bd90f27fd2ed-3e59f7": {
+    "content_sha256": "70f3bd90f27fd2ed26028093ad126709a44f8ae3228cbe38914c4266def1878e",
+    "head_sha256": "6ad55061a22d7419aed679bcf65749c71ed3291e9562b59283a2e34ee5d57ee7",
+    "name": "Qwen4-35B-A3B-Unbound-IQ4_XS-00001-of-00002.gguf",
+    "size": 20707090592
+  },
+  "792ceb2ec13496fc-00f45c": {
+    "head_sha256": "792ceb2ec13496fca0e23c1751f051577112923ce6e74d158c325ff2d64085c3",
+    "name": "mmproj-BF16.gguf",
+    "size": 902822592
+  },
+  "7cfc30e5159a6734-c71155": {
+    "content_sha256": "7cfc30e5159a67346061c2084cf4e65f068b2b0ad17c12f255903767acdf317f",
+    "head_sha256": "881425d5e9efd995030c850b9bcabb2ca9647e5b499da6f65f3ef2fc6a960389",
+    "name": "Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00001-of-00002.gguf",
+    "size": 20516282464
+  },
+  "8026e9b83188fca7-8167ed": {
+    "head_sha256": "8026e9b83188fca7f3cac1ad78a4aceb684a3b324384027b33569602b3652930",
+    "name": "Inkling-2-Mini-abliterated-Mix-16G.gguf",
+    "size": 15721831424
+  },
+  "9ac1d6d207656af4-b304dd": {
+    "content_sha256": "9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832",
+    "head_sha256": "881425d5e9efd995030c850b9bcabb2ca9647e5b499da6f65f3ef2fc6a960389",
+    "name": "Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "size": 20516282464
+  },
+  "9de92a383d09df4e-941025": {
+    "head_sha256": "9de92a383d09df4e237903a63e1499186985c9f451e513daf679ef1c780592a6",
+    "name": "mmproj-Qwen3.8-27B-Uncensored-f16.gguf",
+    "size": 931145984
+  },
+  "a205c9e9a194aba0-5dccac": {
+    "head_sha256": "a205c9e9a194aba00e22eef96176663d65691ead25b8d8ae0588ec4170165686",
+    "name": "mmproj-Inkling-2-Mini-Uncensored-BF16.gguf",
+    "size": 641806048
+  },
+  "abce4f1c36d60867-266eae": {
+    "head_sha256": "abce4f1c36d608672702e6e961c0e8d8a2ff5390354ce49c77ff4c9e44cb2989",
+    "name": "mmproj-Qwen3.8-27B-Q8_0.gguf",
+    "size": 629247008
+  },
+  "b28519a690c10260-4ab088": {
+    "head_sha256": "b28519a690c1026078ceb88151a560e57ee543ccdedb1b3355986074171b0969",
+    "name": "Qwen3.8-27B-Uncensored-IQ4_XS.gguf",
+    "size": 15309039200
+  },
+  "c17265b29f5ea981-bdd669": {
+    "head_sha256": "c17265b29f5ea981684add6b6e56401820977e70d8666bb41f418402c64c6c08",
+    "name": "Inkling-2-Mini-UD-Q4_K_M.gguf",
+    "size": 16610544608
+  },
+  "c2c9265e1512e07d-973d47": {
+    "head_sha256": "c2c9265e1512e07d96f8a7dbb82859fc1c8ad1310d6347cff61307887eb9be19",
+    "name": "Inkling-2-Mini-UD-IQ4_XS.gguf",
+    "size": 15733756512
+  },
+  "d0203b33ed020658-dcca73": {
+    "head_sha256": "d0203b33ed0206587db52f0b7b5ed8e1ff3ffc3d89bd83d5d431f10202cc6865",
+    "name": "Qwen3.8-27B-Uncensored-Q4_K_M.gguf",
+    "size": 16810714496
+  },
+  "d3d65ddcffb772a4-6e6e0f": {
+    "head_sha256": "d3d65ddcffb772a4cd259f93ac38dfd48c5ac9ae17c5ba70621172868ffa135d",
+    "name": "RVN-Q4_K_M-multilingual-mtp.gguf",
+    "size": 16998720992
+  },
+  "d3d65ddcffb772a4-8fd280": {
+    "head_sha256": "d3d65ddcffb772a4cd259f93ac38dfd48c5ac9ae17c5ba70621172868ffa135d",
+    "name": "RVN-IQ4_XS-multilingual-mtp.gguf",
+    "size": 15533827552
+  },
+  "d5718c74658cf081-bec292": {
+    "head_sha256": "d5718c74658cf08101dd0da7ca7cf32e850b15cdf50f8196e4a736d1d7f0c0d1",
+    "name": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+    "size": 345910944
+  },
+  "e7e4ce362843e6ec-122eeb": {
+    "head_sha256": "e7e4ce362843e6ecc177866be62efc9525770384bdbeee903187f3a6511d5572",
+    "name": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-IQ4_XS.gguf",
+    "size": 18119934272
+  },
+  "e7e4ce362843e6ec-346818": {
+    "head_sha256": "e7e4ce362843e6ecc177866be62efc9525770384bdbeee903187f3a6511d5572",
+    "name": "Cyber-Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+    "size": 22749880640
+  },
+  "f01c6ae66f227837-496f92": {
+    "head_sha256": "f01c6ae66f227837508430a595ff4d32acc034641389b400f1009af5cb863de5",
+    "name": "Inkling-2-Mini-Unbound-v3.1-Q4_K_M.gguf",
+    "size": 17782517280
+  },
+  "f0e7b1b805d4ad03-02cde9": {
+    "head_sha256": "f0e7b1b805d4ad03257f64c072ccb7d18f20cb5401820e2970536da42aa1cc03",
+    "name": "dspark-Inkling-2-Mini-Q8_0.gguf",
+    "size": 503889952
+  }
+}

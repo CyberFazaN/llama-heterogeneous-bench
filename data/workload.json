@@ -1,0 +1,21 @@
+{
+  "corpus_sha256": "6ca7e53ef526b660c73693e772b881e302ad3d20991c1971cbde40dd9bf54c75",
+  "cue": "\n\nUsing the preceding reference material, write a practical explanation with examples for a new contributor.\n",
+  "files": {
+    "README.md": "461b38efc8ce48e8c752e38daba1aaf6169aba4ed81c2651d6e2e031d708f771",
+    "docs/build.md": "418f6e503ebe3c3b55a32b00e9425481440c1d2ee71738957d20adcc7ae015d4",
+    "docs/multimodal.md": "2c4089673241d6a6cccc4bd577c9d282976ea61596948b13db3f5decd60788bb",
+    "ggml/src/ggml.c": "879eb61db41d54b64c6d7a79f2cab792c4f49222e59e1656f67e7b8dd2dadee1",
+    "src/llama-context.cpp": "abeac5da4223eb54242bf4025499782f23a17b61d3dd224cdc418bee53f5d725",
+    "src/llama-model.cpp": "7f7d36f8896c848218870a14cd333ac6f90d0b8677cf82004b40e7bb9d2b62c2",
+    "tools/server/README.md": "5d52513b4b7b51715b745fcd08e9bf825fa0742558267dd352af54b84cb9468a",
+    "tools/server/server-context.cpp": "c4e8de2ec348812edd6067d33aef95a412c348c92e719b8ff5a95e90d80c92ab"
+  },
+  "image_fixture_sha256": [
+    "e29b763f17bf0ba0c915b2bb7f4571965f5ff3d236d7d11c56b299bc25875ddb",
+    "d954b60843232ccbb84f5836173d402e96ac2cbb43d4cbfa94f475cc53e19de9"
+  ],
+  "license": "MIT",
+  "revision": "51b2562cd0db941d14dd58b39ccdd84c3ecd1086",
+  "seed": 731
+}
