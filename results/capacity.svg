@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 362" font-family="sans-serif" font-size="16" fill="#192943">
+<rect width="100%" height="100%" rx="12" fill="#f7fafc"/>
+<text x="24" y="35" font-size="20" font-weight="bold">Qualified text allocations · no CPU experts</text>
+<text x="24" y="61">Positions reserved per slot · speculation off</text>
+<rect x="605" y="29" width="20" height="14" fill="#126e83"/><text x="633" y="42">F16 / F16</text>
+<text x="24" y="114">Inkling · AtomicChat AD-IQ4_XS</text>
+<rect x="295" y="87" width="429.33" height="18" rx="3" fill="#126e83"/>
+<text x="733.33" y="102">164,864</text>
+<text x="24" y="182">Qwen3.8 · Unsloth UD-IQ4_XS</text>
+<rect x="295" y="155" width="406.67" height="18" rx="3" fill="#126e83"/>
+<text x="710.67" y="170">156,160</text>
+<text x="24" y="250">Qwen4 · Unsloth UD-IQ4_XS</text>
+<rect x="295" y="223" width="363.33" height="18" rx="3" fill="#126e83"/>
+<text x="667.33" y="238">139,520</text>
+<text x="24" y="318">Cyber Tiel · UD-Q4_K_XL</text>
+<rect x="295" y="291" width="217.33" height="18" rx="3" fill="#126e83"/>
+<text x="521.33" y="306">83,456</text>
+<rect x="755" y="29" width="20" height="14" fill="#994421"/><text x="783" y="42">F16 / Q8_0</text>
+<rect x="295" y="111" width="548.67" height="18" rx="3" fill="#994421"/>
+<text x="852.67" y="126">210,688</text>
+<rect x="295" y="179" width="499.33" height="18" rx="3" fill="#994421"/>
+<text x="803.33" y="194">191,744</text>
+<rect x="295" y="247" width="442.67" height="18" rx="3" fill="#994421"/>
+<text x="746.67" y="262">169,984</text>
+<rect x="295" y="315" width="259.33" height="18" rx="3" fill="#994421"/>
+<text x="563.33" y="330">99,584</text>
+</svg>

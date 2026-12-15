@@ -8,6 +8,7 @@
       "f16",
       "f16"
     ],
+    "kv_mib": 800.0,
     "model": "qwen4-unsloth-iq4-xs",
     "pairs": [
       {
@@ -64,6 +65,12 @@
       }
     ],
     "passed": true,
+    "radeon_build_free_mib": {
+      "initial": 2987.14453125,
+      "mid": 2985.08203125,
+      "near": 2980.8828125,
+      "three_quarters": 2983.08203125
+    },
     "ready_mib": {
       "rtx4060": 1431.56,
       "rx6900xt": 3011.93
@@ -84,6 +91,7 @@
       "f16",
       "f16"
     ],
+    "kv_mib": 880.0,
     "model": "qwen4-unsloth-iq4-xs",
     "pairs": [
       {
@@ -156,6 +164,12 @@
       }
     ],
     "passed": true,
+    "radeon_build_free_mib": {
+      "initial": 2278.4375,
+      "mid": 2274.30859375,
+      "near": 2265.90625,
+      "three_quarters": 2266.80078125
+    },
     "ready_mib": {
       "rtx4060": 1441.56,
       "rx6900xt": 2310.0
@@ -183,6 +197,7 @@
       "f16",
       "f16"
     ],
+    "kv_mib": 811.25,
     "model": "qwen4-unsloth-iq4-xs-dflash2",
     "pairs": [
       {
@@ -255,6 +270,12 @@
       }
     ],
     "passed": true,
+    "radeon_build_free_mib": {
+      "initial": 2412.0,
+      "mid": 2407.3203125,
+      "near": 2397.69140625,
+      "three_quarters": 2405.3203125
+    },
     "ready_mib": {
       "rtx4060": 1439.56,
       "rx6900xt": 2443.23
@@ -275,6 +296,297 @@
     ]
   },
   {
+    "context": 98304,
+    "cpu_experts": [],
+    "feature": "text",
+    "kind": "full",
+    "kv": [
+      "f16",
+      "f16"
+    ],
+    "kv_mib": 2400.0,
+    "model": "qwen4-unsloth-iq4-xs",
+    "pairs": [
+      {
+        "after_probe": 8704,
+        "before_probe": 8192,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 8960,
+        "generation_ms": 4011.162,
+        "local_pp": 837.0485537206972,
+        "newly_processed": 512,
+        "prompt_ms": 611.673,
+        "stop_type": "limit",
+        "tg": 63.821904974169584
+      },
+      {
+        "after_probe": 25088,
+        "before_probe": 24576,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 25344,
+        "generation_ms": 4168.374,
+        "local_pp": 751.6181075371735,
+        "newly_processed": 512,
+        "prompt_ms": 681.197,
+        "stop_type": "limit",
+        "tg": 61.41483465735081
+      },
+      {
+        "after_probe": 49664,
+        "before_probe": 49152,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 49920,
+        "generation_ms": 4412.77,
+        "local_pp": 709.0862758567202,
+        "newly_processed": 512,
+        "prompt_ms": 722.056,
+        "stop_type": "limit",
+        "tg": 58.01344733580041
+      },
+      {
+        "after_probe": 74240,
+        "before_probe": 73728,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 74496,
+        "generation_ms": 4708.656,
+        "local_pp": 678.1834221241447,
+        "newly_processed": 512,
+        "prompt_ms": 754.958,
+        "stop_type": "limit",
+        "tg": 54.36795552701238
+      },
+      {
+        "after_probe": 90951,
+        "before_probe": 90439,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 91207,
+        "generation_ms": 4844.081,
+        "local_pp": 696.929562472521,
+        "newly_processed": 512,
+        "prompt_ms": 734.651,
+        "stop_type": "limit",
+        "tg": 52.84800150947104
+      }
+    ],
+    "passed": true,
+    "radeon_build_free_mib": {
+      "initial": 1819.83203125,
+      "mid": 1809.76953125,
+      "near": 1798.4765625,
+      "quarter": 1815.76953125,
+      "three_quarters": 1795.390625
+    },
+    "ready_mib": {
+      "rtx4060": 915.56,
+      "rx6900xt": 1844.61
+    },
+    "receipt_sha256": "bb39f5e625db540aa16eaee5301ba9751e8cfea45a5360258856d0609471121b",
+    "spec": null,
+    "units": [
+      13,
+      29
+    ]
+  },
+  {
+    "context": 98304,
+    "cpu_experts": [],
+    "feature": "text",
+    "kind": "full",
+    "kv": [
+      "q8_0",
+      "q8_0"
+    ],
+    "kv_mib": 1275.0,
+    "model": "qwen4-unsloth-iq4-xs",
+    "pairs": [
+      {
+        "after_probe": 8704,
+        "before_probe": 8192,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 8960,
+        "generation_ms": 4074.439,
+        "local_pp": 837.5236780375773,
+        "newly_processed": 512,
+        "prompt_ms": 611.326,
+        "stop_type": "limit",
+        "tg": 62.830735716009
+      },
+      {
+        "after_probe": 25088,
+        "before_probe": 24576,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 25344,
+        "generation_ms": 4319.21,
+        "local_pp": 717.8479143854198,
+        "newly_processed": 512,
+        "prompt_ms": 713.243,
+        "stop_type": "limit",
+        "tg": 59.270098004033144
+      },
+      {
+        "after_probe": 49664,
+        "before_probe": 49152,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 49920,
+        "generation_ms": 4478.35,
+        "local_pp": 673.1191447179867,
+        "newly_processed": 512,
+        "prompt_ms": 760.638,
+        "stop_type": "limit",
+        "tg": 57.16391081536726
+      },
+      {
+        "after_probe": 74240,
+        "before_probe": 73728,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 74496,
+        "generation_ms": 4661.88,
+        "local_pp": 636.2042464148275,
+        "newly_processed": 512,
+        "prompt_ms": 804.773,
+        "stop_type": "limit",
+        "tg": 54.91346838614464
+      },
+      {
+        "after_probe": 90951,
+        "before_probe": 90439,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 91207,
+        "generation_ms": 4806.712,
+        "local_pp": 637.2756466107392,
+        "newly_processed": 512,
+        "prompt_ms": 803.42,
+        "stop_type": "limit",
+        "tg": 53.258859694527146
+      }
+    ],
+    "passed": true,
+    "radeon_build_free_mib": {
+      "initial": 2588.96875,
+      "mid": 2507.4609375,
+      "near": 2426.95703125,
+      "quarter": 2510.21484375,
+      "three_quarters": 2459.4609375
+    },
+    "ready_mib": {
+      "rtx4060": 1065.56,
+      "rx6900xt": 2628.41
+    },
+    "receipt_sha256": "722d7b4d707e2e9fe4f4fc03e3859acceb5fc2b50d7a7169380084ed883a9efe",
+    "spec": null,
+    "units": [
+      13,
+      29
+    ]
+  },
+  {
+    "context": 98304,
+    "cpu_experts": [],
+    "feature": "text",
+    "kind": "full",
+    "kv": [
+      "f16",
+      "q8_0"
+    ],
+    "kv_mib": 1950.0,
+    "model": "qwen4-unsloth-iq4-xs",
+    "pairs": [
+      {
+        "after_probe": 8704,
+        "before_probe": 8192,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 8960,
+        "generation_ms": 4153.981,
+        "local_pp": 816.3278321553447,
+        "newly_processed": 512,
+        "prompt_ms": 627.199,
+        "stop_type": "limit",
+        "tg": 61.62762901419145
+      },
+      {
+        "after_probe": 25088,
+        "before_probe": 24576,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 25344,
+        "generation_ms": 4608.944,
+        "local_pp": 703.946500065995,
+        "newly_processed": 512,
+        "prompt_ms": 727.328,
+        "stop_type": "limit",
+        "tg": 55.54417671379821
+      },
+      {
+        "after_probe": 49664,
+        "before_probe": 49152,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 49920,
+        "generation_ms": 4856.476,
+        "local_pp": 663.2785912584545,
+        "newly_processed": 512,
+        "prompt_ms": 771.923,
+        "stop_type": "limit",
+        "tg": 52.713119554178796
+      },
+      {
+        "after_probe": 74240,
+        "before_probe": 73728,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 74496,
+        "generation_ms": 5196.929,
+        "local_pp": 635.4028603056884,
+        "newly_processed": 512,
+        "prompt_ms": 805.788,
+        "stop_type": "limit",
+        "tg": 49.259860967890845
+      },
+      {
+        "after_probe": 90951,
+        "before_probe": 90439,
+        "drafts": null,
+        "generated": 256,
+        "generation_end": 91207,
+        "generation_ms": 5352.883,
+        "local_pp": 657.6640338696977,
+        "newly_processed": 512,
+        "prompt_ms": 778.513,
+        "stop_type": "limit",
+        "tg": 47.82469558927404
+      }
+    ],
+    "passed": true,
+    "radeon_build_free_mib": {
+      "initial": 2133.85546875,
+      "mid": 2123.22265625,
+      "near": 2112.96875,
+      "quarter": 2130.48046875,
+      "three_quarters": 2117.22265625
+    },
+    "ready_mib": {
+      "rtx4060": 961.56,
+      "rx6900xt": 2159.51
+    },
+    "receipt_sha256": "6171f34c682c7fc4847384012b67954beaf72a01f2ff44964fec00fa78fbf84f",
+    "spec": null,
+    "units": [
+      13,
+      29
+    ]
+  },
+  {
     "context": 131072,
     "cpu_experts": [
       12,
@@ -287,9 +599,11 @@
       "f16",
       "f16"
     ],
+    "kv_mib": 2816.0,
     "model": "cyber-tiel-q4-k-xl",
     "pairs": [],
     "passed": false,
+    "radeon_build_free_mib": {},
     "ready_mib": {
       "rtx4060": 497.56,
       "rx6900xt": 611.57

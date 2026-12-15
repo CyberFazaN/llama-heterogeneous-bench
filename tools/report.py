@@ -122,6 +122,31 @@ def chart(rows):
     return '\n'.join(svg) + '\n'
 
 
+def capacity(rows):
+    models = [('inkling-atomicchat-iq4-xs', 'Inkling · AtomicChat AD-IQ4_XS'),
+              ('qwen-unsloth-iq4-xs', 'Qwen3.8 · Unsloth UD-IQ4_XS'),
+              ('qwen4-unsloth-iq4-xs', 'Qwen4 · Unsloth UD-IQ4_XS'),
+              ('cyber-tiel-q4-k-xl', 'Cyber Tiel · UD-Q4_K_XL')]
+    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 362" font-family="sans-serif" font-size="16" fill="#192943">',
+           '<rect width="100%" height="100%" rx="12" fill="#f7fafc"/>',
+           '<text x="24" y="35" font-size="20" font-weight="bold">Qualified text allocations · no CPU experts</text>',
+           '<text x="24" y="61">Positions reserved per slot · speculation off</text>']
+    for i, (v, name, color) in enumerate([('f16', 'F16 / F16', '#126e83'), ('q8_0', 'F16 / Q8_0', '#994421')]):
+        x = 605 + 150*i
+        svg.append(f'<rect x="{x}" y="29" width="20" height="14" fill="{color}"/><text x="{x+28}" y="42">{name}</text>')
+        for j, (model, label) in enumerate(models):
+            r, = [r for r in rows if r['model'] == model and r['feature'] == 'text'
+                  and not r['cpu_experts'] and r['kv'] == ['f16', v]]
+            n = r['context']
+            y = 87 + j*68 + i*24
+            if i == 0:
+                svg.append(f'<text x="24" y="{y+27}">{label}</text>')
+            width = n/384
+            svg.append(f'<rect x="295" y="{y}" width="{width:.2f}" height="18" rx="3" fill="{color}"/>')
+            svg.append(f'<text x="{304+width:.2f}" y="{y+15}">{n:,}</text>')
+    return '\n'.join(svg + ['</svg>']) + '\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', help='fail on stale generated files')
@@ -137,18 +162,19 @@ def main():
         for r in group:
             verify(r, full)
     controls = load('controls')
-    assert len(controls) == 4
+    assert len(controls) == 7
     for c in controls:
         if c['kind'] == 'screen':
             assert not c['passed'] and c['ready_mib']['rtx4060'] < 512 and not c['pairs']
             continue
-        assert c['passed'] and c['context'] == 32768 and c['units'] == [13, 29]
-        assert [p['before_probe'] for p in c['pairs']] == [8192, 16384, 24576, 27852]
+        assert c['passed'] and c['context'] in (32768, 98304) and c['units'] == [13, 29]
+        expected = [8192, 16384, 24576, 27852] if c['context'] == 32768 else [8192, 24576, 49152, 73728, 90439]
+        assert [p['before_probe'] for p in c['pairs']] == expected
         for p in c['pairs']:
             assert p['local_pp'] == 512000 / p['prompt_ms']
             assert p['tg'] == 256000 / p['generation_ms']
     outputs = {'results/preliminary.md': table('Qwen4 capacity probes', pre, False),
-               'results/depth.svg': chart(q), 'data/checkpoints.csv': export(q)}
+               'results/depth.svg': chart(q), 'results/capacity.svg': capacity(q), 'data/checkpoints.csv': export(q)}
     for family, title in FAMILIES.items():
         outputs[f'results/{family}.md'] = table(title, [r for r in q if r['family'] == family], True)
     for path, content in outputs.items():
