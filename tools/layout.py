@@ -103,19 +103,22 @@ def command(r, assets, cuda, radeon):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("id", help="unique qualified ID prefix")
+    parser.add_argument("id", help="unique full measurement ID prefix")
     parser.add_argument("--cuda")
     parser.add_argument("--radeon")
     args = parser.parse_args()
-    matches = [r for r in load("qualified") if r["config_id"].startswith(args.id)]
+    matches = [r for r in load("full") if r["config_id"].startswith(args.id)]
     if len(matches) != 1:
-        parser.error("expected one matching qualified configuration")
+        parser.error("expected one matching full measurement")
     row = matches[0]
     try:
         line = command(row, load("assets"), args.cuda, args.radeon)
     except ValueError as exc:
         parser.error(str(exc))
     print(f"# llama.cpp b{row['build']} ({row['commit']}) CUDA + {row['backend']}")
+    print(f"# Evidence: {row['evidence']} · capacity selection: {row['capacity_eligible']}")
+    if row.get("evidence_note"):
+        print("# " + row["evidence_note"])
     assets = load("assets")
     for role, key in row["assets"].items():
         asset = assets[key]

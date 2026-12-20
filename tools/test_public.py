@@ -13,7 +13,7 @@ from report import ROOT, load, verify
 class Publication(unittest.TestCase):
     def test_commands(self):
         assets = load("assets")
-        for r in load("qualified"):
+        for r in load("full"):
             with self.subTest(id=r["config_id"]):
                 args = shlex.split(command(r, assets, None, None))
 
@@ -57,7 +57,7 @@ class Publication(unittest.TestCase):
                     command(r, assets, None, wrong)
 
     def test_invalid_records(self):
-        row = load("qualified")[0]
+        row = load("full")[0]
         for field, bad in [("kv", ["invalid", "f16"]), ("units", [0, 0]), ("peak_mandatory_mib", 17000)]:
             with self.assertRaises(AssertionError):
                 verify(row | {field: bad}, True)
@@ -67,6 +67,33 @@ class Publication(unittest.TestCase):
             verify(changed, True)
         with self.assertRaises(AssertionError):
             verify(load("preliminary")[0], True)
+
+    def test_evidence(self):
+        rows = load("full")
+        method = (ROOT / "METHOD.md").read_text()
+        for kind in {r["evidence"] for r in rows}:
+            self.assertIn(f"| {kind.title()} | {sum(r['evidence'] == kind for r in rows)} |", method)
+        self.assertIn(f"{sum(r['capacity_eligible'] for r in rows)} eligible rows", method)
+        for row in rows:
+            if row["role"] == "control":
+                with self.assertRaises(AssertionError):
+                    verify(row | {"capacity_eligible": True}, True)
+        findings = (ROOT / "FINDINGS.md").read_text()
+        for family in {r["family"] for r in rows}:
+            group = [r for r in rows if r["family"] == family]
+            counts = [
+                sum(r["build"] == build and r["backend"] == backend for r in group)
+                for build, backend in [(13115, "Vulkan"), (13319, "Vulkan"), (13319, "HIP")]
+            ]
+            maxima = [
+                max(
+                    (r["context"] for r in group if r["capacity_eligible"] and bool(r["cpu_experts"]) == cpu),
+                    default=0,
+                )
+                for cpu in (False, True)
+            ]
+            cells = " | ".join(f"{n:,}" if n else "—" for n in counts + maxima)
+            self.assertIn(f"(results/{family}.md) | {cells} |", findings)
 
     def test_links(self):
         for folder in (ROOT, ROOT / "data", ROOT / "results"):

@@ -1,4 +1,4 @@
-# Choosing a configuration
+# Engineering findings and configuration trade-offs
 
 [Overview](README.md) · [HIP and Vulkan comparisons](BACKENDS.md) · [Protocol](METHOD.md) · [Checkpoint CSV](data/checkpoints.csv)
 
@@ -6,7 +6,7 @@ Start with required context including the reply. Choose text or vision, then dec
 
 ## Evidence map
 
-The [interactive explorer](heterogeneous-inference-showcase.html) and family tables include full research controls and alternative placements. Each row represents one passing run. These maxima describe the measured sample. Features and weights differ between columns.
+The [interactive explorer](heterogeneous-inference-showcase.html) and family tables include full research controls and alternative placements. The three backend columns count completed full curves, including diagnostics. Maxima use only the [capacity selection](METHOD.md#evidence-classes). Features and weights differ between columns.
 
 | Family | Vulkan b13115 | Vulkan b13319 | HIP b13319 | Largest GPU allocation | Largest with CPU experts |
 |---|---:|---:|---:|---:|---:|
@@ -51,7 +51,7 @@ Symmetric Q8 completed its control. Radeon free memory during prefix building fe
 
 [Full Qwen4 table](results/qwen4.md) · [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) · [SC117](https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF) · [nokeepai](https://huggingface.co/nokeepai/Qwen4-35B-A3B-Unbound-GGUF)
 
-All three IQ4_XS releases use 40 body blocks, NextN and output, giving 42 split units. The standard lazy IQ4_NL embedding shard is separate from target weight precision. Full profiles use the original table without optional adapters. The routed tensors per body block occupy 416 MiB for Unsloth and SC117 and 408 MiB for nokeepai.
+All three IQ4_XS releases use 40 body blocks, NextN and output, giving 42 split units. The standard lazy IQ4_NL embedding shard is separate from target weight precision. Full runs use the original table without optional adapters. The routed tensors per body block occupy 416 MiB for Unsloth and SC117 and 408 MiB for nokeepai.
 
 * **256K Unsloth MTP.** F16 (`71710a6e`, 19:23, 11 CPU blocks) delivered 287.90 PP / 43.01 TG at 196,608. Mixed (`8af1b3ef`, 13:29, nine blocks) delivered 256.93 / 55.50 and reduced mandatory RAM from about 7,874 to 7,041 MiB. Draft acceptance at that point was 57% versus 91%. Placement and acceptance changed along with KV, so this is a choice between complete layouts.
 * **128K Unsloth vision.** With the BF16 projector on Radeon and MTP off, moving block 12 to CPU (`5f311eb1`) left 512/432 MiB free and gave 537.78 / 47.23 at 123,207. Moving blocks 0–2 with a different cut (`de82130f`) left 876/981 MiB and gave 467.72 / 46.09. The latter is a practical choice for more GPU margin. For MTP plus vision, `b282b812` uses CUDA projection and CPU blocks 10–12 and 38.

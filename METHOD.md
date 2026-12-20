@@ -17,13 +17,31 @@
 
 The server digest is shared. The backend bundles differ. Use the build, commit and artifact digest together. Six older b13115 records have no bundle digest. The [earlier environment record](archive/heterogeneous-inference/docs/hardware.md) documents driver versions and host-staged CUDA to Radeon transfers. Its microbenchmarks provide context for minimizing device crossings. Exact driver and Mesa versions were not independently pinned here for every b13115 row. These end-to-end runs cannot isolate the cost of Thunderbolt, one driver or one kernel.
 
-## From predicted fit to a qualified curve
+## From predicted fit to a full measurement
 
 1. **Estimate per card.** Sum GGUF weights, growing KV, recurrent state, compute graph, projector or drafter, and runtime overhead. Enumerate legal layer cuts. Start with F16 keys and values. Try Q8_0 values or symmetric Q8_0 where memory buys a larger context, better placement or fewer CPU experts. Reserve space for the observed change from ready to active work, including Vulkan scratch. A cold planning target was at least `max(512, 400 + 32 + estimated growth)` MiB free per GPU.
 2. **Screen.** Check actual loading and a 2.25 s ready hold with at least 512 MiB free on each card. A persistent Radeon requested-minus-resident VRAM gap (eight consecutive positive samples) fails this screen. A successful screen only establishes startup fit. Recalibrate or back off when a prediction misses.
 3. **Choose the work.** For conventional MoE, compare fixed 128K, 192K and 256K allocations, using GPU results or a guarded feasibility probe to guide the smallest practical routed offload. Larger 320K–512K Qwen4 trials require the ready floor and an initial probe. They stop after 8,960 positions and feature checks. Forecasts have no measured endpoint.
 4. **Verify execution.** Check native layer assignments, target and draft KV, GPU state placement, CPU tensor overrides, active projector and drafter, loading mode and any lazy tensors. Require measured draft counters and at least one accepted draft over the curve when enabled. Confirm active telemetry, applicable correctness tests, clean shutdown, scope cleanup and port release.
-5. **Publish by evidence.** A qualified row has its own passing full run on the listed target and runtime. Previously completed runs retained on this same build count once. Selected alternatives have their own results. Reusing settings with different weights, accessories or a different backend needs fresh validation. Availability in a menu has no role in the counts.
+5. **Classify the evidence.** A passing full establishes a measured curve for the exact target, settings and build. A focused experiment can complete every checkpoint and still fail a later acceptance criterion. Transferring a layout, changing weights or exposing a launcher option grants no independent result.
+
+## Evidence classes
+
+The **438 completed full measurements** are distinct by result digest. We matched configuration IDs, exact settings and digests against the current profile collection and the December HIP research profiles. The latter include alternatives outside the launcher. Each row has one evidence class. Study role is independent.
+
+| Evidence | Full curves | Basis |
+|---|---:|---|
+| Qualified | 375 | Matching qualified profile in either collection. The 300 current full profiles and 149 campaign full profiles overlap by 74 records. |
+| Frontier | 3 | Additional best passing allocations from the HIP GPU capacity study, without a corresponding qualified profile in those collections. |
+| Research | 46 | Other completed measurements, including earlier layouts and alternative placements. No current profile qualification claimed. |
+| Control | 12 | Focused comparisons or feature acceptance runs without a matching qualification in those collections. |
+| Diagnostic | 2 | Bounded Qwen4 symmetric-Q8 investigations. |
+
+**Capacity selection** is a publication rule. Include qualified records except the two matched Qwen3.8 controls (`0b7fb1fe`, `355383b3`). Also include the three independently documented Qwen4 HIP best passes (`93c4b7af`, `84b909d8`, `7c79800a`). This gives **376 eligible rows**. The resulting maxima describe measured study coverage. They do not imply profile promotion, optimality or validation up to the last allocated position.
+
+On b13115 Vulkan, `f127ad9a` completed all five points. From 8,192 to 49,152, Radeon free memory dropped 81.51 MiB during prefix building and 81.26 MiB during local work. Both exceeded the 50 MiB diagnostic criterion. Keep the [measurements](data/controls.json) for comparison only. The b13319 HIP diagnostic `a55d7550` had a different growth pattern. Its 98,304-position test alone establishes no larger capacity. Independent HIP capacity runs have their own results.
+
+The **117 preliminary probes** are separate. They cover the initial pair through 8,960 positions only. Screens and forecasts have no full curve.
 
 ### Resource accounting
 
@@ -65,7 +83,7 @@ python3 -B tools/layout.py b282b812 --cuda CUDA0 --radeon Vulkan2
 python3 -B tools/layout.py e3246a08 --radeon ROCm0
 ```
 
-The first command verifies dataset structure, depth geometry, resource bounds, acceptance and timing arithmetic and checks generated files. The tests check layout commands, malformed records and relative documentation links. Running the generator without `--check` rebuilds CSVs, tables, figures, marked Markdown sections and the offline HTML from [its template](tools/explorer.html.in). The layout commands **only print** server arguments for a qualified ID. The printer defaults to the recorded devices and rejects a different backend. It prints expected asset fingerprints because different revisions can share filenames. It assumes a local `models/<model>/` directory with the matching filenames and both shards where applicable. Check the [asset manifest](data/assets.json) and use `llama-server --list-devices` to identify physical cards. Avoid selecting an integrated GPU or a Vulkan alias of the RTX. Clear inherited backend tuning variables before applying the recorded ones.
+The first command verifies dataset structure, depth geometry, resource bounds, acceptance and timing arithmetic and checks generated files. The tests check layout commands, malformed records and relative documentation links. Running the generator without `--check` rebuilds CSVs, tables, figures, marked Markdown sections and the offline HTML from [its template](tools/explorer.html.in). The layout commands **only print** server arguments for a full measurement ID, including controls for inspection. The printer defaults to the recorded devices and rejects a different backend. It prints expected asset fingerprints because different revisions can share filenames. It assumes a local `models/<model>/` directory with the matching filenames and both shards where applicable. Check the [asset manifest](data/assets.json) and use `llama-server --list-devices` to identify physical cards. Avoid selecting an integrated GPU or a Vulkan alias of the RTX. Clear inherited backend tuning variables before applying the recorded ones.
 
 Common settings are one slot, six threads, batch 512, microbatch 128, Flash Attention on, direct I/O, automatic fitting off, context shifting off and server RAM prompt cache disabled. Cyber Tiel sets 14 batch threads. Qwen4 enables lazy loading. Draft KV follows the target. Vulkan uses `GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM=1`. HIP runs omit this Vulkan setting. The output is pinned to Radeon for serial layouts. The remaining 26 Inkling configurations use layer pipelining.
 
@@ -75,7 +93,7 @@ The printer combines tensor overrides in one argument to avoid a deprecated repe
 
 ## Public evidence and audit limits
 
-* [Qualified JSON](data/qualified.json) and [preliminary JSON](data/preliminary.json) contain one record per measured configuration. Use the first eight characters of `config_id` from the tables or the full ID in [CSV](data/checkpoints.csv). The CSV contains qualified pairs only. Times are milliseconds, allocations and free memory are MiB, and `end` includes the 768-position pair.
+* [Full measurements](data/full.json) and [preliminary JSON](data/preliminary.json) contain one record per measured configuration. Use the first eight characters of `config_id` from the tables or the full ID in [CSV](data/checkpoints.csv). The CSV contains all full-run pairs with evidence and capacity flags. Times are milliseconds, allocations and free memory are MiB, and `end` includes the 768-position pair.
 * `assets` maps active roles to manifest keys. Size is in bytes. `head_sha256` covers the first 4 MiB. Only `content_sha256` identifies an entire file. Match publisher, variant, size and digest together. Some original runs lack full file hashes.
 * `checks` lists separately recorded outcomes. Legacy reset and image checks were part of the measured sequence. Missing graph split counts are unknown. See the [data dictionary](data/README.md) for fields and joins.
 * Public data combines the December b13115 qualification set, b13319 Radeon and GPU capacity studies, Qwen reintegration and the 18 December comparative analysis. It retains all 313 distinct results from that analysis, additional full HIP runs, the earlier model series and matched controls. This is a curated set of successful measurements with selected negative evidence. It does not enumerate every search or failed attempt. Each SHA-256 refers to the original result file before redaction.

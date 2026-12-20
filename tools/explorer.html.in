@@ -26,7 +26,7 @@
 <div class="hero"><div class="wrap"><div><div class="tag">llama.cpp · CUDA with HIP or Vulkan</div>
 <h1>Heterogeneous <span>inference</span></h1>
 <p>Explore how Radeon backend choice, cache precision and layer placement affect single-slot inference. Start with a matched text comparison, then inspect independently optimized layouts for longer contexts.</p>
-<div class="facts"><span><b>FULL_COUNT</b> qualified profiles</span><span><b>PAIR_COUNT</b> measured pairs</span><span><b>FAMILY_COUNT</b> model families</span></div></div>
+<div class="facts"><span><b>FULL_COUNT</b> full curves</span><span><b>PAIR_COUNT</b> measured pairs</span><span><b>FAMILY_COUNT</b> model families</span></div></div>
 <svg class="diagram" viewBox="0 0 452 194" role="img" aria-label="8 GB RTX 4060 Laptop GPU on CUDA and external 16 GB RX 6900 XT on HIP or Vulkan with Thunderbolt 4">
 <defs><pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#589496" opacity=".34"/></pattern>
 <g id="chip"><path d="M8 0H178L190 12V127L182 135H0V8Z" fill="#101d26" stroke="currentColor" stroke-opacity=".64"/><g stroke="currentColor" stroke-width="2.6" opacity=".6"><path d="M18 0v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7"/><path d="M18 135v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7"/></g><circle cx="168" cy="22" r="4" fill="currentColor"/><path d="M15 88H175" stroke="currentColor" opacity=".24"/></g></defs>
@@ -38,7 +38,7 @@
 </div></div>
 <div class="wrap">
 <section id="explore">
-<div class="row between heading"><div><h2>Performance explorer</h2><p>Compare prompt processing (PP) and token generation (TG) as context fills.</p></div><button class="action" id="browse">＋ Compare profiles</button></div>
+<div class="row between heading"><div><h2>Performance explorer</h2><p>Compare prompt processing (PP) and token generation (TG) as context fills.</p></div><button class="action" id="browse">＋ Compare runs</button></div>
 <div id="presets" class="presets" aria-label="Example comparisons"></div>
 <div id="series" class="series"></div>
 <div class="panel plotbox">
@@ -50,12 +50,12 @@
 </div></div>
 <div class="note small" id="basis"></div><div class="note" id="delta"></div>
 <p class="note" id="story"></p>
-<p class="note small">Each marker measures 512 new text positions followed by 256 generated tokens. Lines guide the eye. A dash means no sample at that depth. K = 1,024 positions. Tap a profile label to hide its curves. Selected marks the Qwen comparison sample. Additional covers other full runs. Controls test specific variables. Changing builds or layouts prevents attribution to backend alone.</p>
-<div class="row between subheading"><h3>Placement &amp; memory</h3><span class="small">Expand a profile for settings and all measurements</span></div>
+<p class="note small">Each marker measures 512 new text positions followed by 256 generated tokens. Lines guide the eye. A dash means no sample at that depth. K = 1,024 positions. Tap a run label to hide its curves. Selected marks the Qwen comparison sample. Additional covers other full runs. Controls test specific variables. Changing builds or layouts prevents attribution to backend alone.</p>
+<div class="row between subheading"><h3>Placement &amp; memory</h3><span class="small">Expand a run for settings and all measurements</span></div>
 <div class="panel resourceList" id="resources"></div>
 <p class="note small">Split = logical units on RTX : Radeon. VRAM bars estimate device-wide use from nominal capacity minus minimum sampled free memory. Peaks can occur at different times and include other processes. Host bars show mandatory RAM against a 16 GiB budget.</p>
 </section>
-<section id="capacity"><div class="heading"><h2>Qualified capacity</h2><p>Largest fully qualified allocations by family, in positions. GPU means no routed CPU experts. A missing CPU result means this placement strategy was outside the tested scope.</p></div>
+<section id="capacity"><div class="heading"><h2>Measured capacity</h2><p>Largest allocations among ELIGIBLE_COUNT eligible runs. We include qualified profiles outside control experiments and additional best passes from the HIP capacity study (frontier). GPU means no routed CPU experts. A missing CPU result means this placement strategy was outside the tested scope.</p></div>
 <div class="capacity" id="maxima"></div>
 <div class="aside"><p><b>Beyond 256K · preliminary only.</b> PROBE_COUNT Qwen4 configurations allocated 320K to 512K. Each tested just the first 8,960 positions, including generated text. No deep speeds or full qualification are implied. Three 512K F16 vision + MTP cases remained forecasts.</p>
 <p><b>Inherited layouts.</b> SC117 layouts were also transferred to Unsloth. Their measurements belong to SC117. Transferring a layout gives no new Unsloth result, even if a separate Unsloth test used the same settings.</p>
@@ -65,15 +65,15 @@
 <article><h3>One model across two memory budgets</h3><p>Intel Core i9-13900H (6 performance and 8 efficiency cores, 20 threads), 46.67 GiB usable RAM, Samsung 990 PRO and Arch Linux x86-64. Kernel 7.3.6 with llama.cpp b13115 (<code>98c7da373</code>) and kernel 7.3.8 with b13319 (<code>6db3c5787</code>).</p><p>The internal RTX uses CUDA. The external Radeon uses Vulkan via RADV or HIP via ROCm over Thunderbolt 4. A contiguous layer split limits cross-device transfers. The split counts logical layer visits and the output unit, so a 13:29 cut puts the first 13 units on the RTX and the remaining 29 on the Radeon. Each card must fit its own weights, cache, working buffers and any projector or drafter. These runs do not isolate link overhead or individual kernels.</p></article>
 <article><h3>What each point measures</h3><p>Unified Context Benchmark v1 builds a reusable prompt from eight source files at revision <code>51b2562cd</code>, shuffled in 80-line chunks with seed 731. A single slot uses batch 512, microbatch 128, six threads, direct I/O, Flash Attention, no automatic fitting and no context shifting.</p><p>We sample at 8,192 positions, halfway, three quarters and near capacity (85–95%). We add a quarter point when it reaches 16,384 positions. Each greedy request reuses the full prefix. <b>PP</b> divides 512 by prompt seconds. <b>TG</b> divides 256 by generation seconds. The chart uses actual occupied depths before the pair. At 256K the last pair ends at 249,804 positions. Cold loading, image encoding and prefix repair are outside local PP.</p></article>
 <article><h3>Trading memory for speed</h3><p>The key/value (KV) cache stores attention history. F16 stores both keys and values at 16 bits. Mixed compresses values to Q8_0. Q8 uses Q8_0 for both keys and values. Try F16 first, then compare mixed if it allows a larger window or fewer host experts. For conventional mixture-of-experts models, selected blocks move only their routed expert tensors to CPU, leaving attention, routing, shared experts and cache on GPU.</p><p>Embedded multi-token prediction (MTP) or a separate DSpark or DFlash2 drafter proposes tokens for the target to verify. Acceptance depends on the text. Vision uses a matched projector and a cached image seed. Compare at the same depth and check for changes in placement.</p></article>
-<article><h3>What qualified means</h3><p>Allocation screens require 512 MiB free per GPU at ready. Active runs require at least 400 MiB free on each card, zero sampled Radeon residency gap, no swap, at least 16 GiB system memory available and mandatory RAM at most 16,128 MiB. Monitoring runs about every 250 ms. Mandatory memory counts charged memory plus Radeon GTT and a 1 GiB NVIDIA allowance, deducting eligible clean file cache. Pinned weights stay charged.</p><p>The FULL_COUNT qualified profiles and PROBE_COUNT preliminary probes were checked against their original result files and request timings. Full curves passed placement and execution checks, bounded chat and reset tasks, image contrast where applicable and accepted drafts when enabled. Each point is one sample. These checks do not establish answer quality, long-range recall, concurrency performance or a universal maximum. Different tokenizers also limit comparisons.</p></article>
+<article><h3>Measurement and qualification</h3><p>Allocation screens require 512 MiB free per GPU at ready. Active runs require at least 400 MiB free on each card, zero sampled Radeon residency gap, no swap, at least 16 GiB system memory available and mandatory RAM at most 16,128 MiB. Monitoring runs about every 250 ms. Mandatory memory counts charged memory plus Radeon GTT and a 1 GiB NVIDIA allowance, deducting eligible clean file cache. Pinned weights stay charged.</p><p>Of FULL_COUNT completed curves, QUALIFIED_COUNT match qualified profiles, including two controls. The other curves include frontier results, research alternatives, controls and diagnostics. All controls and diagnostics are excluded from capacity summaries. The PROBE_COUNT preliminary probes cover only the initial pair. Full curves passed placement and execution checks, bounded chat and reset tasks, image contrast where applicable and accepted drafts when enabled. Each point is one sample. These checks do not establish answer quality, long-range recall, concurrency performance or a universal maximum. Different tokenizers also limit comparisons.</p></article>
 </div></section>
-<footer class="row between small"><span>FULL_COUNT full profiles · PROBE_COUNT preliminary probes · llama.cpp b13115 + b13319</span><a href="#overview">Back to top ↑</a></footer>
+<footer class="row between small"><span>FULL_COUNT full curves · PROBE_COUNT preliminary probes · llama.cpp b13115 + b13319</span><a href="#overview">Back to top ↑</a></footer>
 </div></main>
 <div class="float" id="tip" hidden></div>
 <dialog id="picker" aria-labelledby="pickTitle">
-<div class="pad" id="filterHead"><div class="row between"><h2 id="pickTitle">Compare profiles</h2><button id="close" aria-label="Close dialog">✕</button></div>
+<div class="pad" id="filterHead"><div class="row between"><h2 id="pickTitle">Compare runs</h2><button id="close" aria-label="Close dialog">✕</button></div>
 <p class="small" id="help"></p>
-<input id="query" type="search" aria-label="Search profiles" placeholder="Search by model, release or ID">
+<input id="query" type="search" aria-label="Search runs" placeholder="Search by model, release or ID">
 <div class="row between"><span id="matches" class="small" aria-live="polite"></span><button class="textBtn" id="showFilters" aria-expanded="false">Filters ▾</button><button class="textBtn" id="resetFilters">Reset filters</button></div>
 <div class="filters" id="filters"></div></div>
 <div id="list"></div>
@@ -91,6 +91,8 @@ for(const r of rows){
  r.draft=r.spec?(r.spec.type==='draft-mtp'?'MTP':r.spec.type==='draft-dflash2'?'DFlash2':'DSpark'):'Off';
  r.mode=[r.spec?r.draft:'',r.vision?'Vision':''].filter(Boolean).join(' + ')||'Text';
  r.runtime='b'+r.build;
+ r.capacity=r.capacity_eligible?'Included':'Excluded';
+ r.badge=r.evidence+(r.role==='control'&&r.evidence==='qualified'?' control':'');
  if(r.release==='nokeepai')r.release+=r.build===13319?' v1.4':' earlier';
  r.v=r.kv[0]==='q8_0'?'Q8':r.kv[1]==='f16'?'F16':'Mixed';
  r.cpu=r.cpu_experts.length;r.place=r.cpu?'CPU experts':'GPU';
@@ -123,7 +125,7 @@ function choose(ids,i=-1,story=''){
 }
 function render(){
  $('presets').innerHTML=examples.map(([name],i)=>'<button data-example="'+i+'" aria-pressed="'+(i===preset)+'">'+name+'</button>').join('');
- $('series').innerHTML=selected.map(r=>`<div class="seriesItem"><button class="toggle" data-toggle="${r.id}" aria-pressed="${!hidden.has(r.id)}" title="Toggle ${r.id}">${mark(r)}<span><b>${r.title}</b><small>${r.release} · ${r.quant} · ${r.runtime}</small><small>${short(r.context)} · ${r.v} KV · ${r.cpu?r.cpu+' CPU blocks':'GPU'} · ${r.id}</small></span></button><button class="remove" data-remove="${r.id}" aria-label="Remove profile ${r.id}" ${selected.length===1?'disabled':''}>×</button></div>`).join('');
+ $('series').innerHTML=selected.map(r=>`<div class="seriesItem"><button class="toggle" data-toggle="${r.id}" aria-pressed="${!hidden.has(r.id)}" title="Toggle ${r.id}">${mark(r)}<span><b>${r.title}</b><small>${r.release} · ${r.quant} · ${r.runtime} · ${r.badge}</small><small>${short(r.context)} · ${r.v} KV · ${r.cpu?r.cpu+' CPU blocks':'GPU'} · ${r.id}</small></span></button><button class="remove" data-remove="${r.id}" aria-label="Remove run ${r.id}" ${selected.length===1?'disabled':''}>×</button></div>`).join('');
  $('resources').innerHTML=selected.map(resource).join('');
  draw();
 }
@@ -155,7 +157,7 @@ function draw(){
   if(new Set(active.map(r=>JSON.stringify(r.assets))).size>1)changes.unshift('model or accessory files');
   $('basis').textContent=(common.length===1?'Only one shared depth at '+num(common[0]):common.length+' shared depths')+(changes.length?' · Changes include '+changes.join(', '):'');
  }
- if(!active.length){$('plots').innerHTML='<div class="empty">All curves hidden. Tap a profile label above to show it.</div>';return}
+ if(!active.length){$('plots').innerHTML='<div class="empty">All curves hidden. Tap a run label above to show it.</div>';return}
  if(!depths.includes(depth))depth=depths[0];
  const kinds=mode==='Both'?['PP','TG']:[mode];
  $('plots').innerHTML=kinds.map(k=>`<div class="plot"><h3>${k==='PP'?'Prompt processing':k==='TG'?'Token generation':'PP (solid) + TG (dashed)'} <small>tokens/s</small></h3><svg tabindex="0" role="group" aria-label="${k} by occupied depth. Left and right arrows inspect measurements."></svg></div>`).join('');
@@ -238,37 +240,37 @@ function resource(r){
 }
 function detail(r){
  const alloc=k=>r.allocations.rtx4060[k]+r.allocations.rx6900xt[k];
- return `<div class="detail"><p><b>${families[r.family]} · ${r.release} · ${r.quant}</b> · ${r.full?(r.alternative?'Qualified alternative':'Qualified'):'Preliminary only'} · ${r.id}</p>
+ return `<div class="detail"><p><b>${families[r.family]} · ${r.release} · ${r.quant}</b> · ${r.badge} · ${r.id} · Capacity selection: ${r.capacity}</p>${r.evidence_note?'<p>'+r.evidence_note+'</p>':''}
  <p>${r.backend} ${r.runtime} · ${r.role} · KV: ${r.kv[0].toUpperCase()} / ${r.kv[1].toUpperCase()} · ${r.pipeline?'Pipelined':'Serial, Radeon output pinned'} · Projector: ${r.proj} · Draft: ${r.draft}${r.spec?' × '+r.spec.n_max+(r.spec.device?' on Radeon':' embedded'):''} · CPU routed blocks (zero-based): ${r.cpu_experts.join(', ')||'none'}.</p>
  <p>Minimum free RTX / Radeon: <b>${fix(r.min_free.rtx4060)} / ${fix(r.min_free.rx6900xt)} MiB</b>. GPU cache: ${fix(alloc('kv'))} MiB across both cards. Peak mandatory host: ${fix(r.peak_mandatory_mib)} MiB. Peak total: ${fix(r.peak_total_mib)} MiB.</p><p class="small">Allocated KV on RTX / Radeon: ${fix(r.allocations.rtx4060.kv)} / ${fix(r.allocations.rx6900xt.kv)} MiB. Compute buffers: ${fix(r.allocations.rtx4060.compute)} / ${fix(r.allocations.rx6900xt.compute)} MiB. Model buffers: ${fix(r.allocations.rtx4060.model)} / ${fix(r.allocations.rx6900xt.model)} MiB.</p>
  <div class="scroll"><table><thead><tr><th>Occupied</th><th>Pair end</th><th>Prefix PP¹</th><th>PP tok/s</th><th>TG tok/s</th><th>PP ms</th><th>TG ms</th><th>Drafts accepted</th></tr></thead><tbody>${r.points.map(a=>`<tr><td>${num(a.occupied)}</td><td>${num(a.generation_end)}</td><td>${fix(a.prefix.pp)}</td><td>${fix(a.local_pp)}</td><td>${fix(a.tg)}</td><td>${a.prompt_ms.toFixed(3)}</td><td>${a.generation_ms.toFixed(3)}</td><td>${a.drafts?a.drafts.accepted+' / '+a.drafts.proposed:'—'}</td></tr>`).join('')}</tbody></table></div>
  <p class="small">¹ Prefix PP measures committed text from the image seed or empty slot to the initial point, then the committed interval from the preceding occupied depth. Rates exclude image encoding.</p><p class="small">${Object.entries(r.assets).map(([k,v])=>k.replaceAll('_',' ')+': '+assets[v].name).join(' · ')}</p></div>`;
 }
 const notes={
- qwen4:'Unsloth, SC117 and nokeepai IQ4_XS variants use 42 split units and a lazy embedding table. Selective CPU placement extends the qualified range. The nokeepai first shard changed to v1.4 on HIP. Compare those rows as different weights.',
+ qwen4:'Unsloth, SC117 and nokeepai IQ4_XS variants use 42 split units and a lazy embedding table. Selective CPU placement extends the measured range. The nokeepai first shard changed to v1.4 on HIP. Compare those rows as different weights.',
  'cyber-tiel-35b-a3b':'UD-IQ4_XS reaches native 256K on GPU. The larger UD-Q4_K_XL needs CPU experts for 128K–256K. Embedded MTP proposes one token at a time.',
  'qwen3.8-27b':'Unsloth, RVN and OrcaRouter IQ4_XS and Q4_K_M variants combine recurrent and full-attention layers. Recurrent state and the growing KV cache require separate budgets.',
  'inkling-2-mini':'AtomicChat, Unsloth, Unbound and OrcaRouter releases use a 6:43 split. Keeping the repeated core on Radeon limits transfers. Matched DSpark draft models run there too.'
 };
 const capSets={};
 $('maxima').innerHTML=Object.entries(families).map(([fam,name])=>{
- const set=full.filter(r=>r.family===fam);
+ const set=full.filter(r=>r.family===fam&&r.capacity_eligible);
  const max=cpu=>set.filter(r=>!!r.cpu===cpu).sort((a,b)=>b.context-a.context||a.mode.localeCompare(b.mode))[0];
  const first=max(false),second=max(true);
  const g=set.find(r=>!r.cpu&&r.context===first.context&&r.mode==='Text')||first;
  const c=second&&(set.find(r=>r.cpu&&r.context===second.context&&r.model===g.model&&r.v===g.v&&r.mode===g.mode&&!r.alternative)||second);
  capSets[fam]=[g,c||set.filter(r=>r.model===g.model&&r.mode===g.mode&&r.v!==g.v)[0]].filter(Boolean).map(r=>r.id);
- return `<article class="panel"><div class="row between"><h3>${name}</h3><span class="mono">${set.length} full</span></div>
+ return `<article class="panel"><div class="row between"><h3>${name}</h3><span class="mono">${set.length} eligible</span></div>
  ${[g,c].map((r,i)=>`<div class="caprow"><span>${i?'CPU experts':'GPU'}</span>${bar(r?r.context/maxContext:0,i?'var(--gold)':'var(--mint)')}<b>${r?num(r.context):'—'}</b></div>`).join('')}
  <p>${notes[fam]}</p><button class="textBtn" data-cap="${fam}">${c?'Compare capacity leaders':'Compare text KV settings'} →</button></article>`
 }).join('');
 $('maxima').onclick=e=>{const key=e.target.dataset.cap;if(key){choose(capSets[key],-1,'Inspect the shared 8,192 point first. When allocations differ, the 75% checkpoints represent different depths.');inspect(8192);$('explore').scrollIntoView()}};
 let draft=[],prelim=false,pool=[];
-const filterLabels={backend:'Radeon backend',runtime:'Build',role:'Study role',family:'Family',release:'Release',quant:'Weights',v:'KV cache',draft:'Speculation',proj:'Vision projector',place:'Placement',context:'Allocation'};
+const filterLabels={evidence:'Evidence',capacity:'Capacity selection',backend:'Radeon backend',runtime:'Build',role:'Study role',family:'Family',release:'Release',quant:'Weights',v:'KV cache',draft:'Speculation',proj:'Vision projector',place:'Placement',context:'Allocation'};
 function openPicker(pre){
  prelim=pre;pool=pre?rows.filter(r=>!r.full):full;draft=selected.map(r=>r.id);
- $('pickTitle').textContent=pre?'Preliminary probes':'Compare profiles';
- $('help').textContent=pre?'Initial work only · 8,192 occupied → 8,960 tested. Expand a row for memory and timings.':'Choose up to six qualified profiles. Filters narrow the list without changing your selection.';
+ $('pickTitle').textContent=pre?'Preliminary probes':'Compare runs';
+ $('help').textContent=pre?'Initial work only · 8,192 occupied → 8,960 tested. Expand a row for memory and timings.':'Choose up to six full curves. Filters narrow the list without changing your selection.';
  $('clear').hidden=$('count').hidden=pre;$('apply').textContent=pre?'Done':'Compare';
  $('filters').className='filters';$('showFilters').setAttribute('aria-expanded','false');$('showFilters').textContent='Filters ▾';
  $('query').value='';
@@ -281,7 +283,7 @@ function openPicker(pre){
 }
 function filter(reset=true){
  const q=$('query').value.toLowerCase().trim().split(/\s+/),criteria=[...$('filters').querySelectorAll('[data-key]')].filter(s=>s.value);
- const results=pool.filter(r=>criteria.every(s=>String(r[s.dataset.key])===s.value)&&($('only').getAttribute('aria-pressed')!=='true'||draft.includes(r.id))&&q.every(word=>[families[r.family],r.model,r.release,r.quant,r.backend,r.runtime,r.role,r.config_id,r.split,r.mode,r.v,r.place,short(r.context)].join(' ').toLowerCase().includes(word)));
+ const results=pool.filter(r=>criteria.every(s=>String(r[s.dataset.key])===s.value)&&($('only').getAttribute('aria-pressed')!=='true'||draft.includes(r.id))&&q.every(word=>[families[r.family],r.model,r.release,r.quant,r.backend,r.runtime,r.role,r.config_id,r.evidence,r.split,r.mode,r.v,r.place,short(r.context)].join(' ').toLowerCase().includes(word)));
  const sort=$('sort').value;
  const value=r=>sort==='context'?r.context:sort==='ram'?-r.peak_mandatory_mib:sort==='deep'?r.near.tg:r.points[0][sort];
  results.sort((a,b)=>value(b)-value(a));
@@ -289,9 +291,9 @@ function filter(reset=true){
  $('count').textContent=draft.length+' / 6 selected';$('apply').disabled=!prelim&&!draft.length;
  $('list').innerHTML=results.map(r=>{
  const checked=draft.includes(r.id),a=sort==='deep'?r.near:r.points[0];
- const summary=`<span><b>${brief[r.family]} · ${r.release}</b><small>${r.quant} · ${r.backend} ${r.runtime} · ${r.id}${r.alternative?' · Alt':''}</small></span><span>${r.mode} · ${r.v} KV<small>${r.split} · ${r.cpu?r.cpu+' CPU blocks':'GPU'}${r.vision?' · '+r.proj+' vision':''}</small></span><span>${num(r.context)} positions · ${fix(r.peak_mandatory_mib/1024)} GiB host<small>PP / TG at ${num(a.occupied)} · ${fix(a.local_pp)} / ${fix(a.tg)}</small></span>`;
+ const summary=`<span><b>${brief[r.family]} · ${r.release}</b><small>${r.quant} · ${r.backend} ${r.runtime} · ${r.badge} · ${r.id}${r.alternative?' · Alt':''}</small></span><span>${r.mode} · ${r.v} KV<small>${r.split} · ${r.cpu?r.cpu+' CPU blocks':'GPU'}${r.vision?' · '+r.proj+' vision':''}</small></span><span>${num(r.context)} positions · ${fix(r.peak_mandatory_mib/1024)} GiB host<small>PP / TG at ${num(a.occupied)} · ${fix(a.local_pp)} / ${fix(a.tg)}</small></span>`;
  return prelim?`<details><summary class="option"><span>＋</span>${summary}</summary>${detail(r)}</details>`:`<button class="option" data-pick="${r.id}" aria-pressed="${checked}" ${draft.length===6&&!checked?'disabled':''}><span class="mark">${checked?'✓':''}</span>${summary}</button>`
- }).join('')||'<div class="empty">No matching profiles. Clear filters or change your search.</div>';
+ }).join('')||'<div class="empty">No matching runs. Clear filters or change your search.</div>';
  if(reset)$('list').scrollTop=0;
 }
 $('list').onclick=e=>{
@@ -306,7 +308,7 @@ $('resetFilters').onclick=()=>{$('query').value='';$('filters').querySelectorAll
 $('showFilters').onclick=()=>{const on=$('filters').classList.toggle('expanded');$('showFilters').setAttribute('aria-expanded',on);$('showFilters').textContent=on?'Filters ▴':'Filters ▾'};
 $('browse').onclick=()=>openPicker(false);$('probes').onclick=()=>openPicker(true);
 $('close').onclick=()=>$('picker').close();
-$('apply').onclick=()=>{$('picker').close();if(!prelim){choose(draft,-1,'Custom selection. At each depth only profiles measured there show a rate.');inspect(8192);$('explore').scrollIntoView()}};
+$('apply').onclick=()=>{$('picker').close();if(!prelim){choose(draft,-1,'Custom selection. At each depth only runs measured there show a rate.');inspect(8192);$('explore').scrollIntoView()}};
 choose(examples[0][1].split(' '),0);
 </script>
 </body></html>

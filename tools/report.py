@@ -22,6 +22,15 @@ def load(name):
 
 
 def verify(row, full):
+    evidence = row["evidence"]
+    assert evidence in (
+        {"qualified", "control", "research", "frontier", "diagnostic"} if full else {"preliminary"}
+    )
+    assert row["capacity_eligible"] is (evidence in {"qualified", "frontier"} and row["role"] != "control")
+    if evidence in {"diagnostic", "control"}:
+        assert row["role"] == "control"
+    if evidence == "diagnostic":
+        assert row["evidence_note"]
     assert row["family"] in FAMILIES
     assert row["role"] in {"selected", "additional", "control"}
     assert re.fullmatch("[a-f0-9]{16}", row["config_id"])
@@ -112,7 +121,7 @@ def mode(r):
 
 def table(title, rows, full):
     intro = (
-        "Qualified curves. Rates are local PP / TG in tokens/s at 75% and near capacity. "
+        "Completed full measurements. Rates are local PP / TG in tokens/s at 75% and near capacity. "
         "Depth precedes the final 512 + 256 pair. A star marks a separately measured alternative."
         if full
         else "Initial probes only. All started at 8,192 and ended at 8,960. No deep rates or full qualification."
@@ -123,7 +132,7 @@ def table(title, rows, full):
         intro,
         "",
         "Cuts and minimum free MiB use RTX / Radeon order. CPU lists routed block IDs. Host is peak mandatory MiB. "
-        "KV is key/value. Selected denotes the Qwen comparison sample. Additional includes independent alternatives. Control marks focused tests. "
+        "KV is key/value. Selected denotes the Qwen comparison sample. Additional includes independent alternatives. Control marks focused tests. Only rows marked ✓ enter the [capacity selection](../METHOD.md#evidence-classes). "
         "[Method and file keys](../METHOD.md) · [Findings](../FINDINGS.md)",
         "",
     ]
@@ -137,9 +146,9 @@ def table(title, rows, full):
         lines += [
             f"## {model} · {group[0]['quant']}",
             "",
-            "| ID | Radeon / build | Role | Mode | K/V | Positions | Cut | CPU | Projector | Free | Host |"
+            "| ID | Radeon / build | Role | Evidence | Mode | K/V | Positions | Cut | CPU | Projector | Free | Host |"
             + (" 75% | Near depth | Near PP / TG |" if full else " Initial PP / TG |"),
-            "|" + "---|" * (14 if full else 12),
+            "|" + "---|" * (15 if full else 13),
         ]
         for r in sorted(group, key=lambda x: (x["feature"], x["context"], x["kv"], x["alternative"])):
             free = r["min_free"]
@@ -147,6 +156,7 @@ def table(title, rows, full):
                 r["config_id"][:8] + (" ★" if r["alternative"] else ""),
                 f"{r['backend']} b{r['build']}",
                 r["role"],
+                r["evidence"] + (" ✓" if r["capacity_eligible"] else ""),
                 mode(r),
                 "/".join(r["kv"]),
                 f"{r['context']:,}",
@@ -174,7 +184,7 @@ def export(rows):
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
     writer.writerow(
-        "id model quant feature backend build role draft k v allocated cut cpu_blocks projector alternative checkpoint occupied end pp_ms tg_ms local_pp tg proposed accepted prefix_start prefix_count prefix_ms prefix_pp".split()
+        "id model quant feature backend build role evidence capacity_eligible draft k v allocated cut cpu_blocks projector alternative checkpoint occupied end pp_ms tg_ms local_pp tg proposed accepted prefix_start prefix_count prefix_ms prefix_pp".split()
     )
     for r in rows:
         for p in r["points"]:
@@ -188,6 +198,8 @@ def export(rows):
                     r["backend"],
                     r["build"],
                     r["role"],
+                    r["evidence"],
+                    r["capacity_eligible"],
                     (r["spec"] or {}).get("type"),
                     *r["kv"],
                     r["context"],
@@ -282,6 +294,7 @@ def capacity(rows):
                     and r["feature"] == "text"
                     and not r["cpu_experts"]
                     and r["kv"] == ["f16", v]
+                    and r["capacity_eligible"]
                     and r["build"] == 13115
                 ),
                 key=lambda r: r["context"],
@@ -300,7 +313,7 @@ def comparisons(index):
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
     writer.writerow(
-        "role reference candidate status model feature ref_stack new_stack ref_kv new_kv ref_allocated new_allocated same_assets same_build same_kv same_layout occupied ref_pp new_pp ref_tg new_tg pp_change_pct tg_change_pct".split()
+        "role reference candidate status ref_evidence new_evidence model feature ref_stack new_stack ref_kv new_kv ref_allocated new_allocated same_assets same_build same_kv same_layout occupied ref_pp new_pp ref_tg new_tg pp_change_pct tg_change_pct".split()
     )
     seen = set()
     with (ROOT / "data/pairs.csv").open() as source:
@@ -328,7 +341,9 @@ def comparisons(index):
                     [
                         pair["role"],
                         *ids,
-                        "qualified" if a["full"] else "preliminary",
+                        "full" if a["full"] else "preliminary",
+                        a["evidence"],
+                        b["evidence"],
                         a["model"],
                         a["feature"],
                         *(f"{r['backend']} b{r['build']}" for r in (a, b)),
@@ -387,34 +402,79 @@ def section(path, name, lines):
 
 
 def reference(index):
+    rows = list(index.values())
     lines = [
-        "| Model · mode | Radeon | K/V | RTX:RX · CPU¹ | Allocated | PP / TG at 8,192 | Last occupied | Last PP / TG | ID |",
+        f"Across all releases the dataset covers **{sum(r['full'] for r in rows)} full curves**, of which "
+        f"**{sum(r['evidence'] == 'qualified' for r in rows)}** match qualified profiles. "
+        f"The [capacity selection](METHOD.md#evidence-classes) uses {sum(r['capacity_eligible'] for r in rows)} "
+        "runs after excluding controls and adding independently measured capacity results.",
+        "",
+        "### GPU-resident layouts",
+        "",
+        "All target layers and cache stay on the GPUs. RTX:RX counts logical split units. "
+        "The † marks a capacity study result without a corresponding qualified profile.",
+        "",
+        "| Model · mode | Radeon | K/V | RTX:RX | Allocated | PP / TG at 8,192 | Last occupied | Last PP / TG | ID |",
         "|---|---|---|---:|---:|---:|---:|---:|---|",
     ]
-    for key in (
-        "733d8c8d",
-        "99a5e074",
-        "80786cf7",
-        "2cd295fd",
-        "66dda487",
-        "4cf8b639",
-        "c3633585",
-        "84b909d8",
-        "c29ed35c",
-        "971f2f32",
-        "e3246a08",
-        "0fcc7160",
-        "8af1b3ef",
-    ):
+
+    def get(key):
         r = index[key]
-        assert r["full"] and "unsloth" in r["model"] and r["quant"] == "UD-IQ4_XS"
-        near = r["points"][-1]
-        name = {"qwen4": "Qwen4", "inkling-2-mini": "Inkling", "qwen3.8-27b": "Qwen3.8"}[r["family"]]
-        kv = "/".join(v.upper().removesuffix("_0") for v in r["kv"])
-        cut = ":".join(map(str, r["units"]))
-        lines.append(
-            f"| {name} · {mode(r)} | {r['backend']} | {kv} | {cut} · {len(r['cpu_experts'])} | {r['context']:,} | {rates(r['points'][0])} | {near['occupied']:,} | {rates(near)} | `{key}` |"
+        assert r["capacity_eligible"] and "unsloth" in r["model"] and r["quant"] == "UD-IQ4_XS"
+        return r
+
+    def cut(r):
+        return ":".join(map(str, r["units"]))
+
+    for keys in (
+        ("733d8c8d", "7983d2d9", "80786cf7", "2cd295fd"),
+        ("66dda487", "5b9b6b2e", "4cf8b639", "07a3eef8"),
+        ("84b909d8", "3837dd46", "c29ed35c", "971f2f32"),
+    ):
+        for key, feature in zip(keys, ("text", "vision", "spec", "spec+vision"), strict=True):
+            r = get(key)
+            assert not r["cpu_experts"] and r["feature"] == feature
+            name = {"qwen4": "Qwen4", "inkling-2-mini": "Inkling", "qwen3.8-27b": "Qwen3.8"}[r["family"]]
+            kv = "/".join(v.upper().removesuffix("_0") for v in r["kv"])
+            near = r["points"][-1]
+            note = "†" if r["evidence"] == "frontier" else ""
+            lines.append(
+                f"| {name} · {mode(r)}{note} | {r['backend']} | {kv} | {cut(r)} | {r['context']:,} | {rates(r['points'][0])} | {near['occupied']:,} | {rates(near)} | `{key}` |"
+            )
+    lines += [
+        "",
+        "**When generation matters more than capacity**, consider two shorter F16/F16 layouts. "
+        "At 8,192 occupied positions, ",
+    ]
+    for key, base, name in (
+        ("c3633585", "07a3eef8", "Inkling DSpark with vision"),
+        ("d63fb30a", "c29ed35c", "Qwen4 MTP"),
+    ):
+        r, b = get(key), get(base)
+        assert r["feature"] == b["feature"] and r["kv"] == ["f16", "f16"]
+        lines[-1] += (
+            f"{name} on {r['backend']} (`{key}`) generated {r['points'][0]['tg']:.2f} versus {b['points'][0]['tg']:.2f} tokens/s with {r['context']:,} positions allocated. "
         )
+    lines[-1] += "The Qwen4 comparison also changes backend and build."
+    lines += [
+        "",
+        "### Qwen4 with CPU experts",
+        "",
+        "Only routed expert tensors move to host memory. These pairs match mode, allocation and occupied depth. The cuts, expert sets, cache and builds vary. HIP uses Q8/Q8 and Vulkan uses F16/Q8. Host is peak mandatory MiB.",
+        "",
+        "| Mode | Allocated | Occupied | Radeon | RTX:RX | CPU blocks | Host | PP / TG at 8,192 | PP / TG at stated depth | ID |",
+        "|---|---:|---:|---|---:|---:|---:|---:|---:|---|",
+    ]
+    for left, right in (("f82ae28b", "98890f56"), ("e3246a08", "0fcc7160"), ("a291b09c", "8af1b3ef")):
+        a, b = get(left), get(right)
+        assert all(a[k] == b[k] for k in ("assets", "feature", "context"))
+        assert a["points"][-1]["occupied"] == b["points"][-1]["occupied"]
+        for r, backend, kv in [(a, "HIP", ["q8_0", "q8_0"]), (b, "Vulkan", ["f16", "q8_0"])]:
+            assert r["cpu_experts"] and r["backend"] == backend and r["kv"] == kv
+            p = r["points"][-1]
+            lines.append(
+                f"| {mode(r)} | {r['context']:,} | {p['occupied']:,} | {backend} | {cut(r)} | {len(r['cpu_experts'])} | {r['peak_mandatory_mib']:,.0f} | {rates(r['points'][0])} | {rates(p)} | `{r['id']}` |"
+            )
     return section("README.md", "reference", lines)
 
 
@@ -426,6 +486,8 @@ def publication(q, pre):
     html = (ROOT / "tools/explorer.html.in").read_text()
     for token, value in {
         "FULL_COUNT": len(q),
+        "QUALIFIED_COUNT": sum(r["evidence"] == "qualified" for r in q),
+        "ELIGIBLE_COUNT": sum(r["capacity_eligible"] for r in q),
         "PROBE_COUNT": len(pre),
         "PAIR_COUNT": f"{sum(len(r['points']) for r in q):,}",
         "FAMILY_COUNT": len({r["family"] for r in q}),
@@ -457,7 +519,7 @@ def main():
     args = parser.parse_args()
     if not __debug__:
         raise SystemExit("Run without -O to enable validation")
-    q, pre = load("qualified"), load("preliminary")
+    q, pre = load("full"), load("preliminary")
     rows = q + pre
     assert q and pre
     builds = {}
