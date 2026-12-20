@@ -9,6 +9,12 @@
     "name": "Inkling-2-Mini-Uncensored-AD-Q4_K.gguf",
     "size": 16525559776
   },
+  "08cd862e2465aff4-3e59f7": {
+    "content_sha256": "08cd862e2465aff4bc92291acf447fa789cacdc30beec29b1f314864543884bd",
+    "head_sha256": "b26bd79aadeb5f68613323dfdad56fd59f32d75e767d3bff4068589c8512943d",
+    "name": "Qwen4-35B-A3B-Unbound-IQ4_XS-00001-of-00002.gguf",
+    "size": 20707090560
+  },
   "10d41efdec463fc4-02cde9": {
     "head_sha256": "10d41efdec463fc473f9fcf4accc926849560eea02417c8af1ed11d2f94031c8",
     "name": "dspark-Inkling-2-Mini-Q8_0.gguf",
@@ -58,6 +64,12 @@
     "head_sha256": "551527c2ef9c738027dd3852f6aa674ab3d69b8931e747f5572bc0f5f1107ff7",
     "name": "Qwen4-35B-A3B-abliterated-UD-IQ4_XS-00002-of-00002.gguf",
     "size": 11520258240
+  },
+  "641fb7844ce53711-a89e60": {
+    "content_sha256": "641fb7844ce537112ac48b6a73d24dc5069eddb206e8a4f9e2fe21511640546c",
+    "head_sha256": "c0d7a2fe0bde89410a390ac46a5df82b52971de3107f32f95b60dd0c1d45b5e5",
+    "name": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "size": 431124544
   },
   "70f3bd90f27fd2ed-3e59f7": {
     "content_sha256": "70f3bd90f27fd2ed26028093ad126709a44f8ae3228cbe38914c4266def1878e",

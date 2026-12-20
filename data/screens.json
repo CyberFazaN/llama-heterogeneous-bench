@@ -1,0 +1,271 @@
+[
+  {
+    "backend": "HIP",
+    "build": 13319,
+    "context": 262144,
+    "cpu_experts": [],
+    "feature": "spec",
+    "kv": [
+      "f16",
+      "f16"
+    ],
+    "min_free": {
+      "rtx4060": 519.375,
+      "rx6900xt": 516.86328125
+    },
+    "min_free_ready": {
+      "rtx4060": 519.38,
+      "rx6900xt": 516.86
+    },
+    "model": "cyber-tiel-iq4-xs",
+    "radeon_compute_mib": 164.02,
+    "receipt_sha256": "0ea92e31501b12bf81d9133fa22dfecd79d82a0113a22e8aa1a5d2b64755cc19",
+    "stage": "screen",
+    "stage_passed": true,
+    "units": [
+      14,
+      28
+    ],
+    "vision": null
+  },
+  {
+    "backend": "HIP",
+    "build": 13319,
+    "context": 262144,
+    "cpu_experts": [],
+    "feature": "spec",
+    "kv": [
+      "f16",
+      "f16"
+    ],
+    "min_free": {
+      "rtx4060": 497.375,
+      "rx6900xt": 388.94921875
+    },
+    "min_free_ready": {
+      "rtx4060": 519.38,
+      "rx6900xt": 516.86
+    },
+    "model": "cyber-tiel-iq4-xs",
+    "radeon_compute_mib": 164.02,
+    "receipt_sha256": "4f7b37214b9c2e087a18c1a6587bcde4a91b2e07507fd46108d57cec5d8d5a07",
+    "stage": "correctness-preflight",
+    "stage_passed": false,
+    "units": [
+      14,
+      28
+    ],
+    "vision": null
+  },
+  {
+    "backend": "HIP",
+    "build": 13319,
+    "context": 262144,
+    "cpu_experts": [],
+    "feature": "vision",
+    "kv": [
+      "f16",
+      "q8_0"
+    ],
+    "min_free": {
+      "rtx4060": 1099.375,
+      "rx6900xt": 505.78515625
+    },
+    "min_free_ready": {
+      "rtx4060": 1099.38,
+      "rx6900xt": 505.79
+    },
+    "model": "cyber-tiel-iq4-xs",
+    "radeon_compute_mib": 331.0,
+    "receipt_sha256": "b16d182e076bb096dffd22d061d7faa8be4bfee6f092334244b7b31a95433e61",
+    "stage": "screen",
+    "stage_passed": false,
+    "units": [
+      11,
+      31
+    ],
+    "vision": {
+      "device": "rtx4060"
+    }
+  },
+  {
+    "backend": "HIP",
+    "build": 13319,
+    "context": 149248,
+    "cpu_experts": [],
+    "feature": "text",
+    "kv": [
+      "f16",
+      "f16"
+    ],
+    "min_free": {
+      "rtx4060": 3176.0625,
+      "rx6900xt": 276.51953125
+    },
+    "min_free_ready": {},
+    "model": "inkling-unsloth-iq4-xs",
+    "radeon_compute_mib": 491.3,
+    "receipt_sha256": "7888412cf1083f05fe7b506f716bf085058fcca2c590d192b1f137429ace3179",
+    "stage": "screen",
+    "stage_passed": false,
+    "units": [
+      6,
+      43
+    ],
+    "vision": null
+  },
+  {
+    "backend": "HIP",
+    "build": 13319,
+    "context": 131584,
+    "cpu_experts": [],
+    "feature": "spec",
+    "kv": [
+      "f16",
+      "f16"
+    ],
+    "min_free": {
+      "rtx4060": 1099.375,
+      "rx6900xt": 406.86328125
+    },
+    "min_free_ready": {
+      "rtx4060": 1099.38,
+      "rx6900xt": 406.86
+    },
+    "model": "qwen-unsloth-iq4-xs",
+    "radeon_compute_mib": 116.76,
+    "receipt_sha256": "7ad47c32f535dee5243e2db5fa921cfd5ea64bc90e44e74d0e00b28e8acf9d51",
+    "stage": "screen",
+    "stage_passed": false,
+    "units": [
+      23,
+      43
+    ],
+    "vision": null
+  },
+  {
+    "backend": "HIP",
+    "build": 13319,
+    "context": 196608,
+    "cpu_experts": [
+      11,
+      12,
+      13,
+      36,
+      37,
+      38,
+      39
+    ],
+    "feature": "spec",
+    "kv": [
+      "f16",
+      "f16"
+    ],
+    "min_free": {
+      "rtx4060": 883.375,
+      "rx6900xt": 708.828125
+    },
+    "min_free_ready": {
+      "rtx4060": 883.38,
+      "rx6900xt": 708.83
+    },
+    "model": "qwen4-unsloth-iq4-xs",
+    "radeon_compute_mib": 300.44,
+    "receipt_sha256": "466d8e7a384994e82769a7c19581a99e2f39e2722f4eefdc3a12f2d14ececd99",
+    "stage": "screen",
+    "stage_passed": true,
+    "units": [
+      14,
+      28
+    ],
+    "vision": null
+  },
+  {
+    "backend": "HIP",
+    "build": 13319,
+    "context": 103168,
+    "cpu_experts": [],
+    "feature": "vision",
+    "kv": [
+      "f16",
+      "f16"
+    ],
+    "min_free": {
+      "rtx4060": 863.375,
+      "rx6900xt": 356.0703125
+    },
+    "min_free_ready": {
+      "rtx4060": 863.38,
+      "rx6900xt": 356.07
+    },
+    "model": "qwen4-unsloth-iq4-xs",
+    "radeon_compute_mib": 248.1,
+    "receipt_sha256": "7c9ef0e197919c55b5837d20ff483af9cea15ef084347ef2b264e623fbe76d34",
+    "stage": "screen",
+    "stage_passed": false,
+    "units": [
+      13,
+      29
+    ],
+    "vision": {
+      "device": "rx6900xt"
+    }
+  },
+  {
+    "backend": "HIP",
+    "build": 13319,
+    "context": 110336,
+    "cpu_experts": [],
+    "feature": "spec",
+    "kv": [
+      "f16",
+      "f16"
+    ],
+    "min_free": {
+      "rtx4060": 811.375,
+      "rx6900xt": 390.8359375
+    },
+    "min_free_ready": {
+      "rtx4060": 811.38,
+      "rx6900xt": 390.84
+    },
+    "model": "qwen4-unsloth-iq4-xs",
+    "radeon_compute_mib": 180.81,
+    "receipt_sha256": "47fb1a67d8e524cd471eb9cd229f10cdf841fa8e1b595357efe71487990342af",
+    "stage": "screen",
+    "stage_passed": false,
+    "units": [
+      13,
+      29
+    ],
+    "vision": null
+  },
+  {
+    "backend": "HIP",
+    "build": 13319,
+    "context": 125184,
+    "cpu_experts": [],
+    "feature": "vision",
+    "kv": [
+      "f16",
+      "q8_0"
+    ],
+    "min_free": {
+      "rtx4060": 749.375,
+      "rx6900xt": 260.80859375
+    },
+    "min_free_ready": {},
+    "model": "qwen4-unsloth-iq4-xs",
+    "radeon_compute_mib": 248.1,
+    "receipt_sha256": "f899cb4e7e4aa4a3f9f80d3257dc548329d70bb84158af79e0a4262f621b782c",
+    "stage": "screen",
+    "stage_passed": false,
+    "units": [
+      13,
+      29
+    ],
+    "vision": {
+      "device": "rx6900xt"
+    }
+  }
+]

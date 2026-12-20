@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Heterogeneous inference research explorer</title>
+<style>
+:root{color-scheme:dark;--base:#090e14;--ink:#f0f5fc;--soft:#aab8ca;--muted:#91a1b6;--panel:#111a24;--line:#283645;--mint:#69ebc1;--blue:#85b2ff;--gold:#ffbf76;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:var(--base);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit;color:inherit;min-width:0}button,select,summary{cursor:pointer}button,select,input{border:1px solid #334455;background:#172230;border-radius:9px;padding:9px 13px;font-size:14px}button:hover,select:hover,summary:hover{color:white;border-color:#7892aa;background-color:#202f3f}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:inherit;text-decoration:none}a:hover{color:var(--mint)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.16;letter-spacing:-.035em}h1{font-size:clamp(38px,4.35vw,66px);font-weight:655;letter-spacing:-.06em}h2{font-size:clamp(24px,2.4vw,32px);font-weight:620}h3{font-size:18px;font-weight:600}b,strong{font-weight:600}p{color:var(--soft)}p b{color:var(--ink)}small,.small{font-size:13px;color:var(--soft)}.mono,code{font:13px var(--mono);color:var(--soft)}.tag{font:600 11px/1.5 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mint)}.wrap{width:min(1224px,92%);margin:auto}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between{justify-content:space-between}.top{border-bottom:1px solid var(--line);background:#0b1118}.top .wrap{height:65px}.brand{font-weight:650;font-size:16px;letter-spacing:-.025em}.nav{gap:26px;font-size:14px;color:var(--soft)}.stamp{font-size:12px;color:var(--muted);font-family:var(--mono)}.hero{position:relative;background:radial-gradient(ellipse at 82% 45%,#102b31,transparent 46%);border-bottom:1px solid var(--line)}.hero .wrap{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:18px;padding-block:38px}.hero h1{margin:13px 0 16px}.hero p{font-size:16px;max-width:670px;line-height:1.65}.hero h1 span{color:var(--mint)}.diagram{display:block;width:100%;max-width:470px;justify-self:end}.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:13px;color:var(--soft)}.facts b{color:white;font-family:var(--mono);font-size:15px;margin-right:4px}section{padding:36px 0}section+section{border-top:1px solid var(--line)}.heading{margin-bottom:20px}.heading p{margin-top:7px;max-width:850px}.action{font-weight:650;background:var(--mint);border-color:transparent;color:#08251d;padding-inline:18px}.action:hover{background:#a2ffe1;color:#07251c}.presets{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.presets button,.segment button{color:var(--soft);background:transparent;padding:8px 12px;font-size:13px}.presets button[aria-pressed=true],.segment button[aria-pressed=true]{color:var(--mint);border-color:#38665f;background:#14312e}.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:10px;margin-bottom:12px}.seriesItem{display:flex;border:1px solid var(--line);border-radius:11px;background:var(--panel);overflow:hidden}.seriesItem button{border:0;border-radius:0;background:transparent}.seriesItem button:hover{background:#ffffff08}.seriesItem .toggle{display:flex;align-items:center;flex:1;gap:11px;text-align:left;padding:12px;font-size:14px}.seriesItem .toggle[aria-pressed=false]{opacity:.5}.toggle[aria-pressed=false] .mark{background:none;color:var(--soft)}.seriesItem .remove{font-size:21px;color:var(--muted);width:40px;padding:0}.seriesItem small{display:block;font-size:12px;line-height:1.5;margin-top:2px}.mark{background:var(--c);color:#091018;display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:7px;font:700 13px var(--mono);border:1px solid var(--c)}.panel{background:linear-gradient(145deg,#121c27,#0f1721);border:1px solid var(--line);border-radius:16px}.plotbox{padding:19px 22px 14px}.segment{gap:4px}.segment button{padding:6px 11px;border-color:transparent}.charthead{margin-bottom:14px}.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}.plot{min-width:0}.plot h3{display:flex;align-items:baseline;gap:9px;font-size:17px}.plot h3 small{font-weight:400;letter-spacing:0}.plot svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair;overflow:visible}.axis{fill:var(--muted);font:12px var(--mono)}.readings{border-top:1px solid var(--line);margin-top:8px;padding:13px 0 2px;display:grid;grid-template-columns:auto 1fr;gap:14px 26px;align-items:center}.values{display:flex;gap:12px 26px;flex-wrap:wrap}.values>div{display:flex;align-items:center;gap:9px;font:14px var(--mono)}.arrow{padding:3px 11px;font-size:21px}.readings .row{gap:7px}.readings b{font-size:14px}.note{margin:14px 0 0;color:var(--soft);font-size:14px}.note:empty{display:none}.float{position:fixed;pointer-events:none;z-index:5;box-shadow:0 12px 32px #0008;border:1px solid #485d70;border-radius:10px;padding:10px 14px;background:#060c13f7;font-size:13px;line-height:1.8}.float div{font-family:var(--mono)}[hidden]{display:none!important}.subheading{margin:30px 0 12px}.resource{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr 1fr 1fr 16px;align-items:center;gap:18px}.resource strong{font-size:14px}.resource small{display:block;font-size:12px}.resource .row{flex-wrap:nowrap;gap:9px}.resource>div{min-width:0}.resource .chev{justify-self:end}.resourceBlock{border-top:1px solid var(--line)}.resourceBlock:first-child{border-top:0}.resourceBlock summary{padding:16px 18px;list-style:none}.resourceBlock summary::-webkit-details-marker{display:none}.resourceBlock[open] .chev{transform:rotate(180deg)}.track{display:flex;overflow:hidden;height:6px;border-radius:6px;background:#2c3949;margin-top:7px}.track i{display:block;border-radius:4px}.resourceList{overflow:hidden}.detail{padding:4px 18px 20px;overflow-wrap:anywhere}.detail p{margin:10px 0;font-size:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:11px 13px}th:first-child,td:first-child{text-align:left}th{font-size:12px;font-weight:500;color:var(--soft)}.capacity{display:grid;grid-template-columns:1fr 1fr;gap:12px}.capacity article{padding:21px}.capacity h3{margin-bottom:12px}.caprow{display:grid;grid-template-columns:112px 1fr 83px;align-items:center;gap:14px;padding:6px 0;font-size:14px}.caprow .track{height:11px;margin:0}.caprow b{text-align:right;font-family:var(--mono)}.capacity p{font-size:14px;margin:13px 0 0}.textBtn{padding:8px 0;border:none;background:none;color:var(--mint);font-size:14px}.textBtn:hover{background:none;color:white}.aside{border-left:3px solid var(--gold);padding:3px 0 3px 18px;margin-top:22px}.aside p+p{margin-top:9px}.columns{columns:2;column-gap:44px}.columns article{break-inside:avoid;padding:0 0 24px}.columns h3{margin-bottom:9px}.columns p+p{margin-top:10px}footer{padding:24px 0 42px;border-top:1px solid var(--line)}dialog{width:min(960px,96%);height:min(830px,92dvh);max-height:96vh;max-width:none;padding:0;border:1px solid #374857;border-radius:16px;background:#101823;color:inherit;overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#02070cd9;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}.pad{padding:16px 20px}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.filters select{width:100%}.filters label{font-size:12px;color:var(--soft);min-width:0}.filters label select{display:block;margin-top:4px;color:var(--ink)}#list{overflow:auto;flex:1;overscroll-behavior:contain}.option{display:grid;grid-template-columns:24px 1.15fr 1.15fr 1fr;align-items:center;gap:14px;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;width:100%;background:transparent;padding:13px 20px}.option[aria-pressed=true]{background:#14312e}.option:hover{background:#203042}.option small{display:block}.option .mark{color:var(--ink);background:transparent;--c:#52667c}.option[aria-pressed=true] .mark{background:var(--mint);color:var(--base)}.dialogfoot{border-top:1px solid var(--line)}#filterHead{padding-bottom:10px}#query{width:100%;margin-top:12px}#showFilters{display:none}.empty{padding:26px;color:var(--soft);text-align:center}.hint{color:var(--gold)}.nowrap{white-space:nowrap}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1.5fr 1fr}.resource{grid-template-columns:repeat(5,1fr);gap:12px}.resource .who{grid-column:1/-1}.resource .who small{display:inline;margin-left:12px}.resource .chev{grid-column:5;grid-row:1}.plots{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.readings{grid-template-columns:1fr}.top .stamp{display:none}.series{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}}
+@media(max-width:760px){.wrap{width:92%}.hero .wrap{display:block;padding:28px 0 22px}.diagram{margin:14px auto 0;max-width:380px}.hero p{font-size:15px}.nav{gap:15px;font-size:13px}.nav a:first-child{display:none}.brand{font-size:14px;gap:7px}.top .wrap{height:58px}.facts{gap:6px 14px}.capacity{grid-template-columns:1fr}.columns{columns:1}.filters{grid-template-columns:1fr 1fr;gap:7px}#showFilters{display:block}#filters:not(.expanded){display:none}.option{grid-template-columns:24px 1fr 1fr;padding:12px;gap:8px;font-size:13px}.option span:last-child{grid-column:2/-1}.option small{font-size:12px}.option span:last-child small{display:inline;margin-left:6px}.pad{padding:12px}#filterHead{overflow:auto;max-height:52dvh;flex-shrink:0}dialog{height:96dvh}dialog h2{font-size:20px}.segment button,.presets button{min-height:40px}.arrow{min-width:42px;height:42px}.heading{margin-bottom:15px}.series{grid-template-columns:1fr;gap:6px}.seriesItem .toggle{padding:9px 11px}.seriesItem .remove{width:44px}.plotbox{padding:14px 12px}.plots{grid-template-columns:1fr;gap:15px}.readings{gap:12px}.values{gap:10px 14px}.values>div{font-size:13px}.resource{grid-template-columns:1fr 1fr;gap:14px 20px}.resource .chev{grid-column:2}.resource .who small{display:block;margin:0}.resourceBlock summary{padding:15px}.caprow{grid-template-columns:100px 1fr 70px;gap:9px;font-size:13px}.capacity article{padding:16px}.presets{gap:6px}.presets button{padding:7px 10px}.action{padding:10px 13px}.charthead{gap:6px}.resource .who{padding-right:20px}section{padding:26px 0}.dialogfoot{gap:6px}.dialogfoot button{font-size:13px}.float{max-width:95vw}.hero h1{font-size:clamp(32px,8.5vw,47px)}}
+@media(max-width:450px){.nav a:nth-child(2){display:none}.nav a:first-child{display:block}.nav{gap:10px;font-size:12px}.hero .diagram{max-width:320px}.heading .action{width:100%}.hero p{font-size:14px}.facts{font-size:12px}.facts b{font-size:13px}.values>div{font-size:12px}.small{font-size:12px}.values{display:grid;grid-template-columns:1fr 1fr;gap:8px}.segment{gap:0}.segment button{padding:6px 9px}.option{grid-template-columns:24px 1fr}.option span:nth-child(3){grid-column:2}.option small{display:inline;margin-left:5px}.option span:nth-child(2) small{display:block;margin:0}.option{gap:4px 10px}.dialogfoot .action{padding:9px}.plot h3{font-size:16px}.pad{padding:10px}.dialogfoot{font-size:13px}}
+#only[aria-pressed=true]{color:var(--mint);border-color:#38665f;background:#14312e}
+#only{align-self:end}.option:focus-visible{outline-offset:-3px}
+@media(max-width:760px){.filters select,#query{font-size:16px}.filters select{padding-inline:7px}.dialogfoot button{min-height:44px}}
+@media(max-width:370px){.nav a:first-child{display:none}.values{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap row between">
+<a class="brand row" href="#overview"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M1 22 10 5h6L7 22zM12 22 21 5h6l-9 17z" fill="#69ebc1"/><path d="M22 22 28 11v11z" fill="#85b2ff"/></svg>Inference research</a>
+<nav class="row nav"><a href="#explore">Explore</a><a href="#capacity">Capacity</a><a href="#method">Method</a><span class="stamp">18 DEC 2026 &nbsp; / &nbsp; b13115 + b13319</span></nav></div></header>
+<main id="overview">
+<div class="hero"><div class="wrap"><div><div class="tag">llama.cpp · CUDA with HIP or Vulkan</div>
+<h1>Heterogeneous <span>inference</span></h1>
+<p>Explore how Radeon backend choice, cache precision and layer placement affect single-slot inference. Start with a matched text comparison, then inspect independently optimized layouts for longer contexts.</p>
+<div class="facts"><span><b>FULL_COUNT</b> qualified profiles</span><span><b>PAIR_COUNT</b> measured pairs</span><span><b>FAMILY_COUNT</b> model families</span></div></div>
+<svg class="diagram" viewBox="0 0 452 194" role="img" aria-label="8 GB RTX 4060 Laptop GPU on CUDA and external 16 GB RX 6900 XT on HIP or Vulkan with Thunderbolt 4">
+<defs><pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#589496" opacity=".34"/></pattern>
+<g id="chip"><path d="M8 0H178L190 12V127L182 135H0V8Z" fill="#101d26" stroke="currentColor" stroke-opacity=".64"/><g stroke="currentColor" stroke-width="2.6" opacity=".6"><path d="M18 0v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7m8 7v-7"/><path d="M18 135v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7m8-7v7"/></g><circle cx="168" cy="22" r="4" fill="currentColor"/><path d="M15 88H175" stroke="currentColor" opacity=".24"/></g></defs>
+<rect width="452" height="194" fill="url(#grid)"/>
+<g fill="none" stroke="#719eab" stroke-width="1.5"><path d="M198 56h14l13-13h29M198 69h18l13-13h25M198 82h56M198 95h18l13 13h25M198 108h14l13 13h29"/><path d="M344 151v24h-55M105 151v24h54"/></g>
+<g transform="translate(8 16)" color="#69ebc1"><use href="#chip"/><text x="16" y="29" fill="currentColor" font-family="monospace" font-size="13">01 / CUDA</text><text x="16" y="57" fill="#f3f6fa" font-size="20" font-weight="600">RTX 4060</text><text x="16" y="76" fill="#adbdcc" font-size="13">NVIDIA · Laptop GPU</text><text x="16" y="117" fill="currentColor" font-size="19" font-weight="600">8 GB</text><text x="116" y="116" fill="#adbdcc" font-size="13">Internal</text></g>
+<g transform="translate(254 16)" color="#85b2ff"><use href="#chip"/><text x="16" y="29" fill="currentColor" font-family="monospace" font-size="13">02 / HIP · VULKAN</text><text x="16" y="57" fill="#f3f6fa" font-size="20" font-weight="600">RX 6900 XT</text><text x="16" y="76" fill="#adbdcc" font-size="13">AMD · RDNA2</text><text x="16" y="117" fill="currentColor" font-size="19" font-weight="600">16 GB</text><text x="116" y="116" fill="#adbdcc" font-size="13">External</text></g>
+<text x="226" y="180" text-anchor="middle" fill="#c1d6e5" font-size="14">Thunderbolt 4</text></svg>
+</div></div>
+<div class="wrap">
+<section id="explore">
+<div class="row between heading"><div><h2>Performance explorer</h2><p>Compare prompt processing (PP) and token generation (TG) as context fills.</p></div><button class="action" id="browse">＋ Compare profiles</button></div>
+<div id="presets" class="presets" aria-label="Example comparisons"></div>
+<div id="series" class="series"></div>
+<div class="panel plotbox">
+<div class="row between charthead"><div class="row segment" id="views"></div><span class="small">Tap a point or use ← → to inspect</span></div>
+<div class="plots" id="plots"></div>
+<div class="readings" id="readings">
+<div class="row"><button id="prev" class="arrow" aria-label="Previous occupied depth">‹</button><div style="text-align:center;min-width:120px"><b id="depth"></b><br><small>positions occupied</small></div><button id="next" class="arrow" aria-label="Next occupied depth">›</button></div>
+<div><small>Local PP / TG · tokens per second</small><div class="values" id="values" aria-live="polite"></div></div>
+</div></div>
+<div class="note small" id="basis"></div><div class="note" id="delta"></div>
+<p class="note" id="story"></p>
+<p class="note small">Each marker measures 512 new text positions followed by 256 generated tokens. Lines guide the eye. A dash means no sample at that depth. K = 1,024 positions. Tap a profile label to hide its curves. Selected marks the Qwen comparison sample. Additional covers other full runs. Controls test specific variables. Changing builds or layouts prevents attribution to backend alone.</p>
+<div class="row between subheading"><h3>Placement &amp; memory</h3><span class="small">Expand a profile for settings and all measurements</span></div>
+<div class="panel resourceList" id="resources"></div>
+<p class="note small">Split = logical units on RTX : Radeon. VRAM bars estimate device-wide use from nominal capacity minus minimum sampled free memory. Peaks can occur at different times and include other processes. Host bars show mandatory RAM against a 16 GiB budget.</p>
+</section>
+<section id="capacity"><div class="heading"><h2>Qualified capacity</h2><p>Largest fully qualified allocations by family, in positions. GPU means no routed CPU experts. A missing CPU result means this placement strategy was outside the tested scope.</p></div>
+<div class="capacity" id="maxima"></div>
+<div class="aside"><p><b>Beyond 256K · preliminary only.</b> PROBE_COUNT Qwen4 configurations allocated 320K to 512K. Each tested just the first 8,960 positions, including generated text. No deep speeds or full qualification are implied. Three 512K F16 vision + MTP cases remained forecasts.</p>
+<p><b>Inherited layouts.</b> SC117 layouts were also transferred to Unsloth. Their measurements belong to SC117. Transferring a layout gives no new Unsloth result, even if a separate Unsloth test used the same settings.</p>
+<button class="textBtn" id="probes">Inspect preliminary measurements →</button></div></section>
+<section id="method"><div class="heading"><h2>Reading the results</h2><p>Single-user inference · 18 December 2026 · Full runs and separate preliminary probes</p></div>
+<div class="columns">
+<article><h3>One model across two memory budgets</h3><p>Intel Core i9-13900H (6 performance and 8 efficiency cores, 20 threads), 46.67 GiB usable RAM, Samsung 990 PRO and Arch Linux x86-64. Kernel 7.3.6 with llama.cpp b13115 (<code>98c7da373</code>) and kernel 7.3.8 with b13319 (<code>6db3c5787</code>).</p><p>The internal RTX uses CUDA. The external Radeon uses Vulkan via RADV or HIP via ROCm over Thunderbolt 4. A contiguous layer split limits cross-device transfers. The split counts logical layer visits and the output unit, so a 13:29 cut puts the first 13 units on the RTX and the remaining 29 on the Radeon. Each card must fit its own weights, cache, working buffers and any projector or drafter. These runs do not isolate link overhead or individual kernels.</p></article>
+<article><h3>What each point measures</h3><p>Unified Context Benchmark v1 builds a reusable prompt from eight source files at revision <code>51b2562cd</code>, shuffled in 80-line chunks with seed 731. A single slot uses batch 512, microbatch 128, six threads, direct I/O, Flash Attention, no automatic fitting and no context shifting.</p><p>We sample at 8,192 positions, halfway, three quarters and near capacity (85–95%). We add a quarter point when it reaches 16,384 positions. Each greedy request reuses the full prefix. <b>PP</b> divides 512 by prompt seconds. <b>TG</b> divides 256 by generation seconds. The chart uses actual occupied depths before the pair. At 256K the last pair ends at 249,804 positions. Cold loading, image encoding and prefix repair are outside local PP.</p></article>
+<article><h3>Trading memory for speed</h3><p>The key/value (KV) cache stores attention history. F16 stores both keys and values at 16 bits. Mixed compresses values to Q8_0. Q8 uses Q8_0 for both keys and values. Try F16 first, then compare mixed if it allows a larger window or fewer host experts. For conventional mixture-of-experts models, selected blocks move only their routed expert tensors to CPU, leaving attention, routing, shared experts and cache on GPU.</p><p>Embedded multi-token prediction (MTP) or a separate DSpark or DFlash2 drafter proposes tokens for the target to verify. Acceptance depends on the text. Vision uses a matched projector and a cached image seed. Compare at the same depth and check for changes in placement.</p></article>
+<article><h3>What qualified means</h3><p>Allocation screens require 512 MiB free per GPU at ready. Active runs require at least 400 MiB free on each card, zero sampled Radeon residency gap, no swap, at least 16 GiB system memory available and mandatory RAM at most 16,128 MiB. Monitoring runs about every 250 ms. Mandatory memory counts charged memory plus Radeon GTT and a 1 GiB NVIDIA allowance, deducting eligible clean file cache. Pinned weights stay charged.</p><p>The FULL_COUNT qualified profiles and PROBE_COUNT preliminary probes were checked against their original result files and request timings. Full curves passed placement and execution checks, bounded chat and reset tasks, image contrast where applicable and accepted drafts when enabled. Each point is one sample. These checks do not establish answer quality, long-range recall, concurrency performance or a universal maximum. Different tokenizers also limit comparisons.</p></article>
+</div></section>
+<footer class="row between small"><span>FULL_COUNT full profiles · PROBE_COUNT preliminary probes · llama.cpp b13115 + b13319</span><a href="#overview">Back to top ↑</a></footer>
+</div></main>
+<div class="float" id="tip" hidden></div>
+<dialog id="picker" aria-labelledby="pickTitle">
+<div class="pad" id="filterHead"><div class="row between"><h2 id="pickTitle">Compare profiles</h2><button id="close" aria-label="Close dialog">✕</button></div>
+<p class="small" id="help"></p>
+<input id="query" type="search" aria-label="Search profiles" placeholder="Search by model, release or ID">
+<div class="row between"><span id="matches" class="small" aria-live="polite"></span><button class="textBtn" id="showFilters" aria-expanded="false">Filters ▾</button><button class="textBtn" id="resetFilters">Reset filters</button></div>
+<div class="filters" id="filters"></div></div>
+<div id="list"></div>
+<div class="row between pad dialogfoot"><button id="clear">Clear selection</button><span id="count" aria-live="polite"></span><button id="apply" class="action">Compare</button></div></dialog>
+<script>
+"use strict";
+const rows=DATA_PLACEHOLDER,assets=ASSET_PLACEHOLDER;
+const $=id=>document.getElementById(id), num=n=>n.toLocaleString('en-US'), fix=n=>n.toFixed(2), short=n=>n%1024?num(n):n/1024+'K';
+const families={'qwen4':'Qwen4-35B-A3B','cyber-tiel-35b-a3b':'Cyber Tiel Coder 35B-A3B','qwen3.8-27b':'Qwen3.8-27B','inkling-2-mini':'Inkling 2 Mini'};
+const brief={'qwen4':'Qwen4','cyber-tiel-35b-a3b':'Cyber Tiel','qwen3.8-27b':'Qwen3.8','inkling-2-mini':'Inkling'};
+const colors=['#69ebc1','#88aeff','#ffbf76','#e69dff','#ff8d9c','#c3ed79'], byId={};
+for(const r of rows){
+ byId[r.id]=r;
+ r.release=r.model.startsWith('cyber')?'peculiar-ragdoll':r.model.includes('unbound')?'nokeepai Unbound':({atomicchat:'AtomicChat',unsloth:'Unsloth',rvn:'RVN',orcarouter:'OrcaRouter',sc117:'SC117',nokeepai:'nokeepai'})[r.model.split('-')[1]];
+ r.draft=r.spec?(r.spec.type==='draft-mtp'?'MTP':r.spec.type==='draft-dflash2'?'DFlash2':'DSpark'):'Off';
+ r.mode=[r.spec?r.draft:'',r.vision?'Vision':''].filter(Boolean).join(' + ')||'Text';
+ r.runtime='b'+r.build;
+ if(r.release==='nokeepai')r.release+=r.build===13319?' v1.4':' earlier';
+ r.v=r.kv[0]==='q8_0'?'Q8':r.kv[1]==='f16'?'F16':'Mixed';
+ r.cpu=r.cpu_experts.length;r.place=r.cpu?'CPU experts':'GPU';
+ r.title=brief[r.family]+' · '+r.mode+' · '+r.backend;
+ r.split=r.units.join(':');
+ r.proj=r.vision?(r.vision.device==='rtx4060'?'RTX':'Radeon'):'Off';
+ r.near=r.points.at(-1);
+}
+const full=rows.filter(r=>r.full),maxContext=Math.max(...full.map(r=>r.context)),examples=[
+ ['Qwen3.8 · backends','3325b4a0 0b7fb1fe','Same b13319 build, 23:43 split, F16 cache and 128K allocation. HIP processes the 512 new positions faster at depth. Generation is almost equal at 123,207 positions.'],
+ ['Qwen4 · backends','429ff4b2 21dddc5c','Same b13319 build and 13:29 cut. Vulkan uses selected attention rows and HIP uses a mask. HIP leads early PP. Vulkan leads both rates at 90,439.'],
+ ['HIP · cache','0b7fb1fe 95beed03 355383b3','Same Qwen3.8 text layout at 128K. Q8 saves 3,840 MiB of KV against F16. Compare near generation and compute reservations before spending this space.'],
+ ['192K · experts','0fcc7160 e3246a08 18fc663c','Independently optimized Qwen4 MTP layouts across builds. HIP uses fewer CPU blocks. Compare the extra Radeon margin from hosting block 14 with the increase in mandatory RAM.'],
+ ['256K · MTP','8af1b3ef a291b09c 18404e73','Different builds and cache precision. The six-block HIP layout reduces mandatory RAM. Vulkan leads generation at the last measured point.'],
+ ['Draft controls','26da080b 7769ea91 a7a8ce62','Fixed Qwen4 F16 text, 32K and 13:29 cut. Embedded MTP improves generation. The external DFlash2 drafter accepts some proposals but slows generation at 24,576.'],
+ ['256K comparison','c4dfa074 93462aa2 8af1b3ef','At 249,036 positions Cyber Tiel with MTP generates 51.38 vs 37.12 tokens/s for plain text, while local PP falls from 197.99 to 169.51. The cut also changes by one unit. Qwen4 reaches the same allocation with nine CPU expert blocks.'],
+ ['KV precision','71710a6e 8af1b3ef','At 196,608 positions mixed KV gives Qwen4 faster generation (55.50 vs 43.01 tokens/s) and slower prompt processing (256.93 vs 287.90). It also uses nine CPU blocks instead of eleven. The cut changes too, and draft acceptance rises from 57% to 91%.'],
+ ['Vision & MTP','c4dfa074 6641635a 93462aa2 3ce446f4','Cyber Tiel fits text, vision or MTP at 256K on GPU. Combining vision and MTP at F16 takes four routed blocks on CPU in this selection. Vision rates exclude encoding the image.'],
+ ['CPU offload','14561240 0e8c00a9 93462aa2','For Cyber Tiel Q4_K_XL at 256K, mixed KV cuts CPU blocks from ten to eight and saves 1,033.46 MiB of mandatory RAM. Switching weights to IQ4_XS fits MTP without CPU experts. Quality was not compared.'],
+ ['GPU only','bea8439d 4a0cf3e2 93462aa2','Three GPU layouts use speculative decoding. Compare at 8,192 for a shared depth. The last points represent different amounts of history.'],
+ ['More headroom','5f311eb1 de82130f','With Qwen4 vision at 128K, the three-block placement leaves about 876 / 981 MiB free versus 512 / 432 MiB with one block. The extra margin costs 827.72 MiB of mandatory RAM.'],
+ ['Inkling DSpark','cebf1d68 171d33f2','On AtomicChat AD-IQ4_XS with mixed KV, the external drafter raises generation at 8,192 positions from 45.90 to 56.19 tokens/s. The qualified allocation falls from 210,688 to 168,960. Pipeline settings differ too.']
+];
+let selected=[],hidden=new Set(),preset=0,mode='Both',depth=8192,depths=[],charts=[],sticky=false;
+const visible=()=>selected.filter(r=>!hidden.has(r.id));
+const letter=r=>String.fromCharCode(65+selected.indexOf(r)), color=r=>colors[selected.indexOf(r)],mark=r=>'<span class="mark" style="--c:'+color(r)+'">'+letter(r)+'</span>';
+function choose(ids,i=-1,story=''){
+ selected=ids.map(id=>byId[id]);hidden.clear();preset=i;depth=selected.every(r=>r.near.occupied===selected[0].near.occupied)?selected[0].near.occupied:8192;
+ $('story').textContent=i>=0?examples[i][2]:story;render();
+}
+function render(){
+ $('presets').innerHTML=examples.map(([name],i)=>'<button data-example="'+i+'" aria-pressed="'+(i===preset)+'">'+name+'</button>').join('');
+ $('series').innerHTML=selected.map(r=>`<div class="seriesItem"><button class="toggle" data-toggle="${r.id}" aria-pressed="${!hidden.has(r.id)}" title="Toggle ${r.id}">${mark(r)}<span><b>${r.title}</b><small>${r.release} · ${r.quant} · ${r.runtime}</small><small>${short(r.context)} · ${r.v} KV · ${r.cpu?r.cpu+' CPU blocks':'GPU'} · ${r.id}</small></span></button><button class="remove" data-remove="${r.id}" aria-label="Remove profile ${r.id}" ${selected.length===1?'disabled':''}>×</button></div>`).join('');
+ $('resources').innerHTML=selected.map(resource).join('');
+ draw();
+}
+$('series').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const {toggle,remove}=b.dataset;
+ if(toggle){
+  if(hidden.has(toggle))hidden.delete(toggle);else hidden.add(toggle);
+  b.setAttribute('aria-pressed',!hidden.has(toggle));
+  $('story').hidden=hidden.size>0;draw();
+ }else if(remove&&selected.length>1){
+  selected=selected.filter(r=>r.id!==remove);hidden.delete(remove);preset=-1;$('story').textContent='';render();
+ }
+};
+$('presets').onclick=e=>{const i=e.target.dataset.example;if(i!==undefined)choose(examples[i][1].split(' '),+i)};
+$('views').onclick=e=>{if(e.target.dataset.view){mode=e.target.dataset.view;draw()}};
+function draw(){
+ sticky=false;$('tip').hidden=true;$('story').hidden=hidden.size>0;
+ $('views').innerHTML=['Both','PP','TG','Overlay'].map(v=>`<button data-view="${v}" aria-pressed="${mode===v}">${v}</button>`).join('');
+ const active=visible();charts=[];
+ depths=[...new Set(active.flatMap(r=>r.points.map(a=>a.occupied)))].sort((a,b)=>a-b);
+ $('readings').hidden=!active.length;
+ $('delta').textContent='';
+ $('basis').textContent='';
+ if(active.length>1){
+  const common=depths.filter(d=>active.every(r=>r.points.some(p=>p.occupied===d)));
+  const fields={backend:'Radeon backend',build:'build',context:'allocation',kv:'cache',split:'cut',cpu_experts:'CPU blocks',proj:'projector',draft:'draft method',pipeline:'pipeline'};
+  const changes=Object.keys(fields).filter(key=>new Set(active.map(r=>JSON.stringify(r[key]))).size>1).map(key=>fields[key]);
+  if(new Set(active.map(r=>JSON.stringify(r.assets))).size>1)changes.unshift('model or accessory files');
+  $('basis').textContent=(common.length===1?'Only one shared depth at '+num(common[0]):common.length+' shared depths')+(changes.length?' · Changes include '+changes.join(', '):'');
+ }
+ if(!active.length){$('plots').innerHTML='<div class="empty">All curves hidden. Tap a profile label above to show it.</div>';return}
+ if(!depths.includes(depth))depth=depths[0];
+ const kinds=mode==='Both'?['PP','TG']:[mode];
+ $('plots').innerHTML=kinds.map(k=>`<div class="plot"><h3>${k==='PP'?'Prompt processing':k==='TG'?'Token generation':'PP (solid) + TG (dashed)'} <small>tokens/s</small></h3><svg tabindex="0" role="group" aria-label="${k} by occupied depth. Left and right arrows inspect measurements."></svg></div>`).join('');
+ $('plots').querySelectorAll('svg').forEach((svg,i)=>plot(svg,kinds[i],active));
+ inspect(depth);
+}
+function plot(svg,kind,active){
+ const w=svg.getBoundingClientRect().width,h=w<400?222:265,l=39,rr=19,t=17,base=h-46,span=w-l-rr;
+ const metrics=kind==='Overlay'?['local_pp','tg']:[kind==='PP'?'local_pp':'tg'];
+ const top=Math.max(...active.flatMap(r=>r.points.flatMap(a=>metrics.map(k=>a[k]))));
+ const step=[2,5,10,15,20,25,30,40,50,75,100,125,150,175,200,225,250,300].find(x=>x*5>=top);
+ const max=Math.max(...active.map(r=>r.context)),unit=1024*[8,16,24,32,64,96,128].find(s=>max/(1024*s)<=(w<420?4:6));
+ const x=d=>l+span*d/max,y=v=>base-(base-t)*v/(step*5);
+ let html='<g class="axis">';
+ for(let i=0;i<=5;i++){
+  const yy=y(i*step);
+  html+=`<path d="M${l} ${yy}H${w-rr}" stroke="#2b3847"/><text x="${l-9}" y="${yy+4}" text-anchor="end">${i*step}</text>`;
+ }
+ for(let d=0;d<=max;d+=unit)html+=`<text x="${x(d)}" y="${base+19}" text-anchor="middle">${d?d/1024+'K':'0'}</text>`;
+ html+=`<text x="${x(max/2)}" y="${h-4}" text-anchor="middle">Occupied positions</text></g><path class="guide" stroke="#b9cadc" stroke-dasharray="3 4" opacity=".7"/>`;
+ for(const r of active)for(const m of metrics){
+  const dashed=kind==='Overlay'&&m==='tg';
+  html+=`<polyline fill="none" stroke="${color(r)}" stroke-width="2.5" stroke-linejoin="round" ${dashed?'stroke-dasharray="5 4"':''} points="${r.points.map(a=>x(a.occupied)+','+y(a[m])).join(' ')}"/>`;
+  for(const a of r.points)html+=`<circle data-pos="${a.occupied}" cx="${x(a.occupied)}" cy="${y(a[m])}" r="4" fill="#101923" stroke="${color(r)}" stroke-width="2.4"/>`;
+ }
+ svg.style.height=h+'px';svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.innerHTML=html;
+ charts.push({svg,x,base,t});
+ function point(e,show){
+  const rect=svg.getBoundingClientRect(),px=e.clientX-rect.left,py=e.clientY-rect.top;
+  let closest=Infinity,d;
+  for(const r of active)for(const a of r.points)for(const m of metrics){
+   const dx=Math.abs(px-x(a.occupied)),dy=Math.abs(py-y(a[m])),dist=dx+Math.min(16,dy*.4);
+   if(dist<closest){closest=dist;d=a.occupied}
+  }
+  inspect(d);
+  if(show){
+   const tip=$('tip');
+   tip.innerHTML='<b>'+num(d)+' occupied</b> · PP / TG'+active.map(r=>{const a=r.points.find(p=>p.occupied===d);return a?`<div style="color:${color(r)}">${letter(r)} · ${fix(a.local_pp)} / ${fix(a.tg)} tok/s</div>`:''}).join('');
+   tip.hidden=false;
+   tip.style.left=Math.max(6,Math.min(innerWidth-tip.offsetWidth-7,e.clientX+14))+'px';
+   tip.style.top=Math.max(6,e.clientY-tip.offsetHeight-18)+'px';
+  }
+ }
+ svg.onpointermove=e=>{if(e.pointerType==='mouse'&&!sticky)point(e,true)};
+ svg.onclick=e=>{sticky=e.pointerType!=='touch';point(e,true)};
+ svg.onpointerleave=()=>{$('tip').hidden=true;sticky=false};
+ svg.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}};
+}
+function inspect(d){
+ depth=d;
+ for(const {svg,x,t,base} of charts){
+  svg.querySelector('.guide').setAttribute('d','M'+x(d)+' '+t+'V'+base);
+  svg.querySelectorAll('circle').forEach(c=>{const on=+c.dataset.pos===d;c.setAttribute('r',on?5.8:4);c.setAttribute('fill',on?c.getAttribute('stroke'):'#101923')});
+ }
+ $('depth').textContent=num(d);$('prev').disabled=d===depths[0];$('next').disabled=d===depths.at(-1);
+ const shown=visible(),points=shown.map(r=>r.points.find(p=>p.occupied===d));
+ $('delta').textContent='';
+ if(shown.length===2&&points.every(Boolean)){
+  const pct=k=>{const n=100*(points[1][k]/points[0][k]-1);return (n>0?'+':'')+fix(n)+'%'};
+  $('delta').textContent=letter(shown[1])+' relative to '+letter(shown[0])+' at '+num(d)+' occupied · PP '+pct('local_pp')+' · TG '+pct('tg');
+ }
+ $('values').innerHTML=visible().map(r=>{const a=r.points.find(p=>p.occupied===d);return '<div>'+mark(r)+(a?fix(a.local_pp)+' / '+fix(a.tg):'—')+'</div>'}).join('');
+}
+function move(delta){$('tip').hidden=true;inspect(depths[Math.max(0,Math.min(depths.length-1,depths.indexOf(depth)+delta))])}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+document.addEventListener('pointerdown',()=>{$('tip').hidden=true;sticky=false});
+window.addEventListener('scroll',()=>{$('tip').hidden=true},{passive:true});
+let lastWidth=0;
+new ResizeObserver(([e])=>{if(e.contentRect.width!==lastWidth){lastWidth=e.contentRect.width;draw()}}).observe($('plots'));
+function bar(n,c){return `<div class="track"><i style="width:${n*100}%;background:${c}"></i></div>`}
+function resource(r){
+ const a=r.units[0]/(r.units[0]+r.units[1]),f=r.min_free;
+ const gpu=(name,free,cap,c)=>`<div><small>${name} used ≈</small><strong>${fix((cap-free)/1024)} GiB</strong>${bar(1-free/cap,c)}</div>`;
+ return `<details class="resourceBlock"><summary class="resource"><div class="who row">${mark(r)}<div><strong>${brief[r.family]} · ${r.id}</strong><small>${r.backend} · ${r.cpu?r.cpu+' CPU blocks':'GPU'} · ${r.v}</small></div></div>
+ <div><small>Allocated</small><strong>${num(r.context)}</strong>${bar(r.context/maxContext,color(r))}</div>
+ <div><small>Layer split</small><strong>${r.split}</strong><div class="track" style="background:var(--blue)"><i style="width:${a*100}%;background:var(--mint)"></i></div></div>
+ ${gpu('RTX',f.rtx4060,8192,'var(--mint)')}${gpu('RX',f.rx6900xt,16384,'var(--blue)')}
+ <div><small>Host mandatory</small><strong>${fix(r.peak_mandatory_mib/1024)} GiB</strong>${bar(r.peak_mandatory_mib/16384,'var(--gold)')}</div><span class="chev">⌄</span></summary>
+ ${detail(r)}</details>`;
+}
+function detail(r){
+ const alloc=k=>r.allocations.rtx4060[k]+r.allocations.rx6900xt[k];
+ return `<div class="detail"><p><b>${families[r.family]} · ${r.release} · ${r.quant}</b> · ${r.full?(r.alternative?'Qualified alternative':'Qualified'):'Preliminary only'} · ${r.id}</p>
+ <p>${r.backend} ${r.runtime} · ${r.role} · KV: ${r.kv[0].toUpperCase()} / ${r.kv[1].toUpperCase()} · ${r.pipeline?'Pipelined':'Serial, Radeon output pinned'} · Projector: ${r.proj} · Draft: ${r.draft}${r.spec?' × '+r.spec.n_max+(r.spec.device?' on Radeon':' embedded'):''} · CPU routed blocks (zero-based): ${r.cpu_experts.join(', ')||'none'}.</p>
+ <p>Minimum free RTX / Radeon: <b>${fix(r.min_free.rtx4060)} / ${fix(r.min_free.rx6900xt)} MiB</b>. GPU cache: ${fix(alloc('kv'))} MiB across both cards. Peak mandatory host: ${fix(r.peak_mandatory_mib)} MiB. Peak total: ${fix(r.peak_total_mib)} MiB.</p><p class="small">Allocated KV on RTX / Radeon: ${fix(r.allocations.rtx4060.kv)} / ${fix(r.allocations.rx6900xt.kv)} MiB. Compute buffers: ${fix(r.allocations.rtx4060.compute)} / ${fix(r.allocations.rx6900xt.compute)} MiB. Model buffers: ${fix(r.allocations.rtx4060.model)} / ${fix(r.allocations.rx6900xt.model)} MiB.</p>
+ <div class="scroll"><table><thead><tr><th>Occupied</th><th>Pair end</th><th>Prefix PP¹</th><th>PP tok/s</th><th>TG tok/s</th><th>PP ms</th><th>TG ms</th><th>Drafts accepted</th></tr></thead><tbody>${r.points.map(a=>`<tr><td>${num(a.occupied)}</td><td>${num(a.generation_end)}</td><td>${fix(a.prefix.pp)}</td><td>${fix(a.local_pp)}</td><td>${fix(a.tg)}</td><td>${a.prompt_ms.toFixed(3)}</td><td>${a.generation_ms.toFixed(3)}</td><td>${a.drafts?a.drafts.accepted+' / '+a.drafts.proposed:'—'}</td></tr>`).join('')}</tbody></table></div>
+ <p class="small">¹ Prefix PP measures committed text from the image seed or empty slot to the initial point, then the committed interval from the preceding occupied depth. Rates exclude image encoding.</p><p class="small">${Object.entries(r.assets).map(([k,v])=>k.replaceAll('_',' ')+': '+assets[v].name).join(' · ')}</p></div>`;
+}
+const notes={
+ qwen4:'Unsloth, SC117 and nokeepai IQ4_XS variants use 42 split units and a lazy embedding table. Selective CPU placement extends the qualified range. The nokeepai first shard changed to v1.4 on HIP. Compare those rows as different weights.',
+ 'cyber-tiel-35b-a3b':'UD-IQ4_XS reaches native 256K on GPU. The larger UD-Q4_K_XL needs CPU experts for 128K–256K. Embedded MTP proposes one token at a time.',
+ 'qwen3.8-27b':'Unsloth, RVN and OrcaRouter IQ4_XS and Q4_K_M variants combine recurrent and full-attention layers. Recurrent state and the growing KV cache require separate budgets.',
+ 'inkling-2-mini':'AtomicChat, Unsloth, Unbound and OrcaRouter releases use a 6:43 split. Keeping the repeated core on Radeon limits transfers. Matched DSpark draft models run there too.'
+};
+const capSets={};
+$('maxima').innerHTML=Object.entries(families).map(([fam,name])=>{
+ const set=full.filter(r=>r.family===fam);
+ const max=cpu=>set.filter(r=>!!r.cpu===cpu).sort((a,b)=>b.context-a.context||a.mode.localeCompare(b.mode))[0];
+ const first=max(false),second=max(true);
+ const g=set.find(r=>!r.cpu&&r.context===first.context&&r.mode==='Text')||first;
+ const c=second&&(set.find(r=>r.cpu&&r.context===second.context&&r.model===g.model&&r.v===g.v&&r.mode===g.mode&&!r.alternative)||second);
+ capSets[fam]=[g,c||set.filter(r=>r.model===g.model&&r.mode===g.mode&&r.v!==g.v)[0]].filter(Boolean).map(r=>r.id);
+ return `<article class="panel"><div class="row between"><h3>${name}</h3><span class="mono">${set.length} full</span></div>
+ ${[g,c].map((r,i)=>`<div class="caprow"><span>${i?'CPU experts':'GPU'}</span>${bar(r?r.context/maxContext:0,i?'var(--gold)':'var(--mint)')}<b>${r?num(r.context):'—'}</b></div>`).join('')}
+ <p>${notes[fam]}</p><button class="textBtn" data-cap="${fam}">${c?'Compare capacity leaders':'Compare text KV settings'} →</button></article>`
+}).join('');
+$('maxima').onclick=e=>{const key=e.target.dataset.cap;if(key){choose(capSets[key],-1,'Inspect the shared 8,192 point first. When allocations differ, the 75% checkpoints represent different depths.');inspect(8192);$('explore').scrollIntoView()}};
+let draft=[],prelim=false,pool=[];
+const filterLabels={backend:'Radeon backend',runtime:'Build',role:'Study role',family:'Family',release:'Release',quant:'Weights',v:'KV cache',draft:'Speculation',proj:'Vision projector',place:'Placement',context:'Allocation'};
+function openPicker(pre){
+ prelim=pre;pool=pre?rows.filter(r=>!r.full):full;draft=selected.map(r=>r.id);
+ $('pickTitle').textContent=pre?'Preliminary probes':'Compare profiles';
+ $('help').textContent=pre?'Initial work only · 8,192 occupied → 8,960 tested. Expand a row for memory and timings.':'Choose up to six qualified profiles. Filters narrow the list without changing your selection.';
+ $('clear').hidden=$('count').hidden=pre;$('apply').textContent=pre?'Done':'Compare';
+ $('filters').className='filters';$('showFilters').setAttribute('aria-expanded','false');$('showFilters').textContent='Filters ▾';
+ $('query').value='';
+ $('filters').innerHTML=Object.entries(filterLabels).map(([key,title])=>{
+ const choices=[...new Set(pool.map(r=>r[key]))].sort((a,b)=>key==='context'?a-b:a.localeCompare(b));
+ return `<label>${title}<select data-key="${key}"><option value="">All</option>${choices.map(v=>`<option value="${v}">${key==='family'?families[v]:key==='context'?num(v):v}</option>`).join('')}</select></label>`
+ }).join('')+`<label>Sort by<select id="sort"><option value="context">Largest allocation</option><option value="ram">Lowest host RAM</option><option value="tg">Initial TG ↓</option><option value="local_pp">Initial PP ↓</option>${pre?'':'<option value="deep">Near TG ↓</option>'}</select></label><button id="only" aria-pressed="false" ${pre?'hidden':''}>Selected only</button>`;
+ $('only').onclick=()=>{$('only').setAttribute('aria-pressed',$('only').getAttribute('aria-pressed')!=='true');filter()};
+ filter();$('picker').showModal();$('filterHead').scrollTop=0;
+}
+function filter(reset=true){
+ const q=$('query').value.toLowerCase().trim().split(/\s+/),criteria=[...$('filters').querySelectorAll('[data-key]')].filter(s=>s.value);
+ const results=pool.filter(r=>criteria.every(s=>String(r[s.dataset.key])===s.value)&&($('only').getAttribute('aria-pressed')!=='true'||draft.includes(r.id))&&q.every(word=>[families[r.family],r.model,r.release,r.quant,r.backend,r.runtime,r.role,r.config_id,r.split,r.mode,r.v,r.place,short(r.context)].join(' ').toLowerCase().includes(word)));
+ const sort=$('sort').value;
+ const value=r=>sort==='context'?r.context:sort==='ram'?-r.peak_mandatory_mib:sort==='deep'?r.near.tg:r.points[0][sort];
+ results.sort((a,b)=>value(b)-value(a));
+ $('matches').textContent=results.length+' of '+pool.length;
+ $('count').textContent=draft.length+' / 6 selected';$('apply').disabled=!prelim&&!draft.length;
+ $('list').innerHTML=results.map(r=>{
+ const checked=draft.includes(r.id),a=sort==='deep'?r.near:r.points[0];
+ const summary=`<span><b>${brief[r.family]} · ${r.release}</b><small>${r.quant} · ${r.backend} ${r.runtime} · ${r.id}${r.alternative?' · Alt':''}</small></span><span>${r.mode} · ${r.v} KV<small>${r.split} · ${r.cpu?r.cpu+' CPU blocks':'GPU'}${r.vision?' · '+r.proj+' vision':''}</small></span><span>${num(r.context)} positions · ${fix(r.peak_mandatory_mib/1024)} GiB host<small>PP / TG at ${num(a.occupied)} · ${fix(a.local_pp)} / ${fix(a.tg)}</small></span>`;
+ return prelim?`<details><summary class="option"><span>＋</span>${summary}</summary>${detail(r)}</details>`:`<button class="option" data-pick="${r.id}" aria-pressed="${checked}" ${draft.length===6&&!checked?'disabled':''}><span class="mark">${checked?'✓':''}</span>${summary}</button>`
+ }).join('')||'<div class="empty">No matching profiles. Clear filters or change your search.</div>';
+ if(reset)$('list').scrollTop=0;
+}
+$('list').onclick=e=>{
+ const b=e.target.closest('[data-pick]');if(!b)return;
+ const id=b.dataset.pick;
+ if(draft.includes(id))draft=draft.filter(k=>k!==id);else if(draft.length<6)draft.push(id);
+ filter(false);$('list').querySelector('[data-pick="'+id+'"]')?.focus({preventScroll:true});
+};
+$('filters').onchange=()=>filter();$('query').oninput=()=>filter();
+$('clear').onclick=()=>{draft=[];filter()};
+$('resetFilters').onclick=()=>{$('query').value='';$('filters').querySelectorAll('select').forEach(s=>s.selectedIndex=0);$('only').setAttribute('aria-pressed','false');filter()};
+$('showFilters').onclick=()=>{const on=$('filters').classList.toggle('expanded');$('showFilters').setAttribute('aria-expanded',on);$('showFilters').textContent=on?'Filters ▴':'Filters ▾'};
+$('browse').onclick=()=>openPicker(false);$('probes').onclick=()=>openPicker(true);
+$('close').onclick=()=>$('picker').close();
+$('apply').onclick=()=>{$('picker').close();if(!prelim){choose(draft,-1,'Custom selection. At each depth only profiles measured there show a rate.');inspect(8192);$('explore').scrollIntoView()}};
+choose(examples[0][1].split(' '),0);
+</script>
+</body></html>

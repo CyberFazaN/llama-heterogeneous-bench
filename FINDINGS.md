@@ -1,8 +1,21 @@
 # Choosing a configuration
 
-[Overview](README.md) · [Protocol](METHOD.md) · [Checkpoint CSV](data/checkpoints.csv)
+[Overview](README.md) · [HIP and Vulkan comparisons](BACKENDS.md) · [Protocol](METHOD.md) · [Checkpoint CSV](data/checkpoints.csv)
 
 Start with required context including the reply. Choose text or vision, then decide whether long prefill or interactive generation dominates. Try a complete GPU layout first. A small reduction in weight size can save far more CPU work than a change to cache precision. Check quality on your own tasks before trading weight precision for speed.
+
+## Evidence map
+
+The [interactive explorer](heterogeneous-inference-showcase.html) and family tables include full research controls and alternative placements. Each row represents one passing run. These maxima describe the measured sample. Features and weights differ between columns.
+
+| Family | Vulkan b13115 | Vulkan b13319 | HIP b13319 | Largest GPU allocation | Largest with CPU experts |
+|---|---:|---:|---:|---:|---:|
+| [Qwen3.8 27B](results/qwen3.8-27b.md) | 58 | 1 | 96 | 242,688 | — |
+| [Inkling 2 Mini](results/inkling-2-mini.md) | 38 | — | — | 210,688 | — |
+| [Qwen4 35B-A3B](results/qwen4.md) | 136 | 1 | 64 | 219,648 | 262,144 |
+| [Cyber Tiel Coder](results/cyber-tiel-35b-a3b.md) | 39 | — | 5 | 262,144 | 262,144 |
+
+The examples below use **b13115 Vulkan** unless marked otherwise. See the [backend study](BACKENDS.md) for controlled b13319 comparisons, optimized HIP placements and limits on reusing these layouts.
 
 ## When does speculation pay?
 
@@ -43,9 +56,9 @@ All three IQ4_XS releases use 40 body blocks, NextN and output, giving 42 split 
 * **256K Unsloth MTP.** F16 (`71710a6e`, 19:23, 11 CPU blocks) delivered 287.90 PP / 43.01 TG at 196,608. Mixed (`8af1b3ef`, 13:29, nine blocks) delivered 256.93 / 55.50 and reduced mandatory RAM from about 7,874 to 7,041 MiB. Draft acceptance at that point was 57% versus 91%. Placement and acceptance changed along with KV, so this is a choice between complete layouts.
 * **128K Unsloth vision.** With the BF16 projector on Radeon and MTP off, moving block 12 to CPU (`5f311eb1`) left 512/432 MiB free and gave 537.78 / 47.23 at 123,207. Moving blocks 0–2 with a different cut (`de82130f`) left 876/981 MiB and gave 467.72 / 46.09. The latter is a practical choice for more GPU margin. For MTP plus vision, `b282b812` uses CUDA projection and CPU blocks 10–12 and 38.
 
-The 104 full profiles include 86 primary choices and 18 independently measured alternatives. Unsloth contributes 29 + 5, SC117 28 + 9 and nokeepai 29 + 4. **Transferring any of the 68 SC117 layouts to Unsloth does not transfer qualification.** Even when the layout overlaps, use the result for the actual weight file. Their first-shard headers can match while full digests differ.
+**SC117 measurements remain specific to SC117.** Even when the layout overlaps, use the result for the actual weight file. Their first-shard headers can match while full digests differ.
 
-[Initial probes](results/preliminary.md) cover 24 configurations each at 320K, 384K and 448K and 21 at 512K. The three 512K F16 MTP plus vision combinations remained forecasts. A 1,048,576-position metadata limit says nothing about tested depth.
+[Initial probes](results/preliminary.md) on Vulkan cover 24 configurations each at 320K, 384K and 448K and 21 at 512K. The three 512K F16 MTP plus vision combinations remained forecasts. HIP adds 24 separate Q8/Q8 initial probes across those four allocations. A 1,048,576-position metadata limit says nothing about tested depth.
 
 ## Cyber Tiel · which expert blocks matter?
 
@@ -60,7 +73,7 @@ For UD-Q4_K_XL, GPU text reached 83,456 F16 and 99,584 mixed. GPU MTP reached 74
 
 ## Dense and looped architectures
 
-[Qwen3.8-27B](results/qwen3.8-27b.md) combines 48 recurrent Gated DeltaNet layers and 16 full-attention layers. Recurrent state and the growing attention cache need separate budgets. The 66 units include NextN and output. All 48 layouts use GPU layers across Unsloth, RVN and OrcaRouter IQ4_XS and Q4_K_M variants. Use the release-specific projector. MTP proposes up to two tokens. Unsloth IQ4_XS text reached 156,160 F16 (`f229816d`) or 191,744 mixed (`3dc6d4fa`). At the common 8,192 point these gave 419.69 / 22.21 and 417.17 / 22.55. The F16 MTP layout (`bea8439d`) gave 399.64 / 43.45 there but allocated 131,584.
+[Qwen3.8-27B](results/qwen3.8-27b.md) combines 48 recurrent Gated DeltaNet layers and 16 full-attention layers. Recurrent state and the growing attention cache need separate budgets. The 66 units include NextN and output. The 48 primary Vulkan layouts use GPU layers across Unsloth, RVN and OrcaRouter IQ4_XS and Q4_K_M variants. Use the release-specific projector. MTP proposes up to two tokens. Unsloth IQ4_XS text reached 156,160 F16 (`f229816d`) or 191,744 mixed (`3dc6d4fa`). At the common 8,192 point these gave 419.69 / 22.21 and 417.17 / 22.55. The F16 MTP layout (`bea8439d`) gave 399.64 / 43.45 there but allocated 131,584.
 
 [Inkling 2 Mini](results/inkling-2-mini.md) repeats physical blocks 6–17 three times. Its 24 physical blocks yield 48 logical visits plus output. All 38 profiles keep logical 6–41 together on Radeon at 6:43. Splitting the repeated region multiplies cross-device boundaries, a costly pattern in [earlier trials](archive/heterogeneous-inference/README.md). Conventional CPU expert placement was outside this looped design.
 
@@ -68,4 +81,6 @@ AtomicChat and Unsloth use matched external Q8_0 DSpark drafters on Radeon with 
 
 ## What carried over from the archive?
 
-In [b12933](archive/heterogeneous-inference/README.md), Cyber Tiel IQ4_XS 256K with symmetric Q8 saw MTP improve initial TG from 74.6 to 93.3 but fall behind near the end (31.8 versus 35.2). The current F16 pair in the [overview](README.md) retains a near-depth advantage. Cache, placement and runtime changed, preventing attribution to a build alone. The older b13013 and b13058 follow-ups include Qwen4 IQ4_NL targets and different host accounting. Keep those curves separate even where occupied depths match.
+The [archived transfer test](archive/heterogeneous-inference/docs/hardware.md) measured median host-staged CUDA to Radeon copies of 54.8 μs at 20 KiB and 2.825 ms at 5 MiB. This motivates contiguous ownership, especially for repeatedly visited blocks. Those copy timings cannot be subtracted from current server timings to infer a Thunderbolt penalty.
+
+In [b12933](archive/heterogeneous-inference/README.md), Cyber Tiel IQ4_XS 256K with symmetric Q8 saw MTP improve initial TG from 74.6 to 93.3 but fall behind near the end (31.8 versus 35.2). The current F16 pair (`c4dfa074` and `93462aa2`) retains a near-depth advantage. Cache, placement and runtime changed, preventing attribution to a build alone. The older b13013 and b13058 follow-ups include Qwen4 IQ4_NL targets and different host accounting. Keep those curves separate even where occupied depths match.

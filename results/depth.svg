@@ -1,67 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 375" font-family="sans-serif" font-size="15" fill="#192943">
 <rect width="100%" height="100%" rx="12" fill="#f7fafc"/>
-<text x="30" y="34" font-size="20" font-weight="bold">Cyber Tiel Coder · UD-IQ4_XS · 256K F16</text>
+<text x="30" y="34" font-size="20" font-weight="bold">Qwen3.8 27B · Unsloth UD-IQ4_XS · b13319 F16</text>
 <text x="65" y="83">Local prompt processing · tokens/s</text>
 <path d="M65 300h390" stroke="#cfdae5"/>
 <text x="56" y="305" text-anchor="end">0</text>
 <path d="M65 260h390" stroke="#cfdae5"/>
-<text x="56" y="265" text-anchor="end">180</text>
+<text x="56" y="265" text-anchor="end">110</text>
 <path d="M65 220h390" stroke="#cfdae5"/>
-<text x="56" y="225" text-anchor="end">360</text>
+<text x="56" y="225" text-anchor="end">220</text>
 <path d="M65 180h390" stroke="#cfdae5"/>
-<text x="56" y="185" text-anchor="end">540</text>
+<text x="56" y="185" text-anchor="end">330</text>
 <path d="M65 140h390" stroke="#cfdae5"/>
-<text x="56" y="145" text-anchor="end">720</text>
+<text x="56" y="145" text-anchor="end">440</text>
 <path d="M65 100h390" stroke="#cfdae5"/>
-<text x="56" y="105" text-anchor="end">900</text>
+<text x="56" y="105" text-anchor="end">550</text>
 <text x="65.0" y="324" text-anchor="middle">0K</text>
-<text x="162.5" y="324" text-anchor="middle">64K</text>
-<text x="260.0" y="324" text-anchor="middle">128K</text>
-<text x="357.5" y="324" text-anchor="middle">192K</text>
-<text x="455.0" y="324" text-anchor="middle">256K</text>
-<circle cx="77.19" cy="118.37" r="5" fill="#126e83"><title>8,192 · 817.32</title></circle>
-<circle cx="162.50" cy="192.89" r="5" fill="#126e83"><title>65,536 · 482.01</title></circle>
-<circle cx="260.00" cy="228.82" r="5" fill="#126e83"><title>131,072 · 320.32</title></circle>
-<circle cx="357.50" cy="246.48" r="5" fill="#126e83"><title>196,608 · 240.83</title></circle>
-<circle cx="435.50" cy="256.00" r="5" fill="#126e83"><title>249,036 · 197.99</title></circle>
-<polyline points="77.19,118.37 162.50,192.89 260.00,228.82 357.50,246.48 435.50,256.00" fill="none" stroke="#126e83" stroke-width="2.5"/>
-<circle cx="77.19" cy="130.12" r="5" fill="#b34021"><title>8,192 · 764.48</title></circle>
-<circle cx="162.50" cy="202.89" r="5" fill="#b34021"><title>65,536 · 436.98</title></circle>
-<circle cx="260.00" cy="237.82" r="5" fill="#b34021"><title>131,072 · 279.81</title></circle>
-<circle cx="357.50" cy="253.52" r="5" fill="#b34021"><title>196,608 · 209.14</title></circle>
-<circle cx="435.50" cy="262.33" r="5" fill="#b34021"><title>249,036 · 169.51</title></circle>
-<polyline points="77.19,130.12 162.50,202.89 260.00,237.82 357.50,253.52 435.50,262.33" fill="none" stroke="#b34021" stroke-width="2.5"/>
+<text x="162.5" y="324" text-anchor="middle">32K</text>
+<text x="260.0" y="324" text-anchor="middle">64K</text>
+<text x="357.5" y="324" text-anchor="middle">96K</text>
+<text x="455.0" y="324" text-anchor="middle">128K</text>
+<circle cx="89.38" cy="146.32" r="5" fill="#126e83"><title>8,192 · 422.62</title></circle>
+<circle cx="162.50" cy="191.82" r="5" fill="#126e83"><title>32,768 · 297.49</title></circle>
+<circle cx="260.00" cy="224.58" r="5" fill="#126e83"><title>65,536 · 207.42</title></circle>
+<circle cx="357.50" cy="242.46" r="5" fill="#126e83"><title>98,304 · 158.24</title></circle>
+<circle cx="431.60" cy="252.22" r="5" fill="#126e83"><title>123,207 · 131.38</title></circle>
+<polyline points="89.38,146.32 162.50,191.82 260.00,224.58 357.50,242.46 431.60,252.22" fill="none" stroke="#126e83" stroke-width="2.5" stroke-dasharray="0"/>
+<circle cx="89.38" cy="115.67" r="5" fill="#b34021"><title>8,192 · 506.90</title></circle>
+<circle cx="162.50" cy="154.70" r="5" fill="#b34021"><title>32,768 · 399.58</title></circle>
+<circle cx="260.00" cy="186.53" r="5" fill="#b34021"><title>65,536 · 312.04</title></circle>
+<circle cx="357.50" cy="207.62" r="5" fill="#b34021"><title>98,304 · 254.04</title></circle>
+<circle cx="431.60" cy="219.46" r="5" fill="#b34021"><title>123,207 · 221.50</title></circle>
+<polyline points="89.38,115.67 162.50,154.70 260.00,186.53 357.50,207.62 431.60,219.46" fill="none" stroke="#b34021" stroke-width="2.5" stroke-dasharray="7"/>
 <text x="535" y="83">Token generation · tokens/s</text>
 <path d="M535 300h390" stroke="#cfdae5"/>
 <text x="526" y="305" text-anchor="end">0</text>
 <path d="M535 260h390" stroke="#cfdae5"/>
-<text x="526" y="265" text-anchor="end">20</text>
+<text x="526" y="265" text-anchor="end">5</text>
 <path d="M535 220h390" stroke="#cfdae5"/>
-<text x="526" y="225" text-anchor="end">40</text>
+<text x="526" y="225" text-anchor="end">10</text>
 <path d="M535 180h390" stroke="#cfdae5"/>
-<text x="526" y="185" text-anchor="end">60</text>
+<text x="526" y="185" text-anchor="end">15</text>
 <path d="M535 140h390" stroke="#cfdae5"/>
-<text x="526" y="145" text-anchor="end">80</text>
+<text x="526" y="145" text-anchor="end">20</text>
 <path d="M535 100h390" stroke="#cfdae5"/>
-<text x="526" y="105" text-anchor="end">100</text>
+<text x="526" y="105" text-anchor="end">25</text>
 <text x="535.0" y="324" text-anchor="middle">0K</text>
-<text x="632.5" y="324" text-anchor="middle">64K</text>
-<text x="730.0" y="324" text-anchor="middle">128K</text>
-<text x="827.5" y="324" text-anchor="middle">192K</text>
-<text x="925.0" y="324" text-anchor="middle">256K</text>
-<circle cx="605" cy="28" r="5" fill="#126e83"/><text x="617" y="34">Text · 13:29</text>
-<circle cx="547.19" cy="140.91" r="5" fill="#126e83"><title>8,192 · 79.55</title></circle>
-<circle cx="632.50" cy="175.82" r="5" fill="#126e83"><title>65,536 · 62.09</title></circle>
-<circle cx="730.00" cy="196.01" r="5" fill="#126e83"><title>131,072 · 52.00</title></circle>
-<circle cx="827.50" cy="212.87" r="5" fill="#126e83"><title>196,608 · 43.56</title></circle>
-<circle cx="905.50" cy="225.75" r="5" fill="#126e83"><title>249,036 · 37.12</title></circle>
-<polyline points="547.19,140.91 632.50,175.82 730.00,196.01 827.50,212.87 905.50,225.75" fill="none" stroke="#126e83" stroke-width="2.5"/>
-<circle cx="765" cy="28" r="5" fill="#b34021"/><text x="777" y="34">MTP · 14:28</text>
-<circle cx="547.19" cy="113.30" r="5" fill="#b34021"><title>8,192 · 93.35</title></circle>
-<circle cx="632.50" cy="123.25" r="5" fill="#b34021"><title>65,536 · 88.37</title></circle>
-<circle cx="730.00" cy="158.82" r="5" fill="#b34021"><title>131,072 · 70.59</title></circle>
-<circle cx="827.50" cy="199.70" r="5" fill="#b34021"><title>196,608 · 50.15</title></circle>
-<circle cx="905.50" cy="197.23" r="5" fill="#b34021"><title>249,036 · 51.38</title></circle>
-<polyline points="547.19,113.30 632.50,123.25 730.00,158.82 827.50,199.70 905.50,197.23" fill="none" stroke="#b34021" stroke-width="2.5"/>
+<text x="632.5" y="324" text-anchor="middle">32K</text>
+<text x="730.0" y="324" text-anchor="middle">64K</text>
+<text x="827.5" y="324" text-anchor="middle">96K</text>
+<text x="925.0" y="324" text-anchor="middle">128K</text>
+<circle cx="620" cy="28" r="5" fill="#126e83"/><text x="632" y="34">Vulkan</text>
+<circle cx="559.38" cy="118.90" r="5" fill="#126e83"><title>8,192 · 22.64</title></circle>
+<circle cx="632.50" cy="136.47" r="5" fill="#126e83"><title>32,768 · 20.44</title></circle>
+<circle cx="730.00" cy="154.60" r="5" fill="#126e83"><title>65,536 · 18.17</title></circle>
+<circle cx="827.50" cy="168.34" r="5" fill="#126e83"><title>98,304 · 16.46</title></circle>
+<circle cx="901.60" cy="177.76" r="5" fill="#126e83"><title>123,207 · 15.28</title></circle>
+<polyline points="559.38,118.90 632.50,136.47 730.00,154.60 827.50,168.34 901.60,177.76" fill="none" stroke="#126e83" stroke-width="2.5" stroke-dasharray="0"/>
+<circle cx="775" cy="28" r="5" fill="#b34021"/><text x="787" y="34">HIP</text>
+<circle cx="559.38" cy="123.37" r="5" fill="#b34021"><title>8,192 · 22.08</title></circle>
+<circle cx="632.50" cy="138.69" r="5" fill="#b34021"><title>32,768 · 20.16</title></circle>
+<circle cx="730.00" cy="155.50" r="5" fill="#b34021"><title>65,536 · 18.06</title></circle>
+<circle cx="827.50" cy="168.92" r="5" fill="#b34021"><title>98,304 · 16.39</title></circle>
+<circle cx="901.60" cy="177.67" r="5" fill="#b34021"><title>123,207 · 15.29</title></circle>
+<polyline points="559.38,123.37 632.50,138.69 730.00,155.50 827.50,168.92 901.60,177.67" fill="none" stroke="#b34021" stroke-width="2.5" stroke-dasharray="7"/>
 <text x="480" y="357" text-anchor="middle">Occupied positions before probe · K = 1,024</text>
 </svg>
