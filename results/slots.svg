@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 534" font-family="sans-serif" font-size="15" fill="#192943">
+<rect width="100%" height="100%" rx="12" fill="#f7fafc"/>
+<text x="24" y="34" font-weight="bold" font-size="20">Qwen3.8 HIP · one pool budget, different slot costs</text>
+<text x="24" y="60">242,688 total positions · RAM cache off · target KV and recurrent state sum both GPUs</text>
+<text x="24" y="100" font-weight="bold">Target attention KV · MiB</text>
+<text x="24" y="130">Fixed × 1</text>
+<rect x="152" y="117" width="216.00" height="15" rx="2" fill="#126e83"/>
+<text x="455" y="130" text-anchor="end">8,058.00</text>
+<text x="24" y="160">Fixed × 2</text>
+<rect x="152" y="147" width="216.00" height="15" rx="2" fill="#b34021"/>
+<text x="455" y="160" text-anchor="end">8,058.00</text>
+<text x="24" y="190">Fixed × 4</text>
+<rect x="152" y="177" width="216.00" height="15" rx="2" fill="#58629e"/>
+<text x="455" y="190" text-anchor="end">8,058.00</text>
+<text x="24" y="220">Unified × 2</text>
+<rect x="152" y="207" width="216.00" height="15" rx="2" fill="#385587"/>
+<text x="455" y="220" text-anchor="end">8,058.00</text>
+<text x="24" y="250">Unified × 4</text>
+<rect x="152" y="237" width="216.00" height="15" rx="2" fill="#775889"/>
+<text x="455" y="250" text-anchor="end">8,058.00</text>
+<text x="494" y="100" font-weight="bold">Target recurrent state · MiB</text>
+<text x="494" y="130">Fixed × 1</text>
+<rect x="622" y="117" width="54.00" height="15" rx="2" fill="#126e83"/>
+<text x="925" y="130" text-anchor="end">149.63</text>
+<text x="494" y="160">Fixed × 2</text>
+<rect x="622" y="147" width="108.00" height="15" rx="2" fill="#b34021"/>
+<text x="925" y="160" text-anchor="end">299.25</text>
+<text x="494" y="190">Fixed × 4</text>
+<rect x="622" y="177" width="216.00" height="15" rx="2" fill="#58629e"/>
+<text x="925" y="190" text-anchor="end">598.50</text>
+<text x="494" y="220">Unified × 2</text>
+<rect x="622" y="207" width="108.00" height="15" rx="2" fill="#385587"/>
+<text x="925" y="220" text-anchor="end">299.25</text>
+<text x="494" y="250">Unified × 4</text>
+<rect x="622" y="237" width="216.00" height="15" rx="2" fill="#775889"/>
+<text x="925" y="250" text-anchor="end">598.50</text>
+<text x="24" y="322" font-weight="bold">Radeon target compute · MiB</text>
+<text x="24" y="352">Fixed × 1</text>
+<rect x="152" y="339" width="204.96" height="15" rx="2" fill="#126e83"/>
+<text x="455" y="352" text-anchor="end">92.30</text>
+<text x="24" y="382">Fixed × 2</text>
+<rect x="152" y="369" width="139.17" height="15" rx="2" fill="#b34021"/>
+<text x="455" y="382" text-anchor="end">62.67</text>
+<text x="24" y="412">Fixed × 4</text>
+<rect x="152" y="399" width="117.32" height="15" rx="2" fill="#58629e"/>
+<text x="455" y="412" text-anchor="end">52.83</text>
+<text x="24" y="442">Unified × 2</text>
+<rect x="152" y="429" width="204.96" height="15" rx="2" fill="#385587"/>
+<text x="455" y="442" text-anchor="end">92.30</text>
+<text x="24" y="472">Unified × 4</text>
+<rect x="152" y="459" width="216.00" height="15" rx="2" fill="#775889"/>
+<text x="455" y="472" text-anchor="end">97.27</text>
+<text x="494" y="322" font-weight="bold">Radeon minimum free · MiB</text>
+<text x="494" y="352">Fixed × 1</text>
+<rect x="622" y="339" width="216.00" height="15" rx="2" fill="#126e83"/>
+<text x="925" y="352" text-anchor="end">974.34</text>
+<text x="494" y="382">Fixed × 2</text>
+<rect x="622" y="369" width="200.34" height="15" rx="2" fill="#b34021"/>
+<text x="925" y="382" text-anchor="end">903.72</text>
+<text x="494" y="412">Fixed × 4</text>
+<rect x="622" y="399" width="158.08" height="15" rx="2" fill="#58629e"/>
+<text x="925" y="412" text-anchor="end">713.06</text>
+<text x="494" y="442">Unified × 2</text>
+<rect x="622" y="429" width="193.70" height="15" rx="2" fill="#385587"/>
+<text x="925" y="442" text-anchor="end">873.76</text>
+<text x="494" y="472">Unified × 4</text>
+<rect x="622" y="459" width="148.31" height="15" rx="2" fill="#775889"/>
+<text x="925" y="472" text-anchor="end">669.00</text>
+</svg>

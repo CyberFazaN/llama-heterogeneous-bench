@@ -4,9 +4,11 @@ import argparse
 import csv
 import io
 import json
-import re
 import math
+import re
 from pathlib import Path
+
+import studies
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {
@@ -131,9 +133,9 @@ def table(title, rows, full):
         "",
         intro,
         "",
-        "Cuts and minimum free MiB use RTX / Radeon order. CPU lists routed block IDs. Host is peak mandatory MiB. "
+        ("Cuts and minimum free MiB use RTX / Radeon order. CPU lists routed block IDs. Host is peak mandatory MiB. "
         "KV is key/value. Selected denotes the Qwen comparison sample. Additional includes independent alternatives. Control marks focused tests. Only rows marked ✓ enter the [capacity selection](../METHOD.md#evidence-classes). "
-        "[Method and file keys](../METHOD.md) · [Findings](../FINDINGS.md)",
+        "[Method and file keys](../METHOD.md) · [Findings](../FINDINGS.md)"),
         "",
     ]
     if any(r["model"] == "qwen4-nokeepai-iq4-xs" for r in rows):
@@ -184,7 +186,7 @@ def export(rows):
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
     writer.writerow(
-        "id model quant feature backend build role evidence capacity_eligible draft k v allocated cut cpu_blocks projector alternative checkpoint occupied end pp_ms tg_ms local_pp tg proposed accepted prefix_start prefix_count prefix_ms prefix_pp".split()
+        ["id", "model", "quant", "feature", "backend", "build", "role", "evidence", "capacity_eligible", "draft", "k", "v", "allocated", "cut", "cpu_blocks", "projector", "alternative", "checkpoint", "occupied", "end", "pp_ms", "tg_ms", "local_pp", "tg", "proposed", "accepted", "prefix_start", "prefix_count", "prefix_ms", "prefix_pp"]
     )
     for r in rows:
         for p in r["points"]:
@@ -228,11 +230,11 @@ def chart(rows, title, series, limit_pp, limit_tg, span):
         '<rect width="100%" height="100%" rx="12" fill="#f7fafc"/>',
         f'<text x="30" y="34" font-size="20" font-weight="bold">{title}</text>',
     ]
-    for offset, metric, limit, title in [
+    for offset, metric, limit, axis_title in [
         (65, "local_pp", limit_pp, "Local prompt processing"),
         (535, "tg", limit_tg, "Token generation"),
     ]:
-        svg.append(f'<text x="{offset}" y="83">{title} · tokens/s</text>')
+        svg.append(f'<text x="{offset}" y="83">{axis_title} · tokens/s</text>')
         for i in range(6):
             y = 300 - i * 40
             svg += [
@@ -313,7 +315,7 @@ def comparisons(index):
     buf = io.StringIO()
     writer = csv.writer(buf, lineterminator="\n")
     writer.writerow(
-        "role reference candidate status ref_evidence new_evidence model feature ref_stack new_stack ref_kv new_kv ref_allocated new_allocated same_assets same_build same_kv same_layout occupied ref_pp new_pp ref_tg new_tg pp_change_pct tg_change_pct".split()
+        ["role", "reference", "candidate", "status", "ref_evidence", "new_evidence", "model", "feature", "ref_stack", "new_stack", "ref_kv", "new_kv", "ref_allocated", "new_allocated", "same_assets", "same_build", "same_kv", "same_layout", "occupied", "ref_pp", "new_pp", "ref_tg", "new_tg", "pp_change_pct", "tg_change_pct"]
     )
     seen = set()
     with (ROOT / "data/pairs.csv").open() as source:
@@ -364,8 +366,8 @@ def comparisons(index):
 
 
 def summary(index):
-    from statistics import median
     from collections import defaultdict
+    from statistics import median
 
     groups = defaultdict(list)
 
@@ -404,15 +406,15 @@ def section(path, name, lines):
 def reference(index):
     rows = list(index.values())
     lines = [
-        f"Across all releases the dataset covers **{sum(r['full'] for r in rows)} full curves**, of which "
+        (f"Across all releases the dataset covers **{sum(r['full'] for r in rows)} full curves**, of which "
         f"**{sum(r['evidence'] == 'qualified' for r in rows)}** match qualified profiles. "
         f"The [capacity selection](METHOD.md#evidence-classes) uses {sum(r['capacity_eligible'] for r in rows)} "
-        "runs after excluding controls and adding independently measured capacity results.",
+        "runs after excluding controls and adding independently measured capacity results."),
         "",
         "### GPU-resident layouts",
         "",
-        "All target layers and cache stay on the GPUs. RTX:RX counts logical split units. "
-        "The † marks a capacity study result without a corresponding qualified profile.",
+        ("All target layers and cache stay on the GPUs. RTX:RX counts logical split units. "
+        "The † marks a capacity study result without a corresponding qualified profile."),
         "",
         "| Model · mode | Radeon | K/V | RTX:RX | Allocated | PP / TG at 8,192 | Last occupied | Last PP / TG | ID |",
         "|---|---|---|---:|---:|---:|---:|---:|---|",
@@ -443,8 +445,8 @@ def reference(index):
             )
     lines += [
         "",
-        "**When generation matters more than capacity**, consider two shorter F16/F16 layouts. "
-        "At 8,192 occupied positions, ",
+        ("**When generation matters more than capacity**, consider two shorter F16/F16 layouts. "
+        "At 8,192 occupied positions, "),
     ]
     for key, base, name in (
         ("c3633585", "07a3eef8", "Inkling DSpark with vision"),
@@ -483,6 +485,7 @@ def publication(q, pre):
         dict(r, id=r["config_id"][:8], full=full) for full, group in [(True, q), (False, pre)] for r in group
     ]
     index = {r["id"]: r for r in rows}
+    plots, study_outputs = studies.publish(load("service"), load("vision"), index, load("assets"), section)
     html = (ROOT / "tools/explorer.html.in").read_text()
     for token, value in {
         "FULL_COUNT": len(q),
@@ -491,6 +494,7 @@ def publication(q, pre):
         "PROBE_COUNT": len(pre),
         "PAIR_COUNT": f"{sum(len(r['points']) for r in q):,}",
         "FAMILY_COUNT": len({r["family"] for r in q}),
+        "STUDY_PLACEHOLDER": plots,
         "DATA_PLACEHOLDER": rows,
         "ASSET_PLACEHOLDER": load("assets"),
     }.items():
@@ -503,6 +507,7 @@ def publication(q, pre):
         assert all(index[i]["full"] for i in ids.split())
     series = [("429ff4b2", "#126e83", "Vulkan", 620), ("21dddc5c", "#b34021", "HIP", 775)]
     return {
+        **study_outputs,
         "BACKENDS.md": summary(index),
         "README.md": reference(index),
         "data/matched.csv": comparisons(index),
@@ -571,7 +576,7 @@ def main():
         else:
             (ROOT / path).write_text(content)
     print(
-        f"Verified {len(q)} full curves, {sum(len(r['points']) for r in q):,} pairs and {len(pre)} separate initial probes."
+        f"Verified {len(q)} full curves, {sum(len(r['points']) for r in q):,} pairs and {len(pre)} separate initial probes. Verified service and CPU Vision studies."
     )
 
 

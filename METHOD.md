@@ -43,9 +43,18 @@ On b13115 Vulkan, `f127ad9a` completed all five points. From 8,192 to 49,152, Ra
 
 The **117 preliminary probes** are separate. They cover the initial pair through 8,960 positions only. Screens and forecasts have no full curve.
 
+The [service study](SERVING.md) and [CPU Vision measurements](CPU-VISION.md) are separate b13319 datasets. None contributes a full curve, capacity candidate, preliminary probe or new qualification. A reference to a qualified layout identifies the starting settings only.
+
+| Study | Unit | Coverage |
+|---|---|---|
+| Parallel service | 45 attempted cases | 44 completed bounded workloads including two early pilots, one startup failure. Some workloads deliberately provoke request errors. |
+| Single-slot switching | 8 exploratory cases | 76 turns with independent session keys |
+| Controlled diagnostics | 3 fresh processes | Two common occupied depths per arm, six measured text pairs in total |
+| CPU Vision serving | 2 implementation checks | One native MTP and one external DSpark configuration |
+
 ### Resource accounting
 
-The monitor sampled at roughly 250 ms. Active research required at least 400 MiB free per GPU and zero sampled positive Radeon residency gap during work. Below 300 MiB triggered emergency shutdown. Free memory is device-wide. The Radeon gap and graphics translation table (GTT) memory belong to the run's scope. A large free reading can coexist with poor residency. These are experimental admission criteria, not guarantees against transient spikes.
+The monitor sampled at roughly 250 ms. Full-curve research required at least 400 MiB free per GPU and zero sampled positive Radeon residency gap during work. Below 300 MiB triggered emergency shutdown. Free memory is device-wide. The Radeon gap and graphics translation table (GTT) memory belong to the run's scope. A large free reading can coexist with poor residency. These are experimental admission criteria, not guarantees against transient spikes.
 
 A Linux cgroup limited charged RAM to 16 GiB plus the cache allowance plus 512 MiB, with scope swap disabled. Mandatory RAM had a 16 GiB budget and a stop threshold above 16,128 MiB. System MemAvailable had to stay at or above 16 GiB. Swap use, OOM or missing required observations invalidate a run.
 
@@ -69,7 +78,19 @@ The [workload manifest](data/workload.json) pins eight llama.cpp files, the prom
 * **Local PP = 512,000 / prompt_ms** and **TG = 256,000 / generation_ms**, in tokens/s. TG counts all 256 outputs, which can differ from a server rate using 255 intervals. Local PP measures adding text to an occupied slot. Cold prefill, cumulative prefix building, time to first token and client latency answer different questions.
 * All full runs include cold chat tests for a recent code branch, earlier key selection and ordered integers 1–24, plus reset and, for vision, opposite right-hand colors in swapped diagrams. The dataset includes legacy bounded greedy checks and versioned model-aware final-answer validation. The latter distinguishes reasoning from final text and records feature outcomes separately. Preliminary runs have feature checks only. These tests establish basic execution and formatting. They cannot establish general quality, visual grounding or long-range recall.
 
-Each point is a single measured pair. Prefix content, accepted drafts and system load can vary. Curves need not be monotonic. Compare identical occupied depths and inspect changes in cut, projector, pipeline, offload and draft settings. Results describe one host and selected successful layouts, without confidence intervals, concurrency tests or an exhaustive global optimum.
+Each point on a full curve is a single measured pair. Prefix content, accepted drafts and system load can vary. Curves need not be monotonic. Compare identical occupied depths and inspect changes in cut, projector, pipeline, offload and draft settings. The curves describe one host and selected successful single-slot layouts, without confidence intervals or an exhaustive search.
+
+## Service measurements
+
+For the December 23 exploration, use the [case record](data/service.json) to select a base layout from the full dataset. Keep the recorded model and placement but use b13319 for every service process, including Vulkan. Set explicit `-np`, `-c`, `--kv-unified` or `--no-kv-unified`, `--cache-ram` (MiB), `--cache-idle-slots` or its negative form, and continuous batching as recorded. Only the capped case uses `--kv-unified-per-slot 4096`. Context shifting stayed off. Distinguish the startup pool, server ceiling and request occupancy. The exploratory workloads did not enforce the qualification reserves above.
+
+* Use streaming raw completions at temperature zero, seed 103. Build independent synthetic documents from an early verification key, repeated filler token IDs trimmed to length and a task suffix. Tokenize components without added special tokens. The deep Qwen4 and single-slot MTP checks use rendered chat wrappers with thinking disabled. Measure TTFT to the first nonempty text fragment and wall time to completion. The two early pilots could stop on a leading newline. Keep their results separate.
+* For equal workloads, request a list of integers on distinct 768-position inputs with prefix reuse disabled and a 72-token limit. Submit sequentially, erase slot state and resubmit identical request bodies together using a client barrier. The cohort clock starts before dispatch and ends with the last completed request. The [paired export](data/cohorts.csv) includes only complete matched groups from the revised protocol. Slot count and submitted request count can differ. These single observations do not measure steady-state throughput.
+* For one-slot switching, run A, extended A, B, extended A, B, C, extended A, C. Keep each session's token prefix stable, extend A by eight positions and request up to 24 output tokens. Read `cache_n` and `prompt_n` alongside native saves, loads and evictions. Pair prelaunch events to the subsequent slot task. Explicit file operations have separate wall clocks. Prompt-cache byte limits, serialized peaks and host charges measure different things.
+* The December 24 [diagnostics](data/vision.json) use the text protocol at only 8,192 and 24,576, including the five-second cooldown. Compare HIP relative to Vulkan without a projector, then HIP with CPU attachment relative to bare HIP. Hold target, KV, cut, scheduling, build, batch, load, generation policy and workload fixed. Only the backend pair changes Radeon device alias and required Vulkan environment. Keep the CPU attachment separate from the text configuration ID. Compute Δ as measured minus reference and percent as 100 × Δ / reference. Smoke requests never enter these deltas.
+* For CPU Vision, identify the CPU tower and compute owner in native logs. Pair dispatch and output embedding timestamps within the cold request. Retain the native prompt window and client wall time separately. The earlier image-seeded curves cannot supply a no-projector control.
+
+Publication checks joined service base receipts by digest, verified startup geometry, compared request events and cache transitions with native logs, replayed diagnostic checks offline and inspected 9,824 telemetry samples across these 58 processes. Raw transcripts, state files and private logs stay outside the release. The public tools reproduce aggregates and figures from extracted measurements. Exact native replay requires the original inputs and environment.
 
 ## Reconstruct a layout
 

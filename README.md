@@ -1,6 +1,6 @@
 # Heterogeneous inference with llama.cpp
 
-Single-slot measurements on an **RTX 4060 Laptop GPU (8 GB, CUDA)** and an **RX 6900 XT (16 GB, Thunderbolt 4)**. We split contiguous layers across the cards, tune key and value cache precision and measure how quickly the server processes new text and generates replies as the context fills.
+Measurements on an **RTX 4060 Laptop GPU (8 GB, CUDA)** and an **RX 6900 XT (16 GB, Thunderbolt 4)**. We split contiguous layers across the cards, tune key and value cache precision and measure how quickly the server processes new text and generates replies as the context fills.
 
 [Offline research explorer](heterogeneous-inference-showcase.html) · [Backend comparison](BACKENDS.md) · [Architecture and placement](FINDINGS.md) · [Method and reproduction](METHOD.md)
 
@@ -47,6 +47,14 @@ Only routed expert tensors move to host memory. These pairs match mode, allocati
 | MTP | 262,144 | 249,036 | HIP | 12:30 | 8 | 6,931 | 407.13 / 61.74 | 218.55 / 49.25 | `a291b09c` |
 | MTP | 262,144 | 249,036 | Vulkan | 13:29 | 9 | 7,041 | 347.21 / 64.35 | 235.91 / 55.13 | `8af1b3ef` |
 <!-- /reference -->
+
+## Local agents and occasional images
+
+* **Run independent jobs together when group completion matters.** Four Qwen3.8 requests on four Unified slots finished in 9.44 s versus 17.41 s sequentially. Median time to first text rose from 1.28 to 4.90 s. [Parallel workloads and memory limits](SERVING.md)
+* **Keep one slot when agents take turns.** On Qwen4, returning to a 74,000-position session took 1.26 s to first text versus 47.68 s cold. Fixed KV with RAM caching reused 73,996 positions. [Session switching and eviction](SERVING.md#one-slot-with-ram-caching)
+* **Budget host RAM and image latency for CPU Vision.** At 32K on Qwen3.8 HIP, adding a BF16 CPU projector left GPU reservations unchanged and raised peak mandatory host memory by 922 MiB. Cold image requests took 4.80–4.97 s. [Controlled measurements and compatibility checks](CPU-VISION.md)
+
+These b13319 studies have separate [explorer views](heterogeneous-inference-showcase.html#service) and add no qualified profiles.
 
 ## Engineering findings
 

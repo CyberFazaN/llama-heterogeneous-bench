@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 714" font-family="sans-serif" font-size="15" fill="#192943">
+<rect width="100%" height="100%" rx="12" fill="#f7fafc"/>
+<text x="24" y="34" font-weight="bold" font-size="20">Qwen4 Vulkan · alternating three sessions on one Fixed slot</text>
+<text x="24" y="60">169,984 allocated · 16 GiB RAM limit · idle caching off · A grows by eight positions on append</text>
+<text x="24" y="100" font-weight="bold">First text · s</text>
+<text x="24" y="130">A cold</text>
+<rect x="152" y="117" width="216.00" height="15" rx="2" fill="#126e83"/>
+<text x="455" y="130" text-anchor="end">65.29</text>
+<text x="24" y="160">A append</text>
+<rect x="152" y="147" width="1.02" height="15" rx="2" fill="#b34021"/>
+<text x="455" y="160" text-anchor="end">0.31</text>
+<text x="24" y="190">B cold</text>
+<rect x="152" y="177" width="157.73" height="15" rx="2" fill="#58629e"/>
+<text x="455" y="190" text-anchor="end">47.68</text>
+<text x="24" y="220">A after B</text>
+<rect x="152" y="207" width="4.33" height="15" rx="2" fill="#385587"/>
+<text x="455" y="220" text-anchor="end">1.31</text>
+<text x="24" y="250">B after A</text>
+<rect x="152" y="237" width="4.15" height="15" rx="2" fill="#775889"/>
+<text x="455" y="250" text-anchor="end">1.26</text>
+<text x="24" y="280">C cold</text>
+<rect x="152" y="267" width="25.41" height="15" rx="2" fill="#126e83"/>
+<text x="455" y="280" text-anchor="end">7.68</text>
+<text x="24" y="310">A after B, C</text>
+<rect x="152" y="297" width="2.94" height="15" rx="2" fill="#b34021"/>
+<text x="455" y="310" text-anchor="end">0.89</text>
+<text x="24" y="340">C after A</text>
+<rect x="152" y="327" width="2.82" height="15" rx="2" fill="#58629e"/>
+<text x="455" y="340" text-anchor="end">0.85</text>
+<text x="494" y="100" font-weight="bold">Request wall · s</text>
+<text x="494" y="130">A cold</text>
+<rect x="622" y="117" width="216.00" height="15" rx="2" fill="#126e83"/>
+<text x="925" y="130" text-anchor="end">65.34</text>
+<text x="494" y="160">A append</text>
+<rect x="622" y="147" width="1.16" height="15" rx="2" fill="#b34021"/>
+<text x="925" y="160" text-anchor="end">0.35</text>
+<text x="494" y="190">B cold</text>
+<rect x="622" y="177" width="157.76" height="15" rx="2" fill="#58629e"/>
+<text x="925" y="190" text-anchor="end">47.72</text>
+<text x="494" y="220">A after B</text>
+<rect x="622" y="207" width="4.47" height="15" rx="2" fill="#385587"/>
+<text x="925" y="220" text-anchor="end">1.35</text>
+<text x="494" y="250">B after A</text>
+<rect x="622" y="237" width="4.29" height="15" rx="2" fill="#775889"/>
+<text x="925" y="250" text-anchor="end">1.30</text>
+<text x="494" y="280">C cold</text>
+<rect x="622" y="267" width="25.46" height="15" rx="2" fill="#126e83"/>
+<text x="925" y="280" text-anchor="end">7.70</text>
+<text x="494" y="310">A after B, C</text>
+<rect x="622" y="297" width="3.07" height="15" rx="2" fill="#b34021"/>
+<text x="925" y="310" text-anchor="end">0.93</text>
+<text x="494" y="340">C after A</text>
+<rect x="622" y="327" width="2.89" height="15" rx="2" fill="#58629e"/>
+<text x="925" y="340" text-anchor="end">0.87</text>
+<text x="24" y="412" font-weight="bold">Cached positions</text>
+<text x="24" y="442">A cold</text>
+<rect x="152" y="429" width="0.00" height="15" rx="2" fill="#126e83"/>
+<text x="455" y="442" text-anchor="end">0</text>
+<text x="24" y="472">A append</text>
+<rect x="152" y="459" width="215.70" height="15" rx="2" fill="#b34021"/>
+<text x="455" y="472" text-anchor="end">98,868</text>
+<text x="24" y="502">B cold</text>
+<rect x="152" y="489" width="0.00" height="15" rx="2" fill="#58629e"/>
+<text x="455" y="502" text-anchor="end">0</text>
+<text x="24" y="532">A after B</text>
+<rect x="152" y="519" width="216.00" height="15" rx="2" fill="#385587"/>
+<text x="455" y="532" text-anchor="end">99,004</text>
+<text x="24" y="562">B after A</text>
+<rect x="152" y="549" width="161.44" height="15" rx="2" fill="#775889"/>
+<text x="455" y="562" text-anchor="end">73,996</text>
+<text x="24" y="592">C cold</text>
+<rect x="152" y="579" width="0.00" height="15" rx="2" fill="#126e83"/>
+<text x="455" y="592" text-anchor="end">0</text>
+<text x="24" y="622">A after B, C</text>
+<rect x="152" y="609" width="216.00" height="15" rx="2" fill="#b34021"/>
+<text x="455" y="622" text-anchor="end">99,004</text>
+<text x="24" y="652">C after A</text>
+<rect x="152" y="639" width="26.80" height="15" rx="2" fill="#58629e"/>
+<text x="455" y="652" text-anchor="end">12,284</text>
+<text x="494" y="412" font-weight="bold">Evaluated positions</text>
+<text x="494" y="442">A cold</text>
+<rect x="622" y="429" width="216.00" height="15" rx="2" fill="#126e83"/>
+<text x="925" y="442" text-anchor="end">99,000</text>
+<text x="494" y="472">A append</text>
+<rect x="622" y="459" width="0.31" height="15" rx="2" fill="#b34021"/>
+<text x="925" y="472" text-anchor="end">140</text>
+<text x="494" y="502">B cold</text>
+<rect x="622" y="489" width="161.45" height="15" rx="2" fill="#58629e"/>
+<text x="925" y="502" text-anchor="end">74,000</text>
+<text x="494" y="532">A after B</text>
+<rect x="622" y="519" width="0.01" height="15" rx="2" fill="#385587"/>
+<text x="925" y="532" text-anchor="end">4</text>
+<text x="494" y="562">B after A</text>
+<rect x="622" y="549" width="0.01" height="15" rx="2" fill="#775889"/>
+<text x="925" y="562" text-anchor="end">4</text>
+<text x="494" y="592">C cold</text>
+<rect x="622" y="579" width="26.81" height="15" rx="2" fill="#126e83"/>
+<text x="925" y="592" text-anchor="end">12,288</text>
+<text x="494" y="622">A after B, C</text>
+<rect x="622" y="609" width="0.01" height="15" rx="2" fill="#b34021"/>
+<text x="925" y="622" text-anchor="end">4</text>
+<text x="494" y="652">C after A</text>
+<rect x="622" y="639" width="0.01" height="15" rx="2" fill="#58629e"/>
+<text x="925" y="652" text-anchor="end">4</text>
+</svg>

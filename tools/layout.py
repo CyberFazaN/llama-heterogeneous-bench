@@ -1,8 +1,8 @@
 """Print a recorded placement command for inspection. Never starts a server."""
 
 import argparse
-import shlex
 import re
+import shlex
 
 from report import load
 

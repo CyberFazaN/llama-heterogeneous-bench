@@ -15,6 +15,8 @@ The [interactive explorer](heterogeneous-inference-showcase.html) and family tab
 | [Qwen4 35B-A3B](results/qwen4.md) | 136 | 1 | 64 | 219,648 | 262,144 |
 | [Cyber Tiel Coder](results/cyber-tiel-35b-a3b.md) | 39 | — | 5 | 262,144 | 262,144 |
 
+For service decisions, see [parallel jobs and single-slot RAM caching](SERVING.md) and [CPU-hosted vision projectors](CPU-VISION.md). Those b13319 workloads have separate evidence and do not enter this table.
+
 The examples below use **b13115 Vulkan** unless marked otherwise. See the [backend study](BACKENDS.md) for controlled b13319 comparisons, optimized HIP placements and limits on reusing these layouts.
 
 ## When does speculation pay?

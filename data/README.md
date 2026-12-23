@@ -2,7 +2,7 @@
 
 [Method](../METHOD.md) · [Backend analysis](../BACKENDS.md) · [Model results](../FINDINGS.md#evidence-map)
 
-Use the first eight hexadecimal characters of `config_id` for joins in this snapshot. The full ID identifies a configuration. `receipt_sha256` identifies the recorded result bytes. The two main JSON arrays contain disjoint IDs. The validator rejects ambiguous prefixes.
+For full and preliminary measurements, use the first eight hexadecimal characters of `config_id` for joins in this snapshot. The full ID identifies a configuration. `receipt_sha256` identifies the recorded result bytes. The two main JSON arrays contain disjoint IDs. The validator rejects ambiguous prefixes.
 
 | File | Unit and use |
 |---|---|
@@ -15,6 +15,20 @@ Use the first eight hexadecimal characters of `config_id` for joins in this snap
 | [matched.csv](matched.csv) | Generated intersection by occupied position. Includes initial-only pairs. Use `status` for full versus preliminary and `ref_evidence` and `new_evidence` for the two classifications. Percentages use 100 × (candidate / reference − 1). |
 | [controls.json](controls.json) | Original b13115 speculation and cache controls with phase readings and one rejected Cyber Tiel screen. Six full rows also appear in full.json. Deduplicate by receipt. |
 | [screens.json](screens.json) | Selected b13319 HIP admission observations. A passing stage establishes only that stage. Empty ready readings mean startup stopped early. |
+| [service.json](service.json) | Separate exploratory cases, including pilot, failure and recovery observations. |
+| [cohorts.csv](cohorts.csv) | Generated sequential and simultaneous results for 30 matched workloads, two rows per case. |
+| [vision.json](vision.json) | Three two-depth diagnostic arms and two independent CPU Vision smoke checks. |
+
+## Service and diagnostic records
+
+See the [protocol and evidence boundaries](../METHOD.md#service-measurements). All new cases use b13319. The runtime bundle digest is at file level. Per-case SHA-256 values identify the original result, native log, sampled telemetry and, where available, separate request trace before extraction. No raw requests, private logs or snapshots are needed for offline regeneration.
+
+* **Service identity.** Join `parallel` or `switching` by case name. `layout` references the original full ID prefix for weights, split, features and precision. The actual service build overrides the layout's build. `requested`, realized `pool` and per-slot `ceiling` are positions. A failed start has no served ceiling or work minima. RAM limits are MiB. `idle` records idle caching and `continuous` records continuous batching.
+* **Memory.** Ordered GPU arrays are RTX then Radeon. All memory fields are MiB unless marked bytes. Allocations separate target, draft and projector components when observed. `kv` excludes separately reported `index_kv`. `rs` is recurrent state. `min_free_work` is device-wide. `gap` is the maximum active Radeon requested-minus-resident reading and `gtt` the peak scoped GTT. `peak_host` covers the whole job. `switch_host` covers work through the eighth switching turn. `cache_peak` is the high-water value logged for serialized entries. Zero means no positive size logged. The budget is not a reservation.
+* **Requests.** Client `seconds` and `ttft` are seconds. Native timings are milliseconds. Null TTFT means no observed nonempty text fragment. `input` is the submitted token array length, null for media objects. Use `cache_n + prompt_n` for actual input and add `predicted_n` for total prompt plus output. This sum can differ from live cell occupancy. `limit` caps output. Failed or cancelled streams lack final counts. Error 400 is HTTP rejection, 500 a streamed error. Raw `first_line` ignores case and a trailing period. `exact` requires the entire trimmed answer. For switching, `plain` ignores case and `key` also strips emphasis. `chat` holds separate structured checks.
+* **State.** `after_B` records slot occupancy and device free memory after the competing request. `ram_save_ms` and `draft_snapshot_mib` concern the outgoing state, `ram_load_ms` the incoming state. `disk` lists explicit actions in order, with API-reported positions and bytes. Absent fields indicate unobserved or inapplicable quantities.
+* **Groups.** Each cohort names its component requests and records elapsed seconds. The CSV matches equal groups by request digest, excluding pilots, unequal inputs, media and exhaustion probes. Aggregate tokens/s = output / wall seconds. Median native tokens/s uses 1,000 × (outputs − 1) / predicted milliseconds per request. Sum draft counts before computing acceptance. Zero proposals yield no ratio.
+* **Vision.** Join by arm name and result digest. `checks` lists the passed feature and ticket checks. The HIP arms share a text configuration ID. Target and active projector keys link to [assets](assets.json). `loaded_ms` is the native model-loaded timestamp. `phases` reports minimum free and peak mandatory host readings over the named work only. `points` retains raw local timings and committed prefix interval milliseconds from zero or the prior occupied depth. `images` holds cold encoder intervals, native timings and request wall milliseconds. The two independent `smoke` records store image and other requests separately. Include both for total draft counts.
 
 ## Configuration records
 
@@ -26,4 +40,4 @@ Use the first eight hexadecimal characters of `config_id` for joins in this snap
 * **Evidence.** [Classification and eligibility](../METHOD.md#evidence-classes) define `evidence` (qualified, frontier, research, control, diagnostic or preliminary). A qualified profile can serve as a comparison control. The independent Boolean `capacity_eligible` governs maxima. Diagnostic rows include an `evidence_note`. These fields also distinguish records in the checkpoint CSV, which omits the notes.
 * **Selection.** Row role `selected` marks the main Qwen comparison sample, `control` a focused test and `additional` other passing observations. The older `alternative` flag marks the original b13115 curated alternatives only. Pair roles are independent. An alternative pairing can reuse a selected run. The comparison index preserves the study's 186 primary, five controlled and 253 alternative pairings. `same_layout` checks split, routed IDs, pin and projector. Compare cache and build separately. Repeated references and related depths are dependent observations.
 
-Run `python3 tools/report.py --check` from the repository root. Edit source data or templates and regenerate with `python3 tools/report.py`. The two Markdown pages with generated sections retain their surrounding prose.
+Run `python3 tools/report.py --check` from the repository root. Edit source data or templates and regenerate with `python3 tools/report.py`. Markdown pages with generated sections retain their surrounding prose.

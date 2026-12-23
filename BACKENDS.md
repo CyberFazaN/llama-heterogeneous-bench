@@ -19,6 +19,8 @@ On [Qwen3.8](results/depth.svg), the last 24,903-position committed build interv
 
 On [Qwen4](results/qwen4-depth.svg), Vulkan led every post-initial build interval. Native execution records show explicit selected key/value rows for sparse attention on Vulkan and a mask on HIP. Both stacks used masks for the main MTP comparisons. The text result therefore cannot predict the MTP gap. No individual kernel was traced. Even the Vulkan text baseline changed across versions, from 696.93 / 52.85 on b13115 to 795.12 / 58.51 on b13319 at 90,439.
 
+A separate [32K Qwen3.8 diagnostic](CPU-VISION.md#controlled-text-and-memory-comparisons) used a 24:42 split. At 24,576 occupied positions HIP gained 96.59 tokens/s in local PP (+28.51% relative to Vulkan) and 0.09 in TG (+0.44%). The third arm added a CPU projector to the same HIP text workload. All three are two-depth observations outside the full-curve pair index.
+
 ### How cache savings translate into working memory
 
 Qwen3.8 HIP text, fixed 131,072 positions and 23:43 split. Buffer sizes and sampled minima are MiB.

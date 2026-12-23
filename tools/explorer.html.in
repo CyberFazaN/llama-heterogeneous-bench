@@ -16,16 +16,27 @@
 #only{align-self:end}.option:focus-visible{outline-offset:-3px}
 @media(max-width:760px){.filters select,#query{font-size:16px}.filters select{padding-inline:7px}.dialogfoot button{min-height:44px}}
 @media(max-width:370px){.nav a:first-child{display:none}.values{grid-template-columns:1fr}}
+#studyTitle{display:none}
+#studyBox{padding:clamp(12px,2vw,24px)}
+#studyChoice{max-width:100%;text-overflow:ellipsis}
+#studyPlots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;margin-top:22px}
+#studyPlots article{border-top:1px solid var(--line);padding-top:14px}
+#studyPlots h3{font-size:15px;margin-bottom:12px}
+.studyBar{display:grid;grid-template-columns:8em 1fr 6em;align-items:center;gap:8px;font-size:14px;margin-top:8px;color:var(--soft)}
+.studyBar .track{height:10px;margin:0}
+.studyBar b{text-align:right;font-family:var(--mono);color:var(--ink)}
+#studySource{overflow-wrap:anywhere}
+@media(max-width:760px){#studyPlots{grid-template-columns:1fr}.studyBar{font-size:12px}.nav a[href="#method"]{display:none}#studyChoice{width:100%}#studyTitle{display:block;margin-top:12px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap row between">
 <a class="brand row" href="#overview"><svg width="30" height="28" viewBox="0 0 30 28" aria-hidden="true"><path d="M1 22 10 5h6L7 22zM12 22 21 5h6l-9 17z" fill="#69ebc1"/><path d="M22 22 28 11v11z" fill="#85b2ff"/></svg>Inference research</a>
-<nav class="row nav"><a href="#explore">Explore</a><a href="#capacity">Capacity</a><a href="#method">Method</a><span class="stamp">18 DEC 2026 &nbsp; / &nbsp; b13115 + b13319</span></nav></div></header>
+<nav class="row nav"><a href="#explore">Explore</a><a href="#capacity">Capacity</a><a href="#service">Serving</a><a href="#method">Method</a><span class="stamp">24 DEC 2026 &nbsp; / &nbsp; b13115 + b13319</span></nav></div></header>
 <main id="overview">
 <div class="hero"><div class="wrap"><div><div class="tag">llama.cpp · CUDA with HIP or Vulkan</div>
 <h1>Heterogeneous <span>inference</span></h1>
-<p>Explore how Radeon backend choice, cache precision and layer placement affect single-slot inference. Start with a matched text comparison, then inspect independently optimized layouts for longer contexts.</p>
+<p>Explore how Radeon backend choice, cache precision and layer placement affect single-slot inference. Start with a matched text comparison, then inspect longer contexts or compare parallel requests, session switching and CPU Vision below.</p>
 <div class="facts"><span><b>FULL_COUNT</b> full curves</span><span><b>PAIR_COUNT</b> measured pairs</span><span><b>FAMILY_COUNT</b> model families</span></div></div>
 <svg class="diagram" viewBox="0 0 452 194" role="img" aria-label="8 GB RTX 4060 Laptop GPU on CUDA and external 16 GB RX 6900 XT on HIP or Vulkan with Thunderbolt 4">
 <defs><pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#589496" opacity=".34"/></pattern>
@@ -60,7 +71,19 @@
 <div class="aside"><p><b>Beyond 256K · preliminary only.</b> PROBE_COUNT Qwen4 configurations allocated 320K to 512K. Each tested just the first 8,960 positions, including generated text. No deep speeds or full qualification are implied. Three 512K F16 vision + MTP cases remained forecasts.</p>
 <p><b>Inherited layouts.</b> SC117 layouts were also transferred to Unsloth. Their measurements belong to SC117. Transferring a layout gives no new Unsloth result, even if a separate Unsloth test used the same settings.</p>
 <button class="textBtn" id="probes">Inspect preliminary measurements →</button></div></section>
-<section id="method"><div class="heading"><h2>Reading the results</h2><p>Single-user inference · 18 December 2026 · Full runs and separate preliminary probes</p></div>
+<section id="service">
+<div class="heading"><h2>Serving workloads</h2>
+<p>Separate b13319 studies on this host. Parallel and cache tests are exploratory. CPU Vision covers 32K diagnostics and compatibility checks. None enters the capacity rankings.</p></div>
+<div class="presets" id="studyTopics" aria-label="Serving study"></div>
+<div class="panel" id="studyBox">
+<select id="studyChoice" aria-label="Measured configuration"></select>
+<div aria-live="polite">
+<b id="studyTitle"></b>
+<p id="studyNote" class="note"></p>
+<div id="studyPlots"></div>
+<p class="note small" id="studySource"></p>
+</div></div></section>
+<section id="method"><div class="heading"><h2>Reading the results</h2><p>Curve protocol · Full runs and separate preliminary probes</p></div>
 <div class="columns">
 <article><h3>One model across two memory budgets</h3><p>Intel Core i9-13900H (6 performance and 8 efficiency cores, 20 threads), 46.67 GiB usable RAM, Samsung 990 PRO and Arch Linux x86-64. Kernel 7.3.6 with llama.cpp b13115 (<code>98c7da373</code>) and kernel 7.3.8 with b13319 (<code>6db3c5787</code>).</p><p>The internal RTX uses CUDA. The external Radeon uses Vulkan via RADV or HIP via ROCm over Thunderbolt 4. A contiguous layer split limits cross-device transfers. The split counts logical layer visits and the output unit, so a 13:29 cut puts the first 13 units on the RTX and the remaining 29 on the Radeon. Each card must fit its own weights, cache, working buffers and any projector or drafter. These runs do not isolate link overhead or individual kernels.</p></article>
 <article><h3>What each point measures</h3><p>Unified Context Benchmark v1 builds a reusable prompt from eight source files at revision <code>51b2562cd</code>, shuffled in 80-line chunks with seed 731. A single slot uses batch 512, microbatch 128, six threads, direct I/O, Flash Attention, no automatic fitting and no context shifting.</p><p>We sample at 8,192 positions, halfway, three quarters and near capacity (85–95%). We add a quarter point when it reaches 16,384 positions. Each greedy request reuses the full prefix. <b>PP</b> divides 512 by prompt seconds. <b>TG</b> divides 256 by generation seconds. The chart uses actual occupied depths before the pair. At 256K the last pair ends at 249,804 positions. Cold loading, image encoding and prefix repair are outside local PP.</p></article>
@@ -310,5 +333,42 @@ $('browse').onclick=()=>openPicker(false);$('probes').onclick=()=>openPicker(tru
 $('close').onclick=()=>$('picker').close();
 $('apply').onclick=()=>{$('picker').close();if(!prelim){choose(draft,-1,'Custom selection. At each depth only runs measured there show a rate.');inspect(8192);$('explore').scrollIntoView()}};
 choose(examples[0][1].split(' '),0);
+// Independent controls keep the curve selection and occupied depth intact.
+const studies=STUDY_PLACEHOLDER;
+function showStudy(topic){
+ const choices=studies[topic],picker=$('studyChoice');
+ for(const button of $('studyTopics').children)button.setAttribute('aria-pressed',button.textContent===topic);
+ picker.replaceChildren(...choices.map((item,i)=>new Option(item.title,i)));
+ picker.onchange=()=>{
+  const item=choices[picker.selectedIndex];
+  $('studyTitle').textContent=item.title;
+  $('studyNote').textContent=item.description;
+  $('studySource').textContent='Source entries · '+item.sources.join(' · ');
+  $('studyPlots').replaceChildren(...Object.entries(item.panels).map(([metric,values])=>{
+   const panel=document.createElement('article'),title=document.createElement('h3');
+   title.textContent=metric;
+   panel.append(title);
+   values.forEach((v,i)=>{
+    const line=document.createElement('div'),label=document.createElement('span'),value=document.createElement('b');
+    line.className='studyBar';
+    label.textContent=item.labels[i];
+    value.textContent=v.toLocaleString('en-US',{maximumFractionDigits:3});
+    line.append(label);
+    line.insertAdjacentHTML('beforeend',bar(v/Math.max(1,...values),colors[i%colors.length]));
+    line.append(value);
+    panel.append(line);
+   });
+   return panel;
+  }));
+ };
+ picker.onchange();
+}
+for(const topic of Object.keys(studies)){
+ const button=document.createElement('button');
+ button.textContent=topic;
+ button.onclick=()=>showStudy(topic);
+ $('studyTopics').append(button);
+}
+showStudy('Parallel');
 </script>
 </body></html>
